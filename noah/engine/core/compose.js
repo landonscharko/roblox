@@ -44,7 +44,7 @@ SH.forEach(([i,f0,f1,o],n)=>{
   const cs1=(o.cam&&o.cam.s1)||1.1,nc=(o.c||[]).length;
   const dof=o.dof!==undefined?o.dof:(CFG.dof!==false&&nc>=1&&nc<=2&&cs1>=1.15&&!o.ex);
   if(o.call){const cl=[].concat(o.call);cl.forEach((c,ci)=>{c=typeof c==="string"?{t:c}:c;const ct=RN(t0+d*(c.at??.15)),cd=Math.max(.8,Math.min(c.d??1.6,t0+dur-ct-.05));CALLS.push({id:"co"+id+"_"+ci,t:ct,d:cd,txt:c.t,col:c.c||"#e63946",y:c.y});EV.hit.push(ct)})}
-  html+=`<div id="sh${id}" class="shot clip" style="z-index:${id}" data-start="${t0.toFixed(3)}" data-duration="${dur.toFixed(3)}" data-track-index="${10+(id%2)}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS.join("")}</defs><g id="cam${id}"><g id="shk${id}"><g id="bgl${id}"${dof?` filter="url(#dof)"`:""}>${EW(bg)}</g><g id="mid${id}">${EW(mid)}</g><g id="fgl${id}">${EW(fg)}</g><g id="amb${id}">${front}</g></g></g></svg></div>\n`;
+  html+=`<div id="sh${id}" class="shot clip" style="z-index:${id}" data-start="${t0.toFixed(3)}" data-duration="${dur.toFixed(3)}" data-track-index="${10+(id%2)}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS.join("")}</defs><g id="cam${id}"><g id="shk${id}"><g id="bgl${id}"${dof?` filter="url(#dof)"`:""}><g class="ink">${EW(bg)}</g></g><g id="mid${id}"><g class="ink">${EW(mid)}</g></g><g id="fgl${id}">${EW(fg)}</g><g id="amb${id}">${front}</g></g></g></svg></div>\n`;
   // default camera: never a dead-still frame; alternate push, drift, pull
   const dflt=[{s0:1,s1:1.1},{s0:1.08,s1:1.08,x0:50,x1:-50},{s0:1.12,s1:1.02}][id%3];
   const cam=Object.assign({x0:0,x1:0,y0:0,y1:0,ox:W/2,oy:H/2},o.cam||dflt);
@@ -81,10 +81,12 @@ const TR={whip:(p)=>`tl.fromTo("#sh${p.id}",{x:${W},filter:"blur(16px)"},{x:0,fi
  cut:(p)=>`tl.fromTo("#sh${p.id}",{opacity:0},{opacity:1,duration:.04,ease:"none",immediateRender:false},${RN(p.t0)});`,none:()=>""};
 const outs=plan.map((p,n)=>{const nx=plan[n+1];if(!nx)return "";if(nx.tr==="whip")return `tl.fromTo("#sh${p.id}",{x:0,filter:"blur(0px)"},{x:${-Math.round(W*.6)},filter:"blur(12px)",duration:${OV},ease:"power3.in",immediateRender:false},${RN(nx.t0)});`;if(nx.tr==="push")return `tl.fromTo("#sh${p.id}",{y:0},{y:${-Math.round(H*.5)},duration:${OV+.1},ease:"power3.inOut",immediateRender:false},${RN(nx.t0)});`;return ""}).join("\n");
 const V=FMT==="vertical";
-const capCss=V?`left:60px;width:880px;top:${CFG.captionTop||1400}px;font-size:92px;-webkit-text-stroke:16px #000`:`left:160px;width:1600px;top:${CFG.captionTop||952}px;font-size:66px;-webkit-text-stroke:12px #000`;
-const hookCss=V?`left:40px;width:1000px;top:190px;font-size:116px`:`left:360px;width:1200px;top:300px;font-size:124px`;
+const capCss=V?`left:60px;width:880px;top:${CFG.captionTop||1320}px;font-size:92px;-webkit-text-stroke:16px #000`:`left:160px;width:1600px;top:${CFG.captionTop||952}px;font-size:66px;-webkit-text-stroke:12px #000`;
+const hookCss=V?`left:40px;width:1000px;top:${CFG.hookTop||300}px;font-size:116px`:`left:360px;width:1200px;top:300px;font-size:124px`;
 const HOOKD=CFG.hookDur||(V?2.6:3.2);
 if(CFG.hook){EV.riser.push(0);EV.boom.push(.08)}
+// storybook look: warm ink instead of black, boiling lines, heavier paper grain
+const SB=CFG.look==="storybook";
 const page=`<!DOCTYPE html><html><head><meta charset="utf-8"><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><style>
 html,body{margin:0;padding:0;background:#111}
 #root{position:relative;width:${W}px;height:${H}px;overflow:hidden;background:#111}
@@ -92,9 +94,9 @@ html,body{margin:0;padding:0;background:#111}
 .shot svg{display:block}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 58%,rgba(0,0,0,.34) 100%);pointer-events:none;z-index:500}
 #world{position:absolute;inset:0;transform-origin:50% 50%}
-#grain{position:absolute;inset:-128px;background:url(assets/grain.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:499}
+#grain{position:absolute;inset:-128px;background:url(assets/grain.png);opacity:${SB?.13:.07};mix-blend-mode:overlay;pointer-events:none;z-index:499}
 #leak{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,170,60,0) 20%,rgba(255,190,90,.55) 45%,rgba(255,120,60,.35) 60%,rgba(255,170,60,0) 80%);opacity:0;mix-blend-mode:screen;pointer-events:none;z-index:498}
-.call{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;max-width:${V?860:1500}px;text-align:center;top:${V?CFG.calloutTop||330:150}px;font-family:'Oswald',sans-serif;font-weight:700;font-size:${V?104:92}px;line-height:1;color:#fff;padding:18px 34px;border:10px solid #000;border-radius:18px;white-space:normal;-webkit-text-stroke:3px #000;paint-order:stroke fill;box-shadow:0 14px 0 rgba(0,0,0,.35);z-index:650}
+.call{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;max-width:${V?860:1500}px;text-align:center;top:${V?CFG.calloutTop||480:150}px;font-family:'Oswald',sans-serif;font-weight:700;font-size:${V?104:92}px;line-height:1;color:#fff;padding:18px 34px;border:10px solid #000;border-radius:18px;white-space:normal;-webkit-text-stroke:3px #000;paint-order:stroke fill;box-shadow:0 14px 0 rgba(0,0,0,.35);z-index:650}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:501}
 #dip{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:502}
 .cap{position:absolute;${capCss};text-align:center;font-family:'Oswald',sans-serif;font-weight:700;line-height:1.08;color:#fff;paint-order:stroke fill;letter-spacing:2px;z-index:600}
@@ -103,7 +105,7 @@ html,body{margin:0;padding:0;background:#111}
 #hook{position:absolute;${hookCss};text-align:center;font-family:'Oswald',sans-serif;font-weight:700;line-height:1.02;color:#131313;background:#ffd23f;padding:24px 20px;border:12px solid #000;border-radius:28px;box-sizing:border-box;z-index:700}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${total.toFixed(3)}" data-width="${W}" data-height="${H}"${CFG.motionBlur===false?"":` data-motion-blur="on" data-motion-blur-shutter="180"`}>
-<svg width="0" height="0" style="position:absolute"><defs><filter id="dof" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${V?5:6}"/></filter><radialGradient id="cshadow"><stop offset="0" stop-color="rgba(0,0,0,.34)"/><stop offset=".6" stop-color="rgba(0,0,0,.16)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>${typeof COATDEF!=="undefined"?COATDEF:""}</defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="dof" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${V?5:6}"/></filter><radialGradient id="cshadow"><stop offset="0" stop-color="rgba(0,0,0,.34)"/><stop offset=".6" stop-color="rgba(0,0,0,.16)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>${SB?[2,9,17].map((sd,i)=>`<filter id="boil${i}" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="${sd}"/><feDisplacementMap in="SourceGraphic" scale="${V?4:3.5}"/></filter>`).join(""):""}${typeof COATDEF!=="undefined"?COATDEF:""}</defs></svg>
 <div id="world">
 ${html}
 </div>
@@ -148,10 +150,11 @@ ${CALLS.map(c=>`tl.fromTo("#${c.id}",{scale:2.4,rotation:-14,opacity:0},{scale:1
 ${[...new Set([...EV.boom,...EV.hit,...EV.thunder])].filter(t=>t>.3).map(t=>`tl.fromTo("#world",{scale:1},{scale:1.045,duration:.06,ease:"power2.out",immediateRender:false},${RN(t)});tl.to("#world",{scale:1,duration:.32,ease:"power2.out"},${RN(t+.06)});`).join("\n")}
 ${plan.filter(p=>p.tr==="whip"||p.tr==="zoom").map(p=>`tl.fromTo("#leak",{opacity:0,x:${-W*.3}},{opacity:1,x:0,duration:.12,ease:"power1.out",immediateRender:false},${RN(p.t0-.04)});tl.to("#leak",{opacity:0,x:${W*.3},duration:.35,ease:"power1.in"},${RN(p.t0+.08)});`).join("\n")}
 ${CFG.grain===false?"":`{const g=gsap.timeline({repeat:${Math.ceil(total)}});${[...Array(12)].map((_,i)=>`g.set("#grain",{x:${-((i*53)%128)},y:${-((i*89)%128)}},${(i/12).toFixed(4)});`).join("")}g.set({},{},1);tl.add(g,0);}`}
+${SB?`{const b=gsap.timeline({repeat:${Math.ceil(total/.25)}});[0,1,2].forEach(i=>b.set(".ink",{attr:{filter:"url(#boil"+i+")"}},i/12));b.set({},{},.25);tl.add(b,0);}`:""}
 tl.to({},{duration:0.01},${total.toFixed(3)});
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
 </script></body></html>`;
 fs.mkdirSync(path.join(OUT,"assets"),{recursive:true});
-fs.writeFileSync(path.join(OUT,"index.html"),page);
+fs.writeFileSync(path.join(OUT,"index.html"),SB?page.replace(/#131313/g,"#2b1d16"):page);
 fs.writeFileSync(path.join(OUT,"events.json"),JSON.stringify(Object.assign({total,lead:LEAD,amb:AMBSEG},EV)));
 console.log(`composed ${sid} shots, ${total.toFixed(1)}s, ${W}x${H}, ${words.length} words${fs.existsSync(WJ)?" (aligned)":" (estimated)"}`);

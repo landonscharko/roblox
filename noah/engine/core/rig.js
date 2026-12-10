@@ -152,6 +152,7 @@ function runSeq(tl,k,t0,D,a){const R=RIG[k];const cur=Object.assign({},BASEP,R.P
     if(act==="pace"){return}
     const pose=Object.assign({},NEUT,POSES[act]||{},o.p||{});
     tl.fromTo(R.P,{sq:0},{sq:.08,duration:.1,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false,onUpdate:up},t);
-    to(t+.04,pose,d,o.ease||"back.out(1.25)");
+    const near={},far={},rest={};Object.keys(pose).forEach(n=>{(n==='aR'||n==='eR'?near:n==='aL'||n==='eL'?far:rest)[n]=pose[n]});
+    to(t+.04,rest,d,o.ease||"back.out(1.25)");to(t+.04,near,d,o.ease||"back.out(1.25)");to(t+.09,far,d*1.08,o.ease||"back.out(1.25)");
     if(act==="wave")tl.fromTo(R.P,{eR:10},{eR:55,duration:.22,ease:"sine.inOut",yoyo:true,repeat:Math.max(1,Math.floor((o.hold||1.2)/.22)),immediateRender:false,onUpdate:up},t+d);
   })}
