@@ -297,7 +297,7 @@ class Person:
                     for ge in v.groups:
                         gn = o.vertex_groups[ge.group].name
                         if gn.startswith(("thigh", "shin", "foot", "toe")):
-                            ge.weight *= (1 - 0.7 * k); leg += ge.weight
+                            ge.weight *= (1 - 0.85 * k); leg += ge.weight
                         elif gn != "hips":
                             ge.weight *= (1 - k)
                     hips.add([v.index], max(0.0, 1.0 - leg), "REPLACE")
@@ -401,20 +401,20 @@ class Person:
         self._bind_cloth(o)
         self._cloth_detail(o, 0.006, wind=False)
         # cord band round the head
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.128, minor_radius=0.012, location=c + Vector((0, 0.0, 0.045)),
-                                         rotation=(math.radians(-8), 0, 0))
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.13, minor_radius=0.011, location=c + Vector((0, 0.008, 0.04)),
+                                         rotation=(math.radians(-10), 0, 0))
         band = bpy.context.object; band.name = self.name + "_headband"
         band.data.materials.append(self.m_belt)
-        band.scale = (1.04, 1.1, 1.0)
+        band.scale = (1.05, 1.1, 1.0)
         self._parent_bone(band, "head")
         self.headcloth = o
 
     def _belt(self):
         J = self.J
-        bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.03, major_segments=48,
+        bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.11, major_segments=64,
                                          location=(0, J["spine"].y - 0.005, 1.04))
         b = bpy.context.object; b.name = self.name + "_belt"
-        b.scale = (0.205, 0.148, 0.8)
+        b.scale = (0.196, 0.142, 0.22)
         bpy.ops.object.transform_apply(scale=True)
         b.data.materials.append(self.m_belt)
         bpy.ops.object.shade_smooth()
@@ -463,8 +463,11 @@ class Person:
 
     def _parent_bone(self, o, bone):
         mw = o.matrix_world.copy()
+        b = self.rig.data.bones[bone]
         o.parent = self.rig; o.parent_type = "BONE"; o.parent_bone = bone
-        o.matrix_world = mw
+        tail = self.rig.matrix_world @ b.matrix_local @ Matrix.Translation((0, b.length, 0))
+        o.matrix_parent_inverse = tail.inverted()
+        o.matrix_basis = mw
 
     # ---- controls (IK)
     def _controls(self):
@@ -496,10 +499,10 @@ class Person:
             ep.hide_render = True; self.ctl["elbow." + s] = ep
             ik2.pole_target = ep
             cr2 = pb["hand." + s].constraints.new("COPY_ROTATION"); cr2.target = h
-        look = _empty(f"{self.name}_look", self.J["head"] + Vector((0, -3, 0)))
+        look = _empty(f"{self.name}_look", self.J["head"] + Vector((0, -3, 0.0)))
         look.hide_render = True; self.ctl["look"] = look
         for bn, infl in (("neck", 0.35), ("head", 0.8)):
-            dt = pb[bn].constraints.new("DAMPED_TRACK"); dt.target = look; dt.track_axis = "TRACK_Y"; dt.influence = infl
+            dt = pb[bn].constraints.new("DAMPED_TRACK"); dt.target = look; dt.track_axis = "TRACK_Z"; dt.influence = infl
         self.ik_legs = [pb["shin.L"].constraints[0], pb["shin.R"].constraints[0]]
         self.ik_arms = [pb["forearm.L"].constraints[0], pb["forearm.R"].constraints[0]]
         self._calibrate_poles()
@@ -620,7 +623,7 @@ class Person:
             # arms swing opposite to the legs; the right hand holds the staff
             for s, off, sg in (("L", 0.5, 1), ("R", 0.0, -1)):
                 swing = math.sin(2 * math.pi * (ph + off) - math.pi / 2)
-                base = hand_rest[s] + Vector((-sg * 0.02, 0, 0.06))
+                base = Vector((sg * 0.25, self.J["chest"].y + 0.01, 0.86))
                 if s == "R" and self.staff and staff_hand:
                     hp = Vector((-0.24, self.J["chest"].y - 0.20, 1.02)) + Vector((0, -0.04 * swing, 0.01 * swing))
                 else:
