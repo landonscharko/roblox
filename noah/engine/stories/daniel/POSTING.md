@@ -1,6 +1,6 @@
 # Posting package: He Prayed Anyway, and Then Came the Lions
 
-Video: daniel_lions_den (61.9 s, vertical)
+Video: daniel_lions_den (57.7 s, vertical)
 
 ## Titles
 1. He Prayed Anyway, and Then Came the Lions
@@ -10,7 +10,7 @@ Video: daniel_lions_den (61.9 s, vertical)
 ## TikTok captions
 1. One law. Thirty days. And a man who wouldn't stop praying. 🦁 #Daniel6
 2. They set a trap for Daniel. They forgot who Daniel prayed to.
-3. The king couldn't sleep. Daniel slept fine. 😮‍💨 Daniel 6
+3. The king couldn't sleep. Daniel was the one in the lions' den. 😮‍💨 Daniel 6
 
 ## Hashtags
 #biblestory #daniel #lionsden #faith #christiantiktok #bibletok #animation #prayer
