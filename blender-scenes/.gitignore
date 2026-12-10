@@ -2,3 +2,4 @@ __pycache__/
 renders/*/
 assets/polyhaven/
 assets/human_base_meshes_bundle.blend
+*.blend1
