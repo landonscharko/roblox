@@ -1,0 +1,36 @@
+{
+ "title": "Moses and the Red Sea (short)",
+ "output": "moses_red_sea_toon",
+ "format": "vertical",
+ "fps": 60,
+ "kits": [
+  "exodus"
+ ],
+ "lead": 0.35,
+ "tail": 1.6,
+ "overlap": 0.25,
+ "hook": "THE SEA<br>SPLIT IN TWO",
+ "hookDur": 2.6,
+ "music": {
+  "mood": "epic",
+  "bpm": 84
+ },
+ "loudness": -14,
+ "embed": {
+  "s": 1.5,
+  "cx": 960,
+  "cy": 560
+ },
+ "emphasis": [
+  "sea",
+  "god",
+  "moses",
+  "pharaoh",
+  "terrified",
+  "army",
+  "chariots",
+  "plagues",
+  "fire"
+ ],
+ "style": "toon"
+}

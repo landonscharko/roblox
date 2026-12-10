@@ -21,7 +21,7 @@ if(opt("render")&&!fs.existsSync(path.join(STORY,"words.json"))){try{sh(`${PY} "
 
 // 2) compose: engine libs + kits + story shots, run in one scope
 const kits=["bright","bible",...(CFG.kits||[])];
-const src=["core/lib.js","core/rig.js",...kits.map(k=>`kits/${k}.js`),"core/fx.js","core/prelude.js"].map(f=>fs.readFileSync(path.join(ENGINE,f),"utf8"))
+const src=["core/lib.js","core/rig.js","core/toon.js",...kits.map(k=>`kits/${k}.js`),"core/fx.js","core/prelude.js"].map(f=>fs.readFileSync(path.join(ENGINE,f),"utf8"))
   .concat([fs.readFileSync(path.join(STORY,"story.js"),"utf8"),fs.readFileSync(path.join(ENGINE,"core/compose.js"),"utf8")]).join("\n;\n");
 const head=`const fs=require("fs"),path=require("path");const ENGINE=${JSON.stringify(ENGINE)},STORY=${JSON.stringify(STORY)},OUT=${JSON.stringify(OUT)};const CFG=${JSON.stringify(CFG)};const W=${W},H=${H},FMT=${JSON.stringify(FMT)},FPS=${FPS};\n`;
 fs.mkdirSync(OUT,{recursive:true});

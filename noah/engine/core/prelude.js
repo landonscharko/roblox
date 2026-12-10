@@ -1,6 +1,7 @@
 // ===== PRELUDE: story timing + shared shot helpers (loaded before the story's shots) =====
 // Globals set by build.js before this file: fs, path, STORY (story dir), CFG (config.json), W, H, FMT, FPS
 const TM=JSON.parse(fs.readFileSync(path.join(STORY,"tm.json"))),SENT=JSON.parse(fs.readFileSync(path.join(STORY,"lines.json")));
+TOON=CFG.style==="toon";
 const GS=TM.groups||TM.timings.map(t=>t[0]),NG=GS.length;
 const LEAD=CFG.lead??.35,TAIL=CFG.tail??1.6,total=LEAD+TM.total+TAIL,NS=SENT.length,OV=CFG.overlap??.26;
 const ST=i=>i===0?0:LEAD+GS[i],EN=i=>i===NG-1?total:LEAD+GS[i+1];

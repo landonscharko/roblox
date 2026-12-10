@@ -20,7 +20,7 @@ SH.forEach(([i,f0,f1,o],n)=>{
   const bg=o.bg==="burst"?BURST(id,...(o.bgA||[])):(BGLIB[o.bg]?BGLIB[o.bg](id):"");
   let mid=o.ex?o.ex(id):"";
   const ks=[];
-  (o.c||[]).forEach((c,j)=>{const kk=`m${id}x${j}`;const oo=Object.assign({},TY[c.t],c.o||{});oo.x=c.x;oo.y=c.y;oo.s=c.s;oo.flip=c.flip;mid+=man(kk,oo);
+  (o.c||[]).forEach((c,j)=>{const kk=`m${id}x${j}`;const oo=Object.assign({},TY[c.t],c.o||{});oo.x=c.x;oo.y=c.y;oo.s=c.s;oo.flip=c.flip;oo.t=c.t;mid+=man(kk,oo);
     const act=c.act||"idle";ks.push({k:kk,act,dx:c.dx||300,x:c.x,y:c.y,dir:c.flip?85:-85,p0:c.p0||{},kf:c.kf||null,s:c.s||1,talk:!!c.talk});
     if((act==="walk"||act==="run")&&(c.s||1)>=.8){const per=act==="run"?.52:.95;let m=0;for(let t=t0+per/2;t<t0+d&&m<14;t+=per/2,m++)EV.step.push(RN(t+(j%2)*.05))}});
   // lip-sync: explicit c.talk, else the shot's only character when its narration quotes speech
