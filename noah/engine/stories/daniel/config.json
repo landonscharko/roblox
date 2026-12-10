@@ -1,0 +1,17 @@
+{
+ "format":"vertical","fps":60,"style":"toon","kits":[],
+ "output":"daniel_lions_den",
+ "lead":0.25,"tail":1.4,"overlap":0.25,"hookDur":2.4,"loudness":-14,
+ "hook":"HE WOULD NOT<br>STOP PRAYING",
+ "music":{"mood":"tense","bpm":84},
+ "emphasis":["lions","lion's","lions'","daniel","darius","king","law","thirty","den","stone","angel","pray","praying","prayed","dawn","scratch","god","watching","heartbroken"],
+ "post":{
+  "titles":["He Prayed Anyway, and Then Came the Lions","The Night Daniel Spent With Lions","Daniel vs. the Law That Banned Prayer"],
+  "captions":["One law. Thirty days. And a man who wouldn't stop praying. 🦁 #Daniel6","They set a trap for Daniel. They forgot who Daniel prayed to.","The king couldn't sleep. Daniel was the one in the lions' den. 😮‍💨 Daniel 6"],
+  "hashtags":["#biblestory","#daniel","#lionsden","#faith","#christiantiktok","#bibletok","#animation","#prayer"],
+  "pinned":"Daniel knew about the law and prayed anyway, with the window open. What would you have done? 👇",
+  "description":"An animated retelling of Daniel in the lions' den (Daniel 6): a jealous plot, a law against prayer, a long night, and an angel who shut the lions' mouths.",
+  "cta":"Follow for a new animated Bible story every week.",
+  "meta":{"hook_type":"dramatic-visual + statement","structure":"hook-setup-conflict-escalation-climax-payoff","loop_ending":true,"style":"toon-continuous","scenes":8}
+ }
+}

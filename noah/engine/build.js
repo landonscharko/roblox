@@ -43,3 +43,5 @@ sh(`npx -y hyperframes render -o "${raw}" -f ${rfps} -w ${opt("workers","auto")}
 // 5) export + QC
 const name=(CFG.output||path.basename(STORY))+`_${FMT}_${FPS}fps`+(range?"_preview":"");
 sh(`bash "${ENGINE}/export.sh" "${raw}" "${path.join(STORY,name)}.mp4" ${FPS} ${opt("codec","h264")} ${interp?1:0} ${CFG.loudness||(FMT==="vertical"?-14:-16)}`);
+// 6) posting package (titles, captions, hashtags, pinned comment) next to the video
+if(!range)sh(`node "${ENGINE}/post.js" "${STORY}" > /dev/null`);

@@ -27,5 +27,36 @@
   "afraid",
   "drown",
   "boat"
- ]
+ ],
+ "post": {
+  "titles": [
+   "Jesus Was Asleep in the Storm?!",
+   "The Storm That Obeyed One Word",
+   "Who Is in Your Boat?"
+  ],
+  "captions": [
+   "The waves were taller than the boat... and Jesus was asleep. 🌊 Mark 4",
+   "Three words: Quiet. Be still. 🌬️",
+   "When life feels like a storm, remember who is in your boat."
+  ],
+  "hashtags": [
+   "#biblestory",
+   "#jesus",
+   "#faith",
+   "#bibletok",
+   "#christiantiktok",
+   "#animation",
+   "#mark4"
+  ],
+  "pinned": "What storm are you facing right now? Drop it below and let's pray for each other. 🙏",
+  "description": "An animated retelling of Jesus calming the storm (Mark 4:35-41): a furious storm, a sleeping Jesus, and the wind and waves obeying His voice.",
+  "cta": "Follow for a new animated Bible story every week.",
+  "meta": {
+   "hook_type": "surprising question",
+   "structure": "hook-setup-conflict-escalation-climax-payoff",
+   "loop_ending": false,
+   "style": "toon",
+   "scenes": 18
+  }
+ }
 }

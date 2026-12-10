@@ -1,6 +1,6 @@
 // ===== RIG v3: jointed characters with secondary motion, lip-sync, squash/stretch (deterministic) =====
 const RIG={},RIGIDS=[],D2R=Math.PI/180;
-const BASEP={x:0,rot:0,lean:0,hd:0,ey:0,aL:-8,eL:-6,aR:8,eR:6,hL:0,kL:0,hR:0,kR:0,br:0,hs:0,asw:0,ph:0,walk:0,blink:0,tw:0,iL:0,iR:0,mo:0,ex:0,wx:0,cs:0,jy:0,sq:0,bb:0};
+const BASEP={x:0,rot:0,lean:0,hd:0,ey:0,aL:-8,eL:-6,aR:8,eR:6,hL:0,kL:0,hR:0,kR:0,br:0,hs:0,asw:0,ph:0,walk:0,blink:0,tw:0,iL:0,iR:0,mo:0,ex:0,wx:0,cs:0,jy:0,sq:0,bb:0,fc:1,sm:0,bw:0};
 function head2(k,o){
   if(o.robot)return `<g id="${k}-hd"><g transform="translate(0,-304)"><path d="M0 -52 L0 -86" stroke="${K.ink}" stroke-width="6"/><circle cx="0" cy="-92" r="11" fill="#ff4f6d" ${st(5)}/><rect x="-64" y="-54" width="128" height="108" rx="28" fill="#e6edf5" ${st(6)}/><rect x="-48" y="-34" width="96" height="56" rx="16" fill="#1b2740"/><g id="${k}-fc"><ellipse id="${k}-eL" cx="-20" cy="-6" rx="9" ry="9.5" fill="#46f0ff"/><ellipse id="${k}-eR" cx="20" cy="-6" rx="9" ry="9.5" fill="#46f0ff"/><path d="M-14 34 L14 34" stroke="#46f0ff" stroke-width="0"/></g></g></g>`;
   const hair=o.hair||"#2a2a2a",mood=o.mood||"n",strokes=o.gray?"#8a8a86":hair;
@@ -17,13 +17,13 @@ function man(k,o){
   if((typeof TOON!=="undefined"&&TOON)||o.toon)return toonMan(k,o);
   const col=o.col||K.navy,s=o.s||1,fl=o.flip?-1:1,x=o.x||0,y=o.y||0,robe=!o.nor&&!(o.pose==="sit")&&(o.robe||(o.col2&&o.sash)||o.beard);
   const hem=robe?-48:-108,hw=robe?33:23;
-  RIGIDS.push([k,x,y,o.pose||""]);
+  RIGIDS.push([k,x,y,o.pose||"",s,fl]);
   const torso=`<g id="${k}-tor">`+P(`M-26 -222 Q-26 -238 -12 -238 L12 -238 Q26 -238 26 -222 L${hw} ${hem} L${-hw} ${hem}Z`,col,6)+(o.belt?L(-hw+2,-150,hw-2,-150,5):"")+(o.armor?`<path d="M-24 -214 L24 -214 M-25 -192 L25 -192 M-24 -170 L24 -170 M-23 -148 L23 -148" fill="none" stroke="${K.ink}" stroke-width="4"/>`:"")+(o.sash?P("M-26 -224 L-8 -238 L24 -130 L12 -124Z",o.col2||K.gold,4):"")+`</g>`;
   const item=(sd)=>o["item"+sd]?`<g id="${k}-I${sd}">${o["item"+sd].replace(/§/g,k)}</g>`:"";
   const arm=(sd)=>`<path id="${k}-A${sd}i" fill="none" stroke="${K.ink}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path id="${k}-A${sd}c" fill="none" stroke="${col}" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle id="${k}-H${sd}" r="9.5" fill="${K.white}" ${st(4)}/>`;
   return `<g id="${k}-w" data-x0="${x}" data-y0="${y}"><g id="${k}" transform="translate(${x},${y}) scale(${s*fl},${s})"><ellipse id="${k}-sh" cx="0" cy="4" rx="${o.sit?100:70}" ry="13" fill="url(#cshadow)"/><g id="${k}-g"><path id="${k}-LL" fill="none" stroke="${K.ink}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path id="${k}-LR" fill="none" stroke="${K.ink}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g id="${k}-up">${arm("L")}${item("L")}${torso}${arm("R")}${item("R")}${head2(k,o)}</g></g></g></g>`;
 }
-function initRigs(){RIGIDS.forEach(([k,x,y,pose])=>{RIG[k]={P:Object.assign({},BASEP),e:{},x0:x,y0:y};if(pose==="sit"){Object.assign(RIG[k].P,{hL:90,hR:90,kL:90,kR:90})}draw(k)})}
+function initRigs(){RIGIDS.forEach(([k,x,y,pose,s,fl])=>{RIG[k]={P:Object.assign({},BASEP),e:{},x0:x,y0:y,s:s||1,fl:fl||1};if(pose==="sit"){Object.assign(RIG[k].P,{hL:90,hR:90,kL:90,kR:90})}draw(k)})}
 function draw(k){
   const R=RIG[k],P=R.P,e=R.e,g=n=>e[n]||(e[n]=document.getElementById(k+"-"+n));
   const S=Math.sin,Co=Math.cos,w=P.walk,ph=P.ph;
@@ -42,7 +42,9 @@ function draw(k){
   const aw=Math.min(1,w*1.15);armf("L",-22,P.aL-aw*20*S(ph),P.eL+aw*12);armf("R",22,P.aR+aw*20*S(ph),P.eR+aw*12);
   g("hd").setAttribute("transform",`translate(0,${(-P.br*1.4).toFixed(1)}) rotate(${(P.hd+P.hs*2.2+w*1.5*S(ph*2)).toFixed(2)} 0 -246)`);
   const fc=g("fc");if(fc)fc.setAttribute("transform",`translate(${P.ex.toFixed(1)},${P.ey})`);
-  const mo=g("mo");if(mo){if(P.mo>.04){const o2=(4+P.mo*15).toFixed(1);mo.setAttribute("d",`M-12 25 Q0 ${(25+ +o2).toFixed(1)} 12 25 Q0 21 -12 25Z`);mo.setAttribute("fill",K.ink)}else if(mo.getAttribute("fill")!=="none"){mo.setAttribute("d",mo.dataset.d);mo.setAttribute("fill","none")}}
+  const mo=g("mo");if(mo){const my=+(mo.dataset.y||25),sm=P.sm;if(P.mo>.04){const o2=4+P.mo*15,w=12+sm*3;mo.setAttribute("d",`M${-w} ${(my-sm*3).toFixed(1)} Q0 ${(my+o2+sm*3).toFixed(1)} ${w} ${(my-sm*3).toFixed(1)} Q0 ${(my-4-sm*2).toFixed(1)} ${-w} ${(my-sm*3).toFixed(1)}Z`);mo.setAttribute("fill",mo.dataset.f||K.ink)}else if(Math.abs(sm)>.04){mo.setAttribute("d",`M-15 ${(my-sm*6).toFixed(1)} Q0 ${(my+2+sm*11).toFixed(1)} 15 ${(my-sm*6).toFixed(1)}`);mo.setAttribute("fill","none")}else if(mo.getAttribute("d")!==mo.dataset.d||mo.getAttribute("fill")!=="none"){mo.setAttribute("d",mo.dataset.d);mo.setAttribute("fill","none")}}
+  const bL=g("bL");if(bL){const tb=`translate(0,${(-P.bw*8).toFixed(1)})`;bL.setAttribute("transform",tb+` rotate(${(-P.bw*6).toFixed(1)} -22 -30)`);g("bR").setAttribute("transform",tb+` rotate(${(P.bw*6).toFixed(1)} 22 -30)`)}
+  if(P.fc!==1||R.turned){R.turned=1;const rt=e.rt||(e.rt=document.getElementById(k));const f=P.fc>=0?Math.max(.24,P.fc):Math.min(-.24,P.fc);rt.setAttribute("transform",`translate(${R.x0},${R.y0}) scale(${(R.s*R.fl*f).toFixed(4)},${R.s})`)}
   const be=g("eL");if(be){const ry=(9.5*(1-.92*P.blink)).toFixed(2);be.setAttribute("ry",ry);g("eR").setAttribute("ry",ry)}
   g("w").setAttribute("transform",`translate(${(P.x+P.wx).toFixed(1)},0) rotate(${P.rot.toFixed(2)} ${R.x0+0} ${R.y0})`);
 }
@@ -63,6 +65,15 @@ const POSES={
  point:{aR:88,eR:0,aL:-5,eL:-4},
  bow:{lean:13,hd:20,aL:-14,eL:-10,aR:14,eR:10},
  lookup:{hd:-9,ey:-8,aL:-8,aR:8},
+ pray:{aL:-25,eL:165,aR:25,eR:195,hd:10,lean:3},
+ kneelpray:{aL:-25,eL:165,aR:25,eR:195,hd:12,lean:5,kL:95,hL:-10,kR:10,hR:80},
+ kneel:{kL:95,hL:-10,kR:10,hR:80,lean:6},
+ headhold:{aL:-130,eL:-57,aR:130,eR:57,hd:8,lean:2},
+ shout:{hd:-7,aL:-34,eL:-70,aR:34,eR:70,lean:-3},
+ wave:{aR:150,eR:30},
+ hold:{aR:70,eR:75},
+ lift:{aR:165,eR:8,aL:-150,eL:-8,hd:-6},
+ reach:{aR:110,eR:-10,aL:-40,eL:-20,lean:6},
 };
 function startPose(k,pr){const R=RIG[k];R.P0=Object.assign({},BASEP,R.P0||{},pr);Object.assign(R.P,R.P0);draw(k)}
 for(const n of Object.keys(ACT))delete ACT[n];
@@ -105,3 +116,42 @@ function talk(tl,k,words,t0,t1){let n=0;words.forEach(w=>{if(w.t<t0-.05||w.t>t1)
   if(w.w.length>5&&n%3===0)tl.to(R.P,{hd:n%2?"+=3":"-=3",duration:.16,ease:"sine.inOut",yoyo:true,repeat:1,onUpdate:()=>draw(k)},w.t);n++})}
 // asleep: eyes shut, head tilted, slow breathing
 ACT.sleep=(tl,k,t0,d)=>{const R=RIG[k];startPose(k,{blink:1,hd:16,lean:-3,aL:-20,eL:-40,aR:20,eR:40});tl.fromTo(R.P,{blink:1,hd:16},{blink:1,hd:16,duration:.01,immediateRender:false,onUpdate:()=>draw(k)},t0);loop(tl,k,t0,d,"br",0,1.6,1.8)};
+
+// ===== continuous acting: one character, many actions in one shot =====
+// c.seq=[[t,act,{d,dx,p,hide}],...]  t = seconds from shot start. acts: walk, run, turn, look, pick, any POSES name,
+// "nod", "shake", "roar". Position, pose and facing carry over from one action to the next.
+const NEUT={aL:-8,eL:-6,aR:8,eR:6,lean:0,hd:0,kL:0,kR:0,hL:0,hR:0,ex:0,ey:0};
+function runSeq(tl,k,t0,D,a){const R=RIG[k];const cur=Object.assign({},BASEP,R.P0||{});let x=0,fc=1;
+  const up=()=>draw(k);
+  const to=(t,pr,d,ease)=>{const f={},tt={};Object.keys(pr).forEach(n=>{f[n]=cur[n]??BASEP[n]??0;tt[n]=pr[n]});Object.assign(tt,{duration:d,ease:ease||"power2.inOut",immediateRender:false,onUpdate:up});tl.fromTo(R.P,f,tt,t);Object.assign(cur,pr)};
+  base(tl,k,t0,D,.8);blinks(tl,k,t0,D);
+  const turn=(t)=>{to(t,{ex:-6},.12,"power2.out");tl.fromTo(R.P,{fc:fc},{fc:-fc,duration:.3,ease:"power2.inOut",immediateRender:false,onUpdate:up},t+.06);fc=-fc;cur.fc=fc;to(t+.3,{ex:0},.18)};
+  if(a.seq.some(s=>s[1]==="pick"))tl.set("#"+k+"-IR",{opacity:0},t0);
+  a.seq.forEach(([ts,act,o])=>{o=o||{};const t=t0+ts,d=o.d||(act==="walk"||act==="run"?1.5:.5);
+    if(act==="walk"||act==="run"){const dx=o.dx||0,want=dx<0?-1:1;let tw=t;
+      if(R.fl*fc!==want&&dx){turn(t);tw=t+.22}
+      const run=act==="run",g=gait(d,dx,a.s,run?.62:1.05),amp=run?Math.max(.9,g.w*1.1):g.w,ramp=Math.min(.3,d*.25);
+      to(tw,Object.assign({},NEUT,{lean:run?6:1.5,eL:run?-70:-6,eR:run?70:6},o.p||{}),.3);
+      tl.fromTo(R.P,{ph:0},{ph:g.n*2*Math.PI,duration:d,ease:"none",immediateRender:false,onUpdate:up},tw);
+      tl.fromTo(R.P,{walk:0},{walk:amp,duration:ramp,ease:"power1.out",immediateRender:false,onUpdate:up},tw);
+      tl.fromTo(R.P,{walk:amp},{walk:0,duration:ramp,ease:"power1.in",immediateRender:false,onUpdate:up},tw+d-ramp);
+      tl.fromTo(R.P,{x:x},{x:x+dx,duration:d,ease:"power1.inOut",immediateRender:false,onUpdate:up},tw);
+      if(run){tl.fromTo(R.P,{bb:0},{bb:3,duration:ramp,immediateRender:false,onUpdate:up},tw);tl.to(R.P,{bb:0,duration:ramp,onUpdate:up},tw+d-ramp)}
+      x+=dx;to(tw+d-.05,{lean:0,eL:-6,eR:6},.3,"power2.out");
+      // weight settles onto the feet when the walk stops
+      tl.fromTo(R.P,{sq:0},{sq:.1,duration:.1,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false,onUpdate:up},tw+d-.04);return}
+    if(act==="turn"){turn(t);return}
+    if(act==="look"){to(t,{ex:(o.dir||1)*9,hd:(o.hd??0)},o.d||.3,"power2.out");return}
+    if(act==="nod"){tl.fromTo(R.P,{hd:cur.hd},{hd:cur.hd+9,duration:.16,ease:"sine.inOut",yoyo:true,repeat:3,immediateRender:false,onUpdate:up},t);return}
+    if(act==="shake"){tl.fromTo(R.P,{ex:cur.ex-7},{ex:cur.ex+7,duration:.15,ease:"sine.inOut",yoyo:true,repeat:3,immediateRender:false,onUpdate:up},t);return}
+    if(act==="face"){to(t,o.p||{},o.d||.35,"power2.out");return}
+    if(act==="pick"){to(t,{lean:24,hd:12,aR:35,eR:12,kL:26,kR:26,hL:-8,hR:-8},.42,"power2.inOut");
+      if(o.hide)tl.set(o.hide,{opacity:0},t+.42);tl.set("#"+k+"-IR",{opacity:1},t+.42);
+      to(t+.5,Object.assign({lean:0,hd:-2,kL:0,kR:0,hL:0,hR:0},POSES.hold,o.p||{}),.45,"back.out(1.4)");return}
+    if(act==="cheer"){to(t,Object.assign({},NEUT,POSES.raise,o.p||{}),.3,"back.out(2)");tl.fromTo(R.P,{jy:0},{jy:40,duration:.22,ease:"power2.out",yoyo:true,repeat:Math.max(1,Math.floor((d-.3)/.22)),immediateRender:false,onUpdate:up},t+.15);return}
+    if(act==="pace"){return}
+    const pose=Object.assign({},NEUT,POSES[act]||{},o.p||{});
+    tl.fromTo(R.P,{sq:0},{sq:.08,duration:.1,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false,onUpdate:up},t);
+    to(t+.04,pose,d,o.ease||"back.out(1.25)");
+    if(act==="wave")tl.fromTo(R.P,{eR:10},{eR:55,duration:.22,ease:"sine.inOut",yoyo:true,repeat:Math.max(1,Math.floor((o.hold||1.2)/.22)),immediateRender:false,onUpdate:up},t+d);
+  })}

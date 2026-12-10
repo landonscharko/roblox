@@ -7,7 +7,7 @@ const OL="#2a1c14",ow=w=>`stroke="${OL}" stroke-width="${w}" stroke-linejoin="ro
 function toonHead(k,o,skin){
   const mood=o.mood||"n",hair=o.gray?"#9c978e":(o.hair||"#3a2618"),sk2=shade(skin,-.18);
   const mouth={n:"M-14 34 Q0 37 14 32",sad:"M-14 38 Q0 29 14 38",smile:"M-17 30 Q0 46 17 30"}[mood];
-  const m=mood==="wow"?`<ellipse cx="0" cy="38" rx="8" ry="11" fill="#5a1e1a" ${ow(3)}/>`:`<path id="${k}-mo" data-d="${mouth}" d="${mouth}" fill="none" stroke="#4a1a12" stroke-width="5" stroke-linecap="round"/>`;
+  const m=mood==="wow"?`<ellipse cx="0" cy="38" rx="8" ry="11" fill="#5a1e1a" ${ow(3)}/>`:`<path id="${k}-mo" data-y="34" data-f="#5a1e1a" data-d="${mouth}" d="${mouth}" fill="none" stroke="#4a1a12" stroke-width="5" stroke-linecap="round"/>`;
   const brow=mood==="sad"?["M-36 -22 Q-24 -28 -10 -34","M10 -34 Q24 -28 36 -22"]:mood==="wow"?["M-36 -36 Q-23 -46 -9 -38","M9 -38 Q23 -46 36 -36"]:["M-36 -28 Q-23 -37 -9 -31","M9 -31 Q23 -37 36 -28"];
   const browC=o.gray?"#7d776e":shade(hair,-.2);
   if(o.back){return `<g id="${k}-hd"><g transform="translate(0,-304)"><ellipse rx="58" ry="64" fill="${skin}" ${ow(5)}/><path d="M-58 0 Q-60 -70 0 -72 Q60 -70 58 0 Q30 -18 0 -16 Q-30 -18 -58 0Z" fill="${o.hood||hair}" ${ow(5)}/>${o.hood?`<path d="M-62 -10 Q-70 60 -40 96 L40 96 Q70 60 62 -10" fill="${o.hood}" ${ow(5)}/>`:""}</g></g>`}
@@ -18,7 +18,7 @@ function toonHead(k,o,skin){
   const ears=`<ellipse cx="-58" cy="6" rx="11" ry="16" fill="${skin}" ${ow(4)}/><ellipse cx="58" cy="6" rx="11" ry="16" fill="${skin}" ${ow(4)}/>`;
   const face=`<ellipse rx="57" ry="64" fill="${skin}" ${ow(5)}/><path d="M57 0 Q56 50 10 63 Q44 40 46 -10Z" fill="${sk2}" opacity=".55"/><ellipse cx="-22" cy="-40" rx="20" ry="10" fill="#fff" opacity=".18"/>`;
   const beard=o.beard?`<path d="M-50 8 Q-54 66 0 84 Q54 66 50 8 Q40 40 18 30 Q0 40 -18 30 Q-40 40 -50 8Z" fill="${o.gray?"#d8d3c8":shade(hair,-.05)}" ${ow(4)}/><path d="M-20 36 Q0 30 20 36" fill="none" stroke="${o.gray?"#b9b2a4":shade(hair,-.3)}" stroke-width="4"/>`:"";
-  const fc=`<g id="${k}-fc"><ellipse cx="-30" cy="22" rx="11" ry="7" fill="#e86a5a" opacity=".22"/><ellipse cx="30" cy="22" rx="11" ry="7" fill="#e86a5a" opacity=".22"/><ellipse id="${k}-eL" cx="-21" cy="-6" rx="6.5" ry="9.5" fill="#1d1410"/><ellipse id="${k}-eR" cx="21" cy="-6" rx="6.5" ry="9.5" fill="#1d1410"/><circle cx="-19" cy="-10" r="2.4" fill="#fff"/><circle cx="23" cy="-10" r="2.4" fill="#fff"/><path d="${brow[0]}" fill="none" stroke="${browC}" stroke-width="7" stroke-linecap="round"/><path d="${brow[1]}" fill="none" stroke="${browC}" stroke-width="7" stroke-linecap="round"/><path d="M-4 0 Q-12 18 -6 24 Q2 28 10 22" fill="${sk2}" ${ow(3.5)}/>${beard}${m}</g>`;
+  const fc=`<g id="${k}-fc"><ellipse cx="-30" cy="22" rx="11" ry="7" fill="#e86a5a" opacity=".22"/><ellipse cx="30" cy="22" rx="11" ry="7" fill="#e86a5a" opacity=".22"/><ellipse id="${k}-eL" cx="-21" cy="-6" rx="6.5" ry="9.5" fill="#1d1410"/><ellipse id="${k}-eR" cx="21" cy="-6" rx="6.5" ry="9.5" fill="#1d1410"/><circle cx="-19" cy="-10" r="2.4" fill="#fff"/><circle cx="23" cy="-10" r="2.4" fill="#fff"/><path id="${k}-bL" d="${brow[0]}" fill="none" stroke="${browC}" stroke-width="7" stroke-linecap="round"/><path id="${k}-bR" d="${brow[1]}" fill="none" stroke="${browC}" stroke-width="7" stroke-linecap="round"/><path d="M-4 0 Q-12 18 -6 24 Q2 28 10 22" fill="${sk2}" ${ow(3.5)}/>${beard}${m}</g>`;
   const crown=o.crown?`<path d="M-48 -52 L-52 -96 L-26 -74 L0 -106 L26 -74 L52 -96 L48 -52Z" fill="#f1c40f" ${ow(5)}/><circle cx="0" cy="-78" r="7" fill="#e63946"/>`:"";
   const helmet=o.helmet?`<path d="M-62 -8 Q-64 -84 0 -86 Q64 -84 62 -8 L52 -4 Q0 -28 -52 -4Z" fill="#9a7a42" ${ow(5)}/><path d="M-6 -86 L-6 -24 L6 -24 L6 -86Z" fill="#b8954f" ${ow(3)}/><path d="M0 -98 Q-26 -112 -12 -86 L12 -86 Q26 -112 0 -98Z" fill="#c0392b" ${ow(4)}/>`:"";
   const nemes=o.nemes?`<path d="M-70 14 Q-80 -88 0 -92 Q80 -88 70 14 L92 104 L48 104 L48 4 Q0 -36 -48 4 L-48 104 L-92 104Z" fill="#f1c40f" ${ow(5)}/><path d="M-62 -42 Q0 -76 62 -42 M-70 -10 Q0 -52 70 -10 M62 30 L80 96 M-62 30 L-80 96" fill="none" stroke="#2f5fd0" stroke-width="9"/>`:"";
@@ -27,7 +27,7 @@ function toonHead(k,o,skin){
 function toonMan(k,o){
   const col=o.col||"#3a5a9a",s=o.s||1,fl=o.flip?-1:1,x=o.x||0,y=o.y||0,sit=o.pose==="sit";
   const skin=o.skin||SKINS[Math.floor(kh(o.t||k)*3)+1],dk=shade(col,-.28),lt=shade(col,.22);
-  RIGIDS.push([k,x,y,o.pose||""]);
+  RIGIDS.push([k,x,y,o.pose||"",s,fl]);
   const hem=sit?-110:-22,hw=sit?44:58;
   const torso=`<g id="${k}-tor"><path d="M-40 -232 Q-46 -246 -24 -248 L24 -248 Q46 -246 40 -232 L${hw} ${hem} Q0 ${hem+12} ${-hw} ${hem}Z" fill="${col}" ${ow(5)}/>`+
    `<path d="M14 -246 Q40 -240 40 -230 L${hw} ${hem} Q${hw-14} ${hem+8} ${hw-26} ${hem+9} Q30 -120 14 -246Z" fill="${dk}" opacity=".55"/><path d="M-30 -236 Q-34 -150 -40 ${hem+4}" fill="none" stroke="${lt}" stroke-width="7" opacity=".5"/>`+

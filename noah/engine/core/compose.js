@@ -15,17 +15,21 @@ else SENT.forEach((txt,i)=>{const ws=txt.split(" ");const ln=ws.map(w=>w.length+
 // ---------- shots ----------
 let html="",plan=[],sid=0;const AMBSEG=[],CALLS=[];
 SH.forEach(([i,f0,f1,o],n)=>{
-  const id=++sid,s0=ST(i),dd=EN(i)-s0,t0=s0+dd*f0,d=dd*(f1-f0),last=n===SH.length-1;
+  const id=++sid,s0=ST(i),dd=EN(i)-s0,t0=s0+dd*f0,last=n===SH.length-1;
+  // o.to=[beat,frac]: one continuous shot that runs on across several narration beats
+  const d=o.to?(ST(o.to[0])+(EN(o.to[0])-ST(o.to[0]))*o.to[1])-t0:dd*(f1-f0);
   DEFS=[];
   const bg=o.bg==="burst"?BURST(id,...(o.bgA||[])):(BGLIB[o.bg]?BGLIB[o.bg](id):"");
   let mid=o.ex?o.ex(id):"";
   const ks=[];
   (o.c||[]).forEach((c,j)=>{const kk=`m${id}x${j}`;const oo=Object.assign({},TY[c.t],c.o||{});oo.x=c.x;oo.y=c.y;oo.s=c.s;oo.flip=c.flip;oo.t=c.t;mid+=man(kk,oo);
-    const act=c.act||"idle";ks.push({k:kk,act,dx:c.dx||300,x:c.x,y:c.y,dir:c.flip?85:-85,p0:c.p0||{},kf:c.kf||null,s:c.s||1,talk:!!c.talk});
+    const act=c.act||"idle";ks.push({k:kk,act,dx:c.dx||300,x:c.x,y:c.y,dir:c.flip?85:-85,p0:c.p0||{},kf:c.kf||null,s:c.s||1,talk:!!c.talk,tw:Array.isArray(c.talk)?c.talk:null,seq:c.seq||null});
     if((act==="walk"||act==="run")&&(c.s||1)>=.8){const per=act==="run"?.52:.95;let m=0;for(let t=t0+per/2;t<t0+d&&m<14;t+=per/2,m++)EV.step.push(RN(t+(j%2)*.05))}});
   // lip-sync: explicit c.talk, else the shot's only character when its narration quotes speech
   const spoken=words.filter(w=>w.t>=t0-.05&&w.t<t0+d);
-  let talker=ks.find(k=>k.talk);
+  // c.talk=[[a,b],...]: this character speaks the words inside those windows (seconds from shot start)
+  const talks=ks.filter(k=>k.tw).map(k=>({k:k.k,w:spoken.filter(w=>k.tw.some(([a,b])=>w.t>=t0+a&&w.t<t0+b)).map(w=>({w:w.w,t:RN(w.t),e:RN(w.e)}))}));
+  let talker=ks.find(k=>k.talk&&!k.tw);
   if(!talker&&ks.length===1&&spoken.length&&QUOTE.test(SENT[spoken[0].s]||""))talker=ks[0];
   const fg=o.fg?o.fg(id):"";
   const amb=o.amb??AMB_AUTO[o.bg]??"motes",light=o.light??LIGHT_AUTO[o.bg]??"none";
@@ -52,7 +56,7 @@ SH.forEach(([i,f0,f1,o],n)=>{
   if(o.toNight)fx+=FX.toNightJs(id,t0,d);
   if(t0>.1&&o.tr!=="cut")EV.whoosh.push(RN(t0));
   AMBSEG.push([RN(t0),RN(t0+dur),amb,o.bg||""]);
-  plan.push({id,t0,d:dur,tr:o.tr||"none",cam,fx,ks,talk:talker?{k:talker.k,w:spoken.map(w=>({w:w.w,t:RN(w.t),e:RN(w.e)}))}:null});
+  plan.push({id,t0,d:dur,tr:o.tr||"none",cam,fx,ks,talk:talker?{k:talker.k,w:spoken.map(w=>({w:w.w,t:RN(w.t),e:RN(w.e)}))}:null,talks,camk:o.camk?o.camk.map(([t,v,e])=>[RN(t0+t),v,e||"power2.inOut"]):null});
 });
 
 // ---------- captions: chunks end at punctuation; the spoken word lights up on its real time ----------
@@ -77,7 +81,7 @@ const TR={whip:(p)=>`tl.fromTo("#sh${p.id}",{x:${W},filter:"blur(16px)"},{x:0,fi
  cut:(p)=>`tl.fromTo("#sh${p.id}",{opacity:0},{opacity:1,duration:.04,ease:"none",immediateRender:false},${RN(p.t0)});`,none:()=>""};
 const outs=plan.map((p,n)=>{const nx=plan[n+1];if(!nx)return "";if(nx.tr==="whip")return `tl.fromTo("#sh${p.id}",{x:0,filter:"blur(0px)"},{x:${-Math.round(W*.6)},filter:"blur(12px)",duration:${OV},ease:"power3.in",immediateRender:false},${RN(nx.t0)});`;if(nx.tr==="push")return `tl.fromTo("#sh${p.id}",{y:0},{y:${-Math.round(H*.5)},duration:${OV+.1},ease:"power3.inOut",immediateRender:false},${RN(nx.t0)});`;return ""}).join("\n");
 const V=FMT==="vertical";
-const capCss=V?`left:40px;width:1000px;top:${CFG.captionTop||1480}px;font-size:96px;-webkit-text-stroke:16px #000`:`left:160px;width:1600px;top:${CFG.captionTop||952}px;font-size:66px;-webkit-text-stroke:12px #000`;
+const capCss=V?`left:60px;width:880px;top:${CFG.captionTop||1400}px;font-size:92px;-webkit-text-stroke:16px #000`:`left:160px;width:1600px;top:${CFG.captionTop||952}px;font-size:66px;-webkit-text-stroke:12px #000`;
 const hookCss=V?`left:40px;width:1000px;top:190px;font-size:116px`:`left:360px;width:1200px;top:300px;font-size:124px`;
 const HOOKD=CFG.hookDur||(V?2.6:3.2);
 if(CFG.hook){EV.riser.push(0);EV.boom.push(.08)}
@@ -90,7 +94,7 @@ html,body{margin:0;padding:0;background:#111}
 #world{position:absolute;inset:0;transform-origin:50% 50%}
 #grain{position:absolute;inset:-128px;background:url(assets/grain.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:499}
 #leak{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,170,60,0) 20%,rgba(255,190,90,.55) 45%,rgba(255,120,60,.35) 60%,rgba(255,170,60,0) 80%);opacity:0;mix-blend-mode:screen;pointer-events:none;z-index:498}
-.call{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:${V?CFG.calloutTop||330:150}px;font-family:'Oswald',sans-serif;font-weight:700;font-size:${V?104:92}px;line-height:1;color:#fff;padding:18px 34px;border:10px solid #000;border-radius:18px;white-space:nowrap;-webkit-text-stroke:3px #000;paint-order:stroke fill;box-shadow:0 14px 0 rgba(0,0,0,.35);z-index:650}
+.call{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;max-width:${V?860:1500}px;text-align:center;top:${V?CFG.calloutTop||330:150}px;font-family:'Oswald',sans-serif;font-weight:700;font-size:${V?104:92}px;line-height:1;color:#fff;padding:18px 34px;border:10px solid #000;border-radius:18px;white-space:normal;-webkit-text-stroke:3px #000;paint-order:stroke fill;box-shadow:0 14px 0 rgba(0,0,0,.35);z-index:650}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:501}
 #dip{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:502}
 .cap{position:absolute;${capCss};text-align:center;font-family:'Oswald',sans-serif;font-weight:700;line-height:1.08;color:#fff;paint-order:stroke fill;letter-spacing:2px;z-index:600}
@@ -114,16 +118,23 @@ ${capHtml}
 ${lib}
 RIGIDS.length=0;RIGIDS.push(...${JSON.stringify(RIGIDS)});
 initRigs();
-const PLAN=${JSON.stringify(plan.map(p=>({id:p.id,t0:p.t0,d:p.d,cam:p.cam,ks:p.ks,talk:p.talk})))};
+const PLAN=${JSON.stringify(plan.map(p=>({id:p.id,t0:p.t0,d:p.d,cam:p.cam,ks:p.ks,talk:p.talk,talks:p.talks,camk:p.camk})))};
 const tl=gsap.timeline({paused:true});
 PLAN.forEach(p=>{const c=p.cam,o=c.ox+" "+c.oy,E="power1.inOut";
+ if(p.camk){// keyframed camera in scene coordinates: {cx,cy} is the point at frame centre, s the zoom; the far layer lags for depth
+  const C=Object.assign({},p.camk[0][1]),c0=Object.assign({},C),cam=document.getElementById("cam"+p.id),bgl=document.getElementById("bgl"+p.id),fgl=document.getElementById("fgl"+p.id);
+  const ap=()=>{cam.setAttribute("transform","translate("+(${W}/2-C.s*C.cx).toFixed(2)+" "+(${H}/2-C.s*C.cy).toFixed(2)+") scale("+C.s.toFixed(4)+")");bgl.setAttribute("transform","translate("+((C.cx-c0.cx)*.38).toFixed(2)+" "+((C.cy-c0.cy)*.2).toFixed(2)+")");fgl.setAttribute("transform","translate("+(-(C.cx-c0.cx)*.25).toFixed(2)+" 0)")};
+  ap();tl.fromTo(C,Object.assign({},c0),Object.assign({},c0,{duration:.01,immediateRender:false,onUpdate:ap}),p.t0);
+  for(let i=1;i<p.camk.length;i++){const [t,v,e]=p.camk[i],pv=p.camk[i-1];const from=Object.assign({},c0,...p.camk.slice(0,i).map(q=>q[1]));tl.fromTo(C,from,Object.assign({},from,v,{duration:Math.max(.05,t-pv[0]),ease:e,immediateRender:false,onUpdate:ap}),pv[0])}
+ }else{
  tl.fromTo("#cam"+p.id,{scale:c.s0,x:c.x0,y:c.y0,svgOrigin:o},{scale:c.s1,x:c.x1,y:c.y1,svgOrigin:o,duration:p.d,ease:E,immediateRender:false},p.t0);
  // parallax: the far layer moves and zooms less than the camera, the near layer more
  tl.fromTo("#bgl"+p.id,{scale:1,x:-c.x0*.45,y:-c.y0*.45,svgOrigin:o},{scale:Math.pow(c.s0/c.s1,.42),x:-c.x1*.45,y:-c.y1*.45,svgOrigin:o,duration:p.d,ease:E,immediateRender:false},p.t0);
- tl.fromTo("#fgl"+p.id,{scale:1,x:c.x0*.3,svgOrigin:o},{scale:Math.pow(c.s1/c.s0,.35),x:c.x1*.3,svgOrigin:o,duration:p.d,ease:E,immediateRender:false},p.t0);
+ tl.fromTo("#fgl"+p.id,{scale:1,x:c.x0*.3,svgOrigin:o},{scale:Math.pow(c.s1/c.s0,.35),x:c.x1*.3,svgOrigin:o,duration:p.d,ease:E,immediateRender:false},p.t0);}
  p.ks.forEach(a=>{const k=a.k;if(Object.keys(a.p0).length)startPose(k,a.p0);
-  if(a.kf){kf(tl,k,p.t0+.05,a.kf);base(tl,k,p.t0,p.d,.6)}else{const f=ACT[a.act]||ACT.idle;f(tl,k,p.t0,p.d,a.dx,[0,0,0,a.x,a.y,0,0,a.dir,a.s]);}});
+  if(a.seq){runSeq(tl,k,p.t0,p.d,a)}else if(a.kf){kf(tl,k,p.t0+.05,a.kf);base(tl,k,p.t0,p.d,.6)}else{const f=ACT[a.act]||ACT.idle;f(tl,k,p.t0,p.d,a.dx,[0,0,0,a.x,a.y,0,0,a.dir,a.s]);}});
  if(p.talk)talk(tl,p.talk.k,p.talk.w,p.t0,p.t0+p.d);
+ (p.talks||[]).forEach(q=>talk(tl,q.k,q.w,p.t0,p.t0+p.d));
 });
 ${plan.map(p=>TR[p.tr](p)).join("\n")}
 ${outs}
