@@ -1,7 +1,7 @@
 {
  "format":"vertical","fps":60,"style":"toon","kits":[],
  "output":"daniel_lions_den",
- "lead":0.25,"tail":1.4,"overlap":0.25,"hookDur":2.4,"loudness":-14,
+ "lead":0.25,"tail":1.2,"overlap":0.25,"hookDur":2.4,"loudness":-14,
  "hook":"HE WOULD NOT<br>STOP PRAYING",
  "music":{"mood":"tense","bpm":84},
  "emphasis":["lions","lion's","lions'","daniel","darius","king","law","thirty","den","stone","angel","pray","praying","prayed","dawn","scratch","god","watching","heartbroken"],
