@@ -122,7 +122,7 @@ PLAN.forEach(p=>{const c=p.cam,o=c.ox+" "+c.oy,E="power1.inOut";
  tl.fromTo("#bgl"+p.id,{scale:1,x:-c.x0*.45,y:-c.y0*.45,svgOrigin:o},{scale:Math.pow(c.s0/c.s1,.42),x:-c.x1*.45,y:-c.y1*.45,svgOrigin:o,duration:p.d,ease:E,immediateRender:false},p.t0);
  tl.fromTo("#fgl"+p.id,{scale:1,x:c.x0*.3,svgOrigin:o},{scale:Math.pow(c.s1/c.s0,.35),x:c.x1*.3,svgOrigin:o,duration:p.d,ease:E,immediateRender:false},p.t0);
  p.ks.forEach(a=>{const k=a.k;if(Object.keys(a.p0).length)startPose(k,a.p0);
-  if(a.kf){kf(tl,k,p.t0+.05,a.kf);base(tl,k,p.t0,p.d,.6)}else{const f=ACT[a.act]||ACT.idle;f(tl,k,p.t0,p.d,a.dx,[0,0,0,a.x,a.y,0,0,a.dir]);}});
+  if(a.kf){kf(tl,k,p.t0+.05,a.kf);base(tl,k,p.t0,p.d,.6)}else{const f=ACT[a.act]||ACT.idle;f(tl,k,p.t0,p.d,a.dx,[0,0,0,a.x,a.y,0,0,a.dir,a.s]);}});
  if(p.talk)talk(tl,p.talk.k,p.talk.w,p.t0,p.t0+p.d);
 });
 ${plan.map(p=>TR[p.tr](p)).join("\n")}

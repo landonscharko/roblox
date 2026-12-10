@@ -27,19 +27,19 @@ function initRigs(){RIGIDS.forEach(([k,x,y,pose])=>{RIG[k]={P:Object.assign({},B
 function draw(k){
   const R=RIG[k],P=R.P,e=R.e,g=n=>e[n]||(e[n]=document.getElementById(k+"-"+n));
   const S=Math.sin,Co=Math.cos,w=P.walk,ph=P.ph;
-  const lA=P.hL+w*30*S(ph),rA=P.hR-w*30*S(ph),lK=P.kL+w*44*Math.max(0,Co(ph)),rK=P.kR+w*44*Math.max(0,-Co(ph));
-  const T1=62,T2=62,bob=w*7*Math.abs(Math.sin(ph))+P.bb;
+  const lA=P.hL+w*30*S(ph),rA=P.hR-w*30*S(ph),lK=P.kL+Math.min(1,w)*40*Math.max(0,Co(ph)),rK=P.kR+Math.min(1,w)*40*Math.max(0,-Co(ph));
+  const T1=62,T2=62,bob=w*4.5*Math.abs(Math.sin(ph))+P.bb;
   const ext=(a,kk)=>T1*Co(a*D2R)+T2*Co((a-kk)*D2R);
   const H=-(Math.max(ext(lA,lK),ext(rA,rK))+6);
   const leg=(n,hx,a,kk)=>{const hy=H;const kx=hx+T1*S(a*D2R),ky=hy+T1*Co(a*D2R);const b=(a-kk)*D2R;const ax=kx+T2*S(b),ay=ky+T2*Co(b);g(n).setAttribute("d",`M${hx} ${hy} L${kx.toFixed(1)} ${ky.toFixed(1)} L${ax.toFixed(1)} ${ay.toFixed(1)} L${(ax+17).toFixed(1)} ${(ay+0).toFixed(1)}`)};
   leg("LL",-9,lA,lK);leg("LR",9,rA,rK);
   g("up").setAttribute("transform",`translate(0,${(H+124-bob*.35).toFixed(1)}) rotate(${P.lean.toFixed(2)} 0 -124)`);
-  const tor=g("tor");if(tor)tor.setAttribute("transform",`translate(0,-238) skewX(${(w*5*S(ph+.6)+P.cs).toFixed(2)}) translate(0,238)`);
+  const tor=g("tor");if(tor)tor.setAttribute("transform",`translate(0,-238) skewX(${(w*2.2*S(ph+.6)+P.cs).toFixed(2)}) translate(0,238)`);
   const gg=g("g");const sqx=1+P.sq*.12,sqy=1-P.sq*.16;gg.setAttribute("transform",`translate(0,${(-P.jy-bob*.65).toFixed(1)}) scale(${sqx.toFixed(3)},${sqy.toFixed(3)})`);
   const shd=g("sh");if(shd){const k2=Math.max(.35,1-P.jy/420);shd.setAttribute("transform",`scale(${k2.toFixed(3)},${k2.toFixed(3)})`);shd.setAttribute("opacity",k2.toFixed(2))}
   const sy=-228-P.br*1.6,L1=46,L2=54;
   const armf=(sd,sx,a,el)=>{const a1=(a+P.asw*(sd==="L"?-1:1))*D2R,a2=(a+P.asw*(sd==="L"?-1:1)+el)*D2R;const ex=sx+L1*S(a1),ey=sy+L1*Co(a1),hx=ex+L2*S(a2),hy=ey+L2*Co(a2);const d=`M${sx} ${sy.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${hx.toFixed(1)} ${hy.toFixed(1)}`;g("A"+sd+"i").setAttribute("d",d);g("A"+sd+"c").setAttribute("d",d);const h=g("H"+sd);h.setAttribute("cx",hx.toFixed(1));h.setAttribute("cy",hy.toFixed(1));const it=g("I"+sd);if(it)it.setAttribute("transform",`translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(-(a+P.asw*(sd==="L"?-1:1)+el)+P["i"+sd]).toFixed(1)})`)};
-  armf("L",-22,P.aL-w*24*S(ph),P.eL+w*14);armf("R",22,P.aR+w*24*S(ph),P.eR+w*14);
+  const aw=Math.min(1,w*1.15);armf("L",-22,P.aL-aw*20*S(ph),P.eL+aw*12);armf("R",22,P.aR+aw*20*S(ph),P.eR+aw*12);
   g("hd").setAttribute("transform",`translate(0,${(-P.br*1.4).toFixed(1)}) rotate(${(P.hd+P.hs*2.2+w*1.5*S(ph*2)).toFixed(2)} 0 -246)`);
   const fc=g("fc");if(fc)fc.setAttribute("transform",`translate(${P.ex.toFixed(1)},${P.ey})`);
   const mo=g("mo");if(mo){if(P.mo>.04){const o2=(4+P.mo*15).toFixed(1);mo.setAttribute("d",`M-12 25 Q0 ${(25+ +o2).toFixed(1)} 12 25 Q0 21 -12 25Z`);mo.setAttribute("fill",K.ink)}else if(mo.getAttribute("fill")!=="none"){mo.setAttribute("d",mo.dataset.d);mo.setAttribute("fill","none")}}
@@ -61,7 +61,7 @@ const POSES={
  raise:{aL:-150,eL:-8,aR:150,eR:8},
  spread:{aL:-78,eL:-8,aR:78,eR:8},
  point:{aR:88,eR:0,aL:-5,eL:-4},
- bow:{lean:30,hd:14,aL:-14,eL:-10,aR:14,eR:10},
+ bow:{lean:13,hd:20,aL:-14,eL:-10,aR:14,eR:10},
  lookup:{hd:-9,ey:-8,aL:-8,aR:8},
 };
 function startPose(k,pr){const R=RIG[k];R.P0=Object.assign({},BASEP,R.P0||{},pr);Object.assign(R.P,R.P0);draw(k)}
@@ -71,14 +71,16 @@ function actHold(name){return (tl,k,t0,d,dx,a)=>{const R=RIG[k];const pr=POSES[n
   const f={},t={};Object.keys(pr).forEach(n=>{f[n]=from[n];t[n]=tgt[n]});
   const HK=["hd","ey"],hf={},ht={},bf={},bt={};Object.keys(f).forEach(n=>{if(HK.includes(n)){hf[n]=f[n];ht[n]=t[n]}else{bf[n]=f[n];bt[n]=t[n]}});
   if(Object.keys(ht).length)tl.fromTo(R.P,hf,Object.assign(ht,{duration:.38,ease:"power3.out",immediateRender:false,onUpdate:()=>draw(k)}),t0+.04);
-  if(Object.keys(bt).length){tl.fromTo(R.P,{sq:0},{sq:.35,duration:.1,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false,onUpdate:()=>draw(k)},t0+.06);tl.fromTo(R.P,bf,Object.assign(bt,{duration:lead+.25,ease:"back.out(1.6)",immediateRender:false,onUpdate:()=>draw(k)}),t0+.14)}
+  if(Object.keys(bt).length){tl.fromTo(R.P,{sq:0},{sq:.12,duration:.1,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false,onUpdate:()=>draw(k)},t0+.06);tl.fromTo(R.P,bf,Object.assign(bt,{duration:lead+.25,ease:"back.out(1.2)",immediateRender:false,onUpdate:()=>draw(k)}),t0+.14)}
   base(tl,k,t0,d)}}
 ["idle","think","raise","spread","point","bow","lookup"].forEach(n=>ACT[n]=actHold(n));
-ACT.sway=(tl,k,t0,d)=>{base(tl,k,t0,d);loop(tl,k,t0,d,"lean",-3,3,1.8)};
+ACT.sway=(tl,k,t0,d)=>{base(tl,k,t0,d);loop(tl,k,t0,d,"lean",-1.5,1.5,2.2)};
 ACT.still=(tl,k,t0,d)=>{base(tl,k,t0,d,.5)};
-ACT.walk=(tl,k,t0,d,dx)=>{const R=RIG[k];const n=Math.max(1,Math.round(d/.95));
-  tl.fromTo(R.P,{ph:0,x:0,walk:0},{ph:n*2*Math.PI,x:dx,walk:1,duration:d,ease:"none",immediateRender:false,onUpdate:()=>draw(k)},t0);
-  tl.fromTo(R.P,{lean:0},{lean:4,duration:.4,immediateRender:false,onUpdate:()=>draw(k)},t0);
+function gait(d,dx,s,base){const v=Math.abs(dx)/Math.max(.3,d)/(s||1),T=Math.max(base*.85,Math.min(base*1.7,base*Math.sqrt(260/Math.max(40,v))));const n=Math.max(1,Math.round(d/T));
+  const stride=Math.abs(dx)/(s||1)/n/2,A=Math.asin(Math.min(.6,stride/4/124))/D2R;return {n,w:Math.max(.22,Math.min(1.25,A/30))}}
+ACT.walk=(tl,k,t0,d,dx,a)=>{const R=RIG[k];const g=gait(d,dx,a&&a[8],1.05);
+  tl.fromTo(R.P,{ph:0,x:0,walk:0},{ph:g.n*2*Math.PI,x:dx,walk:g.w,duration:d,ease:"none",immediateRender:false,onUpdate:()=>draw(k)},t0);
+  tl.fromTo(R.P,{lean:0},{lean:1.5,duration:.4,immediateRender:false,onUpdate:()=>draw(k)},t0);
   loop(tl,k,t0,d,"hs",-1,1,.5);blinks(tl,k,t0,d)};
 ACT.fall=(tl,k,t0,d,dx,a)=>{const R=RIG[k];base(tl,k,t0,d*.45);const t1=t0+d*.45;
   tl.fromTo(R.P,{aL:-8,aR:8,eL:-6,eR:6,rot:0,hd:0},{aL:-120,aR:120,eL:-20,eR:20,rot:a[7],hd:-20,duration:.75,ease:"power3.in",immediateRender:false,onUpdate:()=>draw(k)},t1);
@@ -86,17 +88,17 @@ ACT.fall=(tl,k,t0,d,dx,a)=>{const R=RIG[k];base(tl,k,t0,d*.45);const t1=t0+d*.45
 ACT.lie=(tl,k,t0,d,dx,a)=>{const R=RIG[k];tl.set(R.P,{rot:a[7],aL:-100,aR:100,eL:-15,eR:15},t0);tl.call(()=>draw(k),null,t0+.001);blinks(tl,k,t0,d)};
 
 // ----- v3 actions -----
-ACT.run=(tl,k,t0,d,dx)=>{const R=RIG[k];const n=Math.max(1,Math.round(d/.52));
-  tl.fromTo(R.P,{ph:0,x:0,walk:0,bb:0},{ph:n*2*Math.PI,x:dx,walk:1.45,bb:4,duration:d,ease:"none",immediateRender:false,onUpdate:()=>draw(k)},t0);
-  tl.fromTo(R.P,{lean:0,eL:-6,eR:6},{lean:12,eL:-70,eR:70,duration:.3,ease:"power2.out",immediateRender:false,onUpdate:()=>draw(k)},t0);loop(tl,k,t0,d,"cs",-5,5,.26);blinks(tl,k,t0,d)};
+ACT.run=(tl,k,t0,d,dx,a)=>{const R=RIG[k];const g=gait(d,dx,a&&a[8],.62),n=g.n;
+  tl.fromTo(R.P,{ph:0,x:0,walk:0,bb:0},{ph:n*2*Math.PI,x:dx,walk:Math.max(.9,g.w*1.1),bb:3,duration:d,ease:"none",immediateRender:false,onUpdate:()=>draw(k)},t0);
+  tl.fromTo(R.P,{lean:0,eL:-6,eR:6},{lean:6,eL:-70,eR:70,duration:.3,ease:"power2.out",immediateRender:false,onUpdate:()=>draw(k)},t0);loop(tl,k,t0,d,"cs",-2,2,.31);blinks(tl,k,t0,d)};
 ACT.jump=(tl,k,t0,d,dx)=>{const R=RIG[k];base(tl,k,t0,d,.6);const t1=t0+Math.min(.5,d*.25);
   kf(tl,k,t1,[[.18,{sq:1,kL:40,kR:40,hL:20,hR:-20,aL:20,aR:-20},"power2.in"],[.06,{sq:-.6,kL:0,kR:0,hL:0,hR:0,aL:-160,aR:160},"power2.out"],[.5,{kL:30,kR:30,sq:0},"sine.inOut"],[.16,{sq:.8,kL:35,kR:35},"power2.in"],[.3,{sq:0,kL:0,kR:0,aL:-8,aR:8},"back.out(2)"]]);
   tl.fromTo(R.P,{jy:0},{jy:170,duration:.33,ease:"power2.out",yoyo:true,repeat:1,immediateRender:false,onUpdate:()=>draw(k)},t1+.22)};
 ACT.kneel=(tl,k,t0,d)=>{kf(tl,k,t0+.05,[[.5,{kL:95,hL:-10,kR:10,hR:80,lean:8,hd:10,aL:-40,eL:-120,aR:40,eR:120},"power2.inOut"]]);base(tl,k,t0+.6,d-.6,.5)};
 ACT.cheer=(tl,k,t0,d)=>{const R=RIG[k];base(tl,k,t0,d);tl.fromTo(R.P,{aL:-8,aR:8},{aL:-150,aR:150,duration:.3,ease:"back.out(2)",immediateRender:false,onUpdate:()=>draw(k)},t0+.1);
   tl.fromTo(R.P,{jy:0},{jy:38,duration:.22,ease:"power2.out",yoyo:true,repeat:Math.max(1,Math.floor((d-.4)/.22)),immediateRender:false,onUpdate:()=>draw(k)},t0+.2+kh(k)*.2)};
-ACT.strike=(tl,k,t0,d)=>{base(tl,k,t0,d,.6);kf(tl,k,t0+.15,[[.32,{aR:-160,eR:-40,lean:-8,hd:-4},"power2.out"],[.1,{aR:110,eR:10,lean:14,hd:6},"power4.in"],[.5,{aR:60,eR:20,lean:4,hd:0},"power2.out"]])};
-ACT.cower=(tl,k,t0,d)=>{kf(tl,k,t0+.05,[[.25,{lean:-10,aL:-140,eL:-120,aR:140,eR:120,hd:12,sq:.4},"back.out(2)"]]);loop(tl,k,t0+.3,d-.3,"wx",-3,3,.09)};
+ACT.strike=(tl,k,t0,d)=>{base(tl,k,t0,d,.6);kf(tl,k,t0+.15,[[.32,{aR:-160,eR:-40,lean:-8,hd:-4},"power2.out"],[.1,{aR:110,eR:10,lean:7,hd:6},"power4.in"],[.5,{aR:60,eR:20,lean:2,hd:0},"power2.out"]])};
+ACT.cower=(tl,k,t0,d)=>{kf(tl,k,t0+.05,[[.3,{lean:-5,aL:-140,eL:-120,aR:140,eR:120,hd:12,sq:.15},"power2.out"]]);loop(tl,k,t0+.3,d-.3,"wx",-3,3,.09)};
 // lip-sync: mouth flaps on each spoken word, head nods on stressed words, hands gesture on long phrases
 function talk(tl,k,words,t0,t1){let n=0;words.forEach(w=>{if(w.t<t0-.05||w.t>t1)return;const dur=Math.max(.09,Math.min(.4,w.e-w.t));const R=RIG[k];
   tl.fromTo(R.P,{mo:0},{mo:.55+((n*37)%40)/100,duration:dur*.45,ease:"power1.out",yoyo:true,repeat:1,immediateRender:false,onUpdate:()=>draw(k)},w.t);
