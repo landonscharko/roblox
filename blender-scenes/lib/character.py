@@ -256,8 +256,8 @@ class Person:
     def _materials(self, skin, robe, headcloth, belt, beard):
         self.m_skin = flat(self.name + "_skin", skin, rough=0.48, sss=0.25, noise_bump=0.08)
         self.m_eye = flat(self.name + "_eye", (0.10, 0.07, 0.05), rough=0.05, spec=0.9)
-        self.m_robe = pbr(self.name + "_robe", "rough_linen", tint=robe, scale=6.0, normal=0.8, lum=1.8)
-        self.m_head = pbr(self.name + "_headcloth", "rough_linen", tint=headcloth, scale=7.0, normal=0.6, lum=1.8)
+        self.m_robe = pbr(self.name + "_robe", "rough_linen", tint=robe, scale=6.0, normal=0.8, lum=1.25)
+        self.m_head = pbr(self.name + "_headcloth", "rough_linen", tint=headcloth, scale=7.0, normal=0.6, lum=1.25)
         self.m_belt = pbr(self.name + "_belt", "brown_leather", tint=belt, scale=4.0)
         self.m_hair = flat(self.name + "_hair", beard, rough=0.55, spec=0.3)
 
