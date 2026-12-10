@@ -65,6 +65,7 @@ for ci in range(int(T / clen) + 2):
             fr = f(n) * 2 ** (det / 12)
             w = sum(np.sin(2 * np.pi * fr * h * tt + h) / h ** 1.6 for h in range(1, 7))  # soft saw-like string tone
             seg = slice(int(t0 * SR), min(N, int(t0 * SR) + L)); m = seg.stop - seg.start
+            if m <= 0: continue
             (musL if side == 0 else musR)[seg] += .05 * (a * w)[:m]
 pad = np.stack([bp(musL, hi=2200), bp(musR, hi=2200)])
 pulse = np.zeros(N)
