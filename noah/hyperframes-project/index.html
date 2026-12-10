@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:"Trebuchet MS",Verdana,sans-serif}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden}
+.sky1{background:linear-gradient(#8cc8ff,#e6f6ff)}
+.sky2{background:linear-gradient(#4a5278,#8a92b8)}
+.sky3{background:linear-gradient(#b8d8f4,#faf0d2)}
+.abs{position:absolute}
+.sun{width:130px;height:130px;border-radius:50%;background:#ffdc46;box-shadow:0 0 0 22px rgba(255,220,70,.35),0 0 80px 40px rgba(255,220,70,.4);right:170px;top:90px}
+.sun::before,.sun::after{content:"";position:absolute;top:48px;width:12px;height:16px;border-radius:50%;background:#7a4616}
+.sun::before{left:34px}.sun::after{right:34px}
+.cloud{width:260px;height:90px;background:#fff;border-radius:60px}
+.cloud::before{content:"";position:absolute;left:40px;top:-45px;width:110px;height:110px;border-radius:50%;background:#fff}
+.cloud::after{content:"";position:absolute;left:110px;top:-30px;width:90px;height:90px;border-radius:50%;background:#fff}
+.dark .cloud,.cloud.dk{background:#5c6288}.cloud.dk::before,.cloud.dk::after{background:#5c6288}
+.hill{position:absolute;border-radius:50%;background:#6ebe5a}
+.hill.b{background:#5fae4e}
+.sea{position:absolute;left:-100px;right:-100px;border-radius:45% 55% 0 0/30px 30px 0 0}
+.cap{position:absolute;left:120px;right:120px;bottom:60px;padding:30px 50px;border-radius:40px;background:rgba(0,0,0,.55);color:#fff;font-size:68px;font-weight:700;line-height:1.3;text-align:center}
+.big{position:absolute;left:0;right:0;text-align:center;color:#1b3a7a;font-weight:900;text-shadow:0 6px 0 rgba(255,255,255,.7)}
+svg{position:absolute;overflow:visible}
+.rain{position:absolute;width:5px;height:42px;background:#bcd8ff;border-radius:3px;transform:rotate(12deg)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="36" data-width="1920" data-height="1080">
+
+<audio id="music" src="assets/music.wav" data-start="0" data-duration="36" data-track-index="9" data-volume="0.5"></audio>
+
+<!-- SCENE 1 -->
+<div id="s1" class="scene sky1 clip" data-start="0" data-duration="6" data-track-index="0">
+  <div class="abs sun" id="sun1"></div>
+  <div class="abs cloud" id="c1a" style="left:200px;top:200px"></div>
+  <div class="abs cloud" id="c1b" style="left:1000px;top:130px;transform:scale(.8)"></div>
+  <div class="hill" style="left:-500px;top:760px;width:1700px;height:900px"></div>
+  <div class="hill b" style="left:800px;top:820px;width:1900px;height:900px"></div>
+  <svg id="noah1" width="260" height="400" viewBox="0 0 260 400" style="left:700px;top:330px">
+    <rect x="45" y="150" width="170" height="220" rx="40" fill="#4a72cc"/>
+    <circle cx="130" cy="95" r="62" fill="#f0c8a0"/>
+    <path d="M68 90 A62 62 0 0 1 192 90 Q130 60 68 90Z" fill="#e2e2e2"/>
+    <path d="M70 110 Q130 280 190 110 Q130 150 70 110Z" fill="#eee"/>
+    <circle cx="105" cy="92" r="7" fill="#222"/><circle cx="155" cy="92" r="7" fill="#222"/>
+    <g id="arm1"><rect x="200" y="170" width="90" height="30" rx="15" fill="#f0c8a0" transform="rotate(-50 200 185)"/></g>
+  </svg>
+  <div class="abs" id="tree1" style="left:200px;top:380px"><svg width="260" height="420"><rect x="110" y="200" width="40" height="220" fill="#6e4628"/><circle cx="130" cy="130" r="120" fill="#33963c"/></svg></div>
+  <div class="big" id="title1" style="top:150px;font-size:170px">Noah’s Ark</div>
+  <div class="big" id="sub1" style="top:350px;font-size:62px;font-weight:700">A Bible story for kids</div>
+  <div class="cap" id="cap1">Long ago, Noah loved God<br>and tried to do what was right.</div>
+</div>
+
+<!-- SCENE 2 -->
+<div id="s2" class="scene sky1 clip" data-start="6" data-duration="6" data-track-index="0">
+  <div class="abs sun"></div>
+  <div class="abs cloud" style="left:350px;top:180px"></div>
+  <div class="hill" style="left:-500px;top:780px;width:1700px;height:900px"></div>
+  <div class="hill b" style="left:800px;top:840px;width:1900px;height:900px"></div>
+  <svg width="900" height="520" viewBox="0 0 900 520" style="left:500px;top:200px">
+    <g id="ark2">
+      <polygon id="hull2" points="30,260 870,260 740,430 160,430" fill="#96602f"/>
+      <g stroke="#6e411e" stroke-width="6"><line x1="50" y1="295" x2="850" y2="295"/><line x1="90" y1="330" x2="810" y2="330"/><line x1="115" y1="365" x2="785" y2="365"/><line x1="140" y1="400" x2="760" y2="400"/></g>
+      <g id="house2"><rect x="250" y="110" width="400" height="150" fill="#be8246"/><polygon points="220,110 450,10 680,110" fill="#a03c32"/>
+        <circle cx="330" cy="180" r="24" fill="#ffeb96"/><circle cx="450" cy="180" r="24" fill="#ffeb96"/><circle cx="570" cy="180" r="24" fill="#ffeb96"/></g>
+    </g>
+  </svg>
+  <svg id="noah2" width="220" height="340" viewBox="0 0 260 400" style="left:230px;top:430px">
+    <rect x="45" y="150" width="170" height="220" rx="40" fill="#4a72cc"/><circle cx="130" cy="95" r="62" fill="#f0c8a0"/>
+    <path d="M68 90 A62 62 0 0 1 192 90 Q130 60 68 90Z" fill="#e2e2e2"/><path d="M70 110 Q130 280 190 110 Q130 150 70 110Z" fill="#eee"/>
+    <circle cx="105" cy="92" r="7" fill="#222"/><circle cx="155" cy="92" r="7" fill="#222"/>
+    <g id="hammer"><rect x="200" y="170" width="90" height="30" rx="15" fill="#f0c8a0" transform="rotate(-50 200 185)"/><rect x="262" y="90" width="70" height="30" rx="6" fill="#555" transform="rotate(-50 262 105)"/></g>
+  </svg>
+  <div class="cap" id="cap2">God said, “Noah, build a great big boat!”<br>So Noah built the ark.</div>
+</div>
+
+<!-- SCENE 3 -->
+<div id="s3" class="scene sky1 clip" data-start="12" data-duration="6" data-track-index="0">
+  <div class="abs sun"></div>
+  <div class="abs cloud" style="left:250px;top:170px"></div>
+  <div class="hill" style="left:-500px;top:760px;width:1700px;height:900px"></div>
+  <div class="hill b" style="left:800px;top:820px;width:1900px;height:900px"></div>
+  <svg width="760" height="450" viewBox="0 0 900 520" style="left:1060px;top:300px">
+    <polygon points="30,260 870,260 740,430 160,430" fill="#96602f"/>
+    <g stroke="#6e411e" stroke-width="6"><line x1="50" y1="295" x2="850" y2="295"/><line x1="90" y1="330" x2="810" y2="330"/><line x1="115" y1="365" x2="785" y2="365"/></g>
+    <rect x="250" y="110" width="400" height="150" fill="#be8246"/><polygon points="220,110 450,10 680,110" fill="#a03c32"/>
+    <circle cx="330" cy="180" r="24" fill="#ffeb96"/><circle cx="450" cy="180" r="24" fill="#ffeb96"/><circle cx="570" cy="180" r="24" fill="#ffeb96"/>
+  </svg>
+  <div class="abs" id="herd" style="left:0;top:0;width:100%;height:100%">
+    <div class="abs pair" style="left:-2400px;top:560px"><span class="em">🐘</span><span class="em">🐘</span></div>
+    <div class="abs pair" style="left:-1800px;top:560px"><span class="em">🦒</span><span class="em">🦒</span></div>
+    <div class="abs pair" style="left:-1200px;top:560px"><span class="em">🦁</span><span class="em">🦁</span></div>
+    <div class="abs pair" style="left:-600px;top:560px"><span class="em">🐰</span><span class="em">🐰</span></div>
+  </div>
+  <style>.em{font-size:140px;display:inline-block;margin-right:30px}.pair{white-space:nowrap}</style>
+  <div class="cap" id="cap3">Two by two, all the animals came,<br>big ones and small ones too!</div>
+</div>
+
+<!-- SCENE 4 -->
+<div id="s4" class="scene sky2 clip dark" data-start="18" data-duration="6" data-track-index="0">
+  <div class="abs cloud dk" style="left:100px;top:140px;transform:scale(1.5)"></div>
+  <div class="abs cloud dk" style="left:800px;top:100px;transform:scale(1.6)"></div>
+  <div class="abs cloud dk" style="left:1400px;top:180px;transform:scale(1.3)"></div>
+  <div id="rainbox" class="abs" style="inset:0"></div>
+  <div class="sea" id="sea4a" style="top:760px;height:400px;background:#2a5096"></div>
+  <svg id="ark4" width="900" height="520" viewBox="0 0 900 520" style="left:510px;top:280px;transform-origin:450px 400px">
+    <polygon points="30,260 870,260 740,430 160,430" fill="#96602f"/>
+    <g stroke="#6e411e" stroke-width="6"><line x1="50" y1="295" x2="850" y2="295"/><line x1="90" y1="330" x2="810" y2="330"/><line x1="115" y1="365" x2="785" y2="365"/></g>
+    <rect x="250" y="110" width="400" height="150" fill="#be8246"/><polygon points="220,110 450,10 680,110" fill="#a03c32"/>
+    <circle cx="330" cy="180" r="24" fill="#ffeb96"/><circle cx="450" cy="180" r="24" fill="#ffeb96"/><circle cx="570" cy="180" r="24" fill="#ffeb96"/>
+  </svg>
+  <div class="sea" id="sea4b" style="top:850px;height:400px;background:#3270be"></div>
+  <div class="abs" id="bolt" style="left:900px;top:200px;width:200px;height:300px;opacity:0"><svg width="200" height="300"><polygon points="90,0 40,140 95,140 50,290 160,100 105,100 150,0" fill="#fff08c"/></svg></div>
+  <div class="cap" id="cap4">It rained and rained for forty days.<br>But God kept Noah and the animals safe.</div>
+</div>
+
+<!-- SCENE 5 -->
+<div id="s5" class="scene sky3 clip" data-start="24" data-duration="6" data-track-index="0">
+  <div class="abs sun"></div>
+  <div class="abs cloud" style="left:250px;top:180px"></div>
+  <div class="sea" style="top:830px;height:300px;background:#5aa0dc"></div>
+  <svg width="800" height="460" viewBox="0 0 900 520" style="left:80px;top:330px">
+    <polygon points="30,260 870,260 740,430 160,430" fill="#96602f"/>
+    <rect x="250" y="110" width="400" height="150" fill="#be8246"/><polygon points="220,110 450,10 680,110" fill="#a03c32"/>
+    <circle cx="330" cy="180" r="24" fill="#ffeb96"/><circle cx="450" cy="180" r="24" fill="#ffeb96"/><circle cx="570" cy="180" r="24" fill="#ffeb96"/>
+  </svg>
+  <div class="sea" style="top:900px;height:300px;background:#4a8fd2"></div>
+  <div class="abs" id="dove" style="left:480px;top:480px;font-size:200px;line-height:1">🕊️<span id="leaf" style="position:absolute;left:150px;top:30px;font-size:90px;opacity:0">🌿</span></div>
+  <div class="cap" id="cap5">Then Noah sent out a little dove.<br>It came back with an olive leaf.<br>Dry land was near!</div>
+</div>
+
+<!-- SCENE 6 -->
+<div id="s6" class="scene sky1 clip" data-start="30" data-duration="6" data-track-index="0">
+  <div class="abs sun"></div>
+  <div class="abs cloud" style="left:150px;top:200px"></div>
+  <div class="abs cloud" style="left:1300px;top:230px;transform:scale(.8)"></div>
+  <svg id="rbsvg" width="1920" height="1080" viewBox="0 0 1920 1080" style="left:0;top:0">
+    <g fill="none" stroke-width="42" stroke-linecap="butt" id="rb">
+      <path d="M200 900 A760 760 0 0 1 1720 900" stroke="#e63232"/>
+      <path d="M242 900 A718 718 0 0 1 1678 900" stroke="#fa8c28"/>
+      <path d="M284 900 A676 676 0 0 1 1636 900" stroke="#fadc32"/>
+      <path d="M326 900 A634 634 0 0 1 1594 900" stroke="#50be46"/>
+      <path d="M368 900 A592 592 0 0 1 1552 900" stroke="#3c82e6"/>
+      <path d="M410 900 A550 550 0 0 1 1510 900" stroke="#8246c8"/>
+    </g>
+  </svg>
+  <div class="hill" style="left:-500px;top:800px;width:1700px;height:900px"></div>
+  <div class="hill b" style="left:800px;top:860px;width:1900px;height:900px"></div>
+  <div class="abs" id="happy" style="left:0;top:590px;width:100%;text-align:center;font-size:110px;letter-spacing:60px;white-space:nowrap"><span class="h">🐘</span> <span class="h">🦒</span> <span class="h">🦁</span> <span class="h">🐰</span> <span class="h">🕊️</span></div>
+  <div class="big" id="end" style="top:250px;font-size:150px;opacity:0">The End</div>
+  <div class="cap" id="cap6">God made a beautiful rainbow<br>and promised, “I will always take care of you.”</div>
+</div>
+
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const cap=(id,s)=>{ tl.from(id,{y:60,opacity:0,duration:.6,ease:"power3.out"},s+.3); };
+const fade=(id,s)=>{ tl.from(id,{opacity:0,duration:.5},s); tl.to(id,{opacity:0,duration:.5},s+5.5); };
+["#s2","#s3","#s4","#s5","#s6"].forEach((id,i)=>fade(id,(i+1)*6));
+// S1
+tl.to("#sun1",{rotation:30,duration:6,ease:"none"},0);
+tl.to("#c1a",{x:120,duration:6,ease:"none"},0).to("#c1b",{x:-80,duration:6,ease:"none"},0);
+tl.from("#noah1",{x:-700,duration:2.4,ease:"power2.out"},.4);
+tl.to("#arm1",{rotation:-22,transformOrigin:"200px 185px",duration:.35,repeat:7,yoyo:true,ease:"sine.inOut"},2.6);
+tl.from("#title1",{scale:.9,duration:.9,ease:"back.out(1.7)"},0);
+tl.to("#title1,#sub1",{opacity:0,duration:.5},3.2);
+cap("#cap1",0);
+// S2
+tl.from("#hull2",{scaleY:0,transformOrigin:"450px 430px",duration:1.6,ease:"power2.out"},6.5);
+tl.from("#house2",{y:160,opacity:0,duration:1.4,ease:"bounce.out"},8.2);
+tl.to("#hammer",{rotation:-25,transformOrigin:"200px 185px",duration:.25,repeat:15,yoyo:true,ease:"power1.inOut"},6.6);
+tl.to("#noah2",{x:0},6); cap("#cap2",6);
+// S3
+tl.to("#herd .pair",{x:3000,duration:5.4,stagger:.45,ease:"none"},12.3);
+tl.to("#herd .em",{y:-18,duration:.25,repeat:19,yoyo:true,ease:"sine.inOut",stagger:.04},12.3);
+cap("#cap3",12);
+// S4 rain + waves + ark bob
+const rb=document.getElementById("rainbox");
+for(let i=0;i<70;i++){const d=document.createElement("div");d.className="rain";d.style.left=((i*97)%1960-20)+"px";d.style.top="-80px";rb.appendChild(d);
+ tl.fromTo(d,{y:-80,x:0},{y:1200,x:-200,duration:1.1,repeat:4,ease:"none"},18+(i%10)*.11);}
+tl.to("#ark4",{rotation:4,y:-14,duration:1.2,repeat:4,yoyo:true,ease:"sine.inOut"},18);
+tl.to("#sea4a",{x:-60,duration:1.5,repeat:3,yoyo:true,ease:"sine.inOut"},18).to("#sea4b",{x:60,duration:1.5,repeat:3,yoyo:true,ease:"sine.inOut"},18);
+tl.to("#bolt",{opacity:1,duration:.08,repeat:3,yoyo:true},20.2);
+cap("#cap4",18);
+// S5
+tl.fromTo("#dove",{x:0,y:0},{x:700,y:-420,duration:1.8,ease:"power1.out"},24.4);
+tl.to("#dove",{x:0,y:-140,duration:2.4,ease:"power1.inOut"},26.2);
+tl.to("#leaf",{opacity:1,duration:.3},26.2);
+cap("#cap5",24);
+// S6
+tl.from("#rb path",{strokeDasharray:2400,strokeDashoffset:2400,duration:.9,stagger:.15,ease:"power1.out"},30.4);
+tl.from(".h",{y:80,opacity:0,duration:.5,stagger:.15,ease:"back.out(2)"},32);
+tl.to(".h",{y:-20,duration:.4,repeat:5,yoyo:true,stagger:.08,ease:"sine.inOut"},33);
+tl.to("#end",{opacity:1,duration:.6},33.2);
+cap("#cap6",30);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>
