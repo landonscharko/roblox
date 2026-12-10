@@ -20,7 +20,7 @@ UP = Vector((0, 0, 1))
 
 
 # ------------------------------------------------------------------ materials
-def pbr(name, tex_id, tint=(1, 1, 1), scale=1.0, rough_mul=1.0, normal=1.0, coords="UV", sss=0.0):
+def pbr(name, tex_id, tint=(1, 1, 1), scale=1.0, rough_mul=1.0, normal=1.0, coords="UV", sss=0.0, lum=0.0):
     """Principled material from a cached Poly Haven texture set."""
     m = bpy.data.materials.new(name)
     nt = m.node_tree
@@ -48,7 +48,12 @@ def pbr(name, tex_id, tint=(1, 1, 1), scale=1.0, rough_mul=1.0, normal=1.0, coor
     mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
     mix.inputs[0].default_value = 1.0
     mix.inputs[7].default_value = (*tint, 1)
-    nt.links.new(diff.outputs[0], mix.inputs[6])
+    if lum:   # keep only the texture's light/dark detail so the tint sets the real colour
+        bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(diff.outputs[0], bw.inputs[0])
+        gain = nt.nodes.new("ShaderNodeMath"); gain.operation = "MULTIPLY"; gain.inputs[1].default_value = lum
+        nt.links.new(bw.outputs[0], gain.inputs[0]); nt.links.new(gain.outputs[0], mix.inputs[6])
+    else:
+        nt.links.new(diff.outputs[0], mix.inputs[6])
     nt.links.new(mix.outputs[2], bs.inputs["Base Color"])
     r = img("rough.jpg", False)
     rm = nt.nodes.new("ShaderNodeMath"); rm.operation = "MULTIPLY"; rm.inputs[1].default_value = rough_mul
@@ -251,8 +256,8 @@ class Person:
     def _materials(self, skin, robe, headcloth, belt, beard):
         self.m_skin = flat(self.name + "_skin", skin, rough=0.48, sss=0.25, noise_bump=0.08)
         self.m_eye = flat(self.name + "_eye", (0.10, 0.07, 0.05), rough=0.05, spec=0.9)
-        self.m_robe = pbr(self.name + "_robe", "rough_linen", tint=robe, scale=6.0, normal=0.8)
-        self.m_head = pbr(self.name + "_headcloth", "hessian_230", tint=headcloth, scale=5.0, normal=0.6)
+        self.m_robe = pbr(self.name + "_robe", "rough_linen", tint=robe, scale=6.0, normal=0.8, lum=1.8)
+        self.m_head = pbr(self.name + "_headcloth", "rough_linen", tint=headcloth, scale=7.0, normal=0.6, lum=1.8)
         self.m_belt = pbr(self.name + "_belt", "brown_leather", tint=belt, scale=4.0)
         self.m_hair = flat(self.name + "_hair", beard, rough=0.55, spec=0.3)
 
@@ -277,7 +282,7 @@ class Person:
         o.select_set(False)
         return o
 
-    def _bind_cloth(self, o, skirt_below=None):
+    def _bind_cloth(self, o, skirt_below=None, exclude=()):
         """Copy skin weights from the body onto a garment, then loosen the skirt."""
         for g in self.body.vertex_groups:
             if g.name != "visible":
@@ -288,6 +293,12 @@ class Person:
         dt.layers_vgroup_select_src = "ALL"; dt.layers_vgroup_select_dst = "NAME"
         _select_only([o], o)
         bpy.ops.object.modifier_apply(modifier="weights")
+        for g in list(o.vertex_groups):
+            if g.name.startswith(exclude) if exclude else False:
+                o.vertex_groups.remove(g)
+        if exclude:
+            _select_only([o], o)
+            bpy.ops.object.vertex_group_normalize_all(lock_active=False)
         if skirt_below is not None:
             hips = o.vertex_groups["hips"]
             for v in o.data.vertices:
@@ -301,6 +312,39 @@ class Person:
                         elif gn != "hips":
                             ge.weight *= (1 - k)
                     hips.add([v.index], max(0.0, 1.0 - leg), "REPLACE")
+        am = o.modifiers.new("rig", "ARMATURE"); am.object = self.rig
+        o.parent = self.rig
+
+    def _bind_by_height(self, o, table, sides=None):
+        """Smooth skin weights from height alone: table = [(z, {bone: w}), ...] top to bottom."""
+        groups = {}
+        def g(n):
+            if n not in groups:
+                groups[n] = o.vertex_groups.get(n) or o.vertex_groups.new(name=n)
+            return groups[n]
+        for v in o.data.vertices:
+            z = v.co.z
+            if z >= table[0][0]:
+                w = dict(table[0][1])
+            elif z <= table[-1][0]:
+                w = dict(table[-1][1])
+            else:
+                for (z0, w0), (z1, w1) in zip(table, table[1:]):
+                    if z1 <= z <= z0:
+                        k = (z0 - z) / (z0 - z1); k = k * k * (3 - 2 * k)
+                        w = {n: w0.get(n, 0) * (1 - k) + w1.get(n, 0) * k for n in set(w0) | set(w1)}
+                        break
+            if sides:   # bones that follow the side of the body the vertex is on
+                for n in list(w):
+                    if n in sides:
+                        side = "L" if v.co.x > 0 else "R"
+                        amt = w.pop(n) * min(1.0, abs(v.co.x) / sides[n])
+                        w[f"{n}.{side}"] = w.get(f"{n}.{side}", 0) + amt
+                        w["chest"] = w.get("chest", 0) + (1 - min(1.0, abs(v.co.x) / sides[n])) * 0 + 0
+            tot = sum(w.values()) or 1
+            for n, val in w.items():
+                if val > 1e-4:
+                    g(n).add([v.index], val / tot, "REPLACE")
         am = o.modifiers.new("rig", "ARMATURE"); am.object = self.rig
         o.parent = self.rig
 
@@ -342,7 +386,11 @@ class Person:
             sl = self._loft(f"{self.name}_sleeve.{s}", rings, self.m_robe)
             self._bind_cloth(sl)
             self._cloth_detail(sl, 0.006, wind=False)
-        self._bind_cloth(robe, skirt_below=0.86)
+        self._bind_by_height(robe, [
+            (1.44, {"neck": 0.6, "chest": 0.4}), (1.38, {"chest": 1.0}), (1.22, {"chest": 1.0}),
+            (1.08, {"spine": 1.0}), (0.92, {"hips": 1.0}),
+            (0.60, {"hips": 0.8, "thigh": 0.2}), (0.10, {"hips": 0.75, "thigh": 0.15, "shin": 0.10})],
+            sides={"thigh": 0.08, "shin": 0.08})
         self._cloth_detail(robe, 0.012, wind=True)
         self.robe = robe
 
@@ -398,7 +446,7 @@ class Person:
         _select_only([o], o)
         bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
         bpy.ops.uv.sphere_project(); bpy.ops.object.mode_set(mode="OBJECT")
-        self._bind_cloth(o)
+        self._bind_by_height(o, [(1.50, {"head": 1.0}), (1.42, {"head": 0.5, "neck": 0.5}), (1.30, {"neck": 0.3, "chest": 0.7})])
         self._cloth_detail(o, 0.006, wind=False)
         # cord band round the head
         bpy.ops.mesh.primitive_torus_add(major_radius=0.13, minor_radius=0.011, location=c + Vector((0, 0.008, 0.04)),
@@ -418,7 +466,7 @@ class Person:
         bpy.ops.object.transform_apply(scale=True)
         b.data.materials.append(self.m_belt)
         bpy.ops.object.shade_smooth()
-        self._bind_cloth(b)
+        self._bind_by_height(b, [(1.10, {"spine": 1.0}), (0.98, {"spine": 0.4, "hips": 0.6})])
 
     def _beard(self, length):
         """Beard: particle hair on a small patch copied from the jaw, carried by the head bone."""
@@ -462,7 +510,8 @@ class Person:
         return s
 
     def _parent_bone(self, o, bone):
-        mw = o.matrix_world.copy()
+        bpy.context.view_layer.update()
+        mw = o.matrix_world.copy() if o.parent else o.matrix_basis.copy()
         b = self.rig.data.bones[bone]
         o.parent = self.rig; o.parent_type = "BONE"; o.parent_bone = bone
         tail = self.rig.matrix_world @ b.matrix_local @ Matrix.Translation((0, b.length, 0))
