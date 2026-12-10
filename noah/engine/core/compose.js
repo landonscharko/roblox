@@ -53,7 +53,7 @@ const CAPN=CFG.captionWords||(FMT==="vertical"?3:4);
 let capHtml="",capJs="",wid=0;
 if(CFG.captions!==false)for(let i=0;i<words.length;){let j=i,cnt=0;while(j<words.length&&cnt<CAPN){cnt++;j++;if(/[.!?,:;]["”']?$/.test(words[j-1].w))break}
  const ch=words.slice(i,j),cs=ch[0].t-.04,ce=(j<words.length?Math.min(words[j].t-.04,ch[ch.length-1].e+.7):ch[ch.length-1].e+.6),cid="cp"+i;
- capHtml+=`<div id="${cid}" class="cap clip" data-start="${cs.toFixed(3)}" data-duration="${Math.max(.3,ce-cs).toFixed(3)}" data-track-index="5">${ch.map((c,k)=>`<span id="w${wid+k}">${c.w.toUpperCase()}</span>`).join(" ")}</div>\n`;
+ capHtml+=`<div id="${cid}" class="cap clip" data-start="${cs.toFixed(3)}" data-duration="${Math.max(.3,ce-cs).toFixed(3)}" data-track-index="5">${ch.map((c,k)=>`<span id="w${wid+k}">${c.w.replace(/["“”‘]/g,"").toUpperCase()}</span>`).join(" ")}</div>\n`;
  capJs+=`tl.fromTo("#${cid}",{scale:.86,opacity:0,y:14},{scale:1,opacity:1,y:0,duration:.12,ease:"back.out(2.2)",immediateRender:false},${cs.toFixed(3)});\n`;
  ch.forEach((c,k)=>{capJs+=`tl.fromTo("#w${wid+k}",{color:"#ffffff",scale:1},{color:"#ffd23f",scale:1.1,duration:.06,ease:"power2.out",immediateRender:false},${c.t.toFixed(3)});\n`});wid+=ch.length;i=j}
 
