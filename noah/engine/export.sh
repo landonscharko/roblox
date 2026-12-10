@@ -9,9 +9,9 @@ if [ "$INTERP" = "1" ]; then
   VF="minterpolate=fps=${FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,format=yuv420p"
 fi
 if [ "$CODEC" = "h265" ]; then
-  V="-c:v libx265 -preset slow -crf 20 -tag:v hvc1 -x265-params log-level=error"
+  V="-c:v libx265 -preset slow -crf 24 -tag:v hvc1 -x265-params log-level=error"
 else
-  V="-c:v libx264 -preset slow -crf 17 -profile:v high -level 4.2 -bf 2 -g $((FPS*2))"
+  V="-c:v libx264 -preset slow -crf 21 -profile:v high -level 4.2 -bf 2 -g $((FPS*2))"
 fi
 # two-pass loudness: measure, then normalise to the platform target (-14 LUFS shorts, -16 YouTube) with a -1 dBTP ceiling
 J=$(ffmpeg -hide_banner -nostats -i "$RAW" -af "loudnorm=I=${LUFS}:TP=-1.0:LRA=9:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
