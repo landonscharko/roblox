@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Trebuchet MS",Verdana,sans-serif}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;background:#000}
+.pic{position:absolute;left:-54px;top:-96px;width:1188px;height:2112px;object-fit:cover}
+.cap{position:absolute;left:120px;right:300px;bottom:672px;padding:22px 24px;border-radius:30px;background:rgba(0,0,0,.58);color:#fff;font-size:48px;font-weight:800;line-height:1.28;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.title{position:absolute;left:450px;right:192px;top:290px;padding:20px 12px 24px;border-radius:44px;background:rgba(20,30,60,.58);text-align:center;color:#fff}
+.title h1{font-size:60px;line-height:1.05;font-weight:900;white-space:nowrap;text-shadow:0 6px 10px rgba(0,0,0,.5)}
+.title p{font-size:30px;font-weight:700;margin-top:10px}
+.end{position:absolute;left:200px;right:340px;top:330px;border-radius:44px;background:rgba(20,30,60,.6);padding:10px 0 20px;text-align:center;color:#fff;font-size:120px;font-weight:900;text-shadow:0 6px 14px rgba(0,0,0,.65);opacity:0}
+.rain{position:absolute;width:3px;height:80px;background:rgba(210,225,255,.55);border-radius:2px;transform:rotate(12deg)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="60.3" data-width="1080" data-height="1920">
+<audio id="music" src="assets/music.wav" data-start="0" data-duration="60.3" data-track-index="9" data-volume="0.14"></audio>
+<audio id="nar1" src="assets/n1.mp3" data-start="0.7" data-duration="8.08" data-track-index="10" data-volume="1"></audio>
+<audio id="nar2" src="assets/n2.mp3" data-start="10.2" data-duration="8.52" data-track-index="11" data-volume="1"></audio>
+<audio id="nar3" src="assets/n3.mp3" data-start="20.0" data-duration="7.76" data-track-index="12" data-volume="1"></audio>
+<audio id="nar4" src="assets/n4.mp3" data-start="29.0" data-duration="11.0" data-track-index="13" data-volume="1"></audio>
+<audio id="nar5" src="assets/n5.mp3" data-start="41.5" data-duration="8.08" data-track-index="14" data-volume="1"></audio>
+<audio id="nar6" src="assets/n6.mp3" data-start="51.0" data-duration="7.63" data-track-index="15" data-volume="1"></audio>
+<div id="s1" class="scene clip" data-start="0" data-duration="9.5" data-track-index="0"><img class="pic" id="p1" src="assets/s1.jpg" /><div class="title" id="title1"><h1>Noah’s Ark</h1><p>A Bible story for kids</p></div><div class="cap" id="cap1">Long ago, Noah<br>loved God and tried<br>to do what was right.</div></div>
+<div id="s2" class="scene clip" data-start="9.5" data-duration="9.8" data-track-index="0"><img class="pic" id="p2" src="assets/s2.jpg" /><div class="cap" id="cap2">God said, “Noah,<br>build a great big boat!”<br>So Noah built the ark.</div></div>
+<div id="s3" class="scene clip" data-start="19.3" data-duration="9.0" data-track-index="0"><img class="pic" id="p3" src="assets/s3.jpg" /><div class="cap" id="cap3">Two by two, all the<br>animals came, big ones<br>and small ones too!</div></div>
+<div id="s4" class="scene clip" data-start="28.3" data-duration="12.5" data-track-index="0"><img class="pic" id="p4" src="assets/s4.jpg" /><div id="rainbox" class="scene" style="background:none"></div><div class="cap" id="cap4">It rained for<br>forty days. But God<br>kept Noah and the<br>animals safe.</div></div>
+<div id="s5" class="scene clip" data-start="40.8" data-duration="9.5" data-track-index="0"><img class="pic" id="p5" src="assets/s5.jpg" /><div class="cap" id="cap5">Then Noah sent out<br>a little dove. It came<br>back with an olive<br>leaf. Dry land was near!</div></div>
+<div id="s6" class="scene clip" data-start="50.3" data-duration="10.0" data-track-index="0"><img class="pic" id="p6" src="assets/s6.jpg" /><div class="end" id="end">The End</div><div class="cap" id="cap6">God made a beautiful<br>rainbow and promised,<br>“I will always take<br>care of you.”</div></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const S=[0, 9.5, 19.3, 28.3, 40.8, 50.3], D=[9.5, 9.8, 9.0, 12.5, 9.5, 10.0];
+const subs=[];
+for(let i=0;i<6;i++){ const st=gsap.timeline(); subs.push(st); tl.add(st,S[i]); st.timeScale(6/D[i]); }
+const moves=[
+ {from:{scale:1.0,x:0,y:0},to:{scale:1.1,x:-20,y:-10}},
+ {from:{scale:1.1,x:-20,y:0},to:{scale:1.0,x:15,y:0}},
+ {from:{scale:1.0,x:20,y:0},to:{scale:1.1,x:-20,y:-10}},
+ {from:{scale:1.1,x:0,y:0},to:{scale:1.0,x:0,y:0}},
+ {from:{scale:1.0,x:15,y:0},to:{scale:1.1,x:-15,y:-10}},
+ {from:{scale:1.1,x:0,y:-10},to:{scale:1.0,x:0,y:0}}
+];
+subs.forEach((st,i)=>{
+  if(i>0) st.from("#s"+(i+1),{opacity:0,duration:.5},0);
+  st.to("#s"+(i+1),{opacity:0,duration:.5},5.5);
+  st.fromTo("#p"+(i+1),moves[i].from,Object.assign({duration:6,ease:"none"},moves[i].to),0);
+  st.from("#cap"+(i+1),{y:60,opacity:0,duration:.6,ease:"power3.out"},.3);
+});
+subs[0].to("#title1",{opacity:0,duration:.5},4.0);
+const rb=document.getElementById("rainbox");
+for(let i=0;i<40;i++){const d=document.createElement("div");d.className="rain";d.style.left=((i*97)%1140-30)+"px";d.style.top="-100px";rb.appendChild(d);
+ subs[3].fromTo(d,{y:-100,x:0},{y:2050,x:-260,duration:1.1,repeat:5,ease:"none"},(i%10)*.1);}
+subs[5].to("#end",{opacity:1,duration:.6},3.2);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script></body></html>
