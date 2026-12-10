@@ -1,6 +1,6 @@
 # Posting package: 5 Loaves. 5,000 People.
 
-Video: jesus_feeds_5000 (56.2 s, vertical)
+Video: jesus_feeds_5000 (53.7 s, vertical)
 
 ## Titles
 1. 5 Loaves. 5,000 People.
