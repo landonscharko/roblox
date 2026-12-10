@@ -93,9 +93,10 @@ def main():
                         "-r", "24", "-c:v", "libx264", "-crf", "16", "-preset", "slow", out], check=True)
         parts.append(out)
     lst = os.path.join(work, "list.txt")
-    open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+    open(lst, "w").write("".join(f"file '{os.path.basename(p)}'\n" for p in parts))
     silent = os.path.join(work, "picture.mp4")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", silent],
+                   check=True, cwd=work)
     # 2. narration placed on the timeline, music under it (ducked), loudness normalised
     ins, flt = [], []
     for i in range(len(LINES)):
@@ -116,9 +117,12 @@ def main():
     # 3. captions burned in, final mux
     ass = os.path.join(work, "captions.ass"); captions(starts, ass)
     final = os.path.join(ROOT, "renders", "moses_exodus_tiktok.mp4")
+    # run from the work folder and name the captions file without a path: a Windows path such as
+    # C:\... breaks ffmpeg's filter syntax
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", audio,
-                    "-vf", f"subtitles={ass}", "-c:v", "libx264", "-crf", "17", "-preset", "slow",
-                    "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", "-movflags", "+faststart", final], check=True)
+                    "-vf", "subtitles=captions.ass", "-c:v", "libx264", "-crf", "17", "-preset", "slow",
+                    "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", "-movflags", "+faststart", final],
+                   check=True, cwd=work)
     print("SAVED", final, round(total, 2), "s")
 
 
