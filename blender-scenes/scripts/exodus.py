@@ -353,6 +353,7 @@ def save_and_render(name, test_frames=None):
         fs = int(arg("start_frame", 1)); fe = int(arg("end_frame", N))
         sc.frame_start, sc.frame_end = fs, fe
         sc.render.filepath = os.path.join(out, "f_")
+        sc.render.use_overwrite = False      # resume: keep frames already rendered
         t = time.time()
         bpy.ops.render.render(animation=True)
         print("CHECK rendered", fe - fs + 1, "frames in", round(time.time() - t), "s")
@@ -629,8 +630,8 @@ def shot_sea():
     for o in [o for o in sc.objects if o.name.startswith("pawn") and not o.hide_render]:
         o.rotation_euler.z = math.pi / 2 + random.uniform(-0.3, 0.3)
     cam = cn.camera(sc, lens=24, f_stop=5.6)
-    cam_path(cam, [(1, (6.4, 1.0, top + 1.5)), (N, (6.9, 1.7, top + 2.7))],
-             [(1, (2.8, -0.2, top + 1.2)), (int(N * 0.35), (-12, 0, top - 0.5)), (N, (-60, 0, 2))])
+    cam_path(cam, [(1, (7.6, 1.3, top + 1.3)), (N, (8.4, 2.0, top + 2.6))],
+             [(1, (3.2, -0.1, top + 1.3)), (int(N * 0.35), (-10, -0.6, top - 1.2)), (N, (-60, -1, 1))])
     return "exodus_s4_sea"
 
 
