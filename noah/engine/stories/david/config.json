@@ -1,0 +1,31 @@
+{
+ "format": "vertical",
+ "fps": 60,
+ "style": "toon",
+ "lead": 0.35,
+ "tail": 1.6,
+ "overlap": 0.25,
+ "hookDur": 2.6,
+ "loudness": -14,
+ "title": "David and Goliath",
+ "output": "david_goliath",
+ "kits": [],
+ "hook": "THE GIANT<br>FELL",
+ "music": {
+  "mood": "epic",
+  "bpm": 88
+ },
+ "emphasis": [
+  "goliath",
+  "giant",
+  "david",
+  "lord",
+  "god",
+  "stone",
+  "stones",
+  "sling",
+  "bigger",
+  "lion",
+  "bear"
+ ]
+}

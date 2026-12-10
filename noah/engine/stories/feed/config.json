@@ -1,0 +1,30 @@
+{
+ "format": "vertical",
+ "fps": 60,
+ "style": "toon",
+ "lead": 0.35,
+ "tail": 1.6,
+ "overlap": 0.25,
+ "hookDur": 2.6,
+ "loudness": -14,
+ "title": "Jesus feeds the 5000",
+ "output": "jesus_feeds_5000",
+ "kits": [
+  "exodus"
+ ],
+ "hook": "5 LOAVES.<br>5,000 PEOPLE.",
+ "music": {
+  "mood": "hopeful",
+  "bpm": 80
+ },
+ "emphasis": [
+  "jesus",
+  "loaves",
+  "fish",
+  "bread",
+  "baskets",
+  "enough",
+  "boy",
+  "thanks"
+ ]
+}

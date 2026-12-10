@@ -19,9 +19,10 @@ function toonHead(k,o,skin){
   const face=`<ellipse rx="57" ry="64" fill="${skin}" ${ow(5)}/><path d="M57 0 Q56 50 10 63 Q44 40 46 -10Z" fill="${sk2}" opacity=".55"/><ellipse cx="-22" cy="-40" rx="20" ry="10" fill="#fff" opacity=".18"/>`;
   const beard=o.beard?`<path d="M-50 8 Q-54 66 0 84 Q54 66 50 8 Q40 40 18 30 Q0 40 -18 30 Q-40 40 -50 8Z" fill="${o.gray?"#d8d3c8":shade(hair,-.05)}" ${ow(4)}/><path d="M-20 36 Q0 30 20 36" fill="none" stroke="${o.gray?"#b9b2a4":shade(hair,-.3)}" stroke-width="4"/>`:"";
   const fc=`<g id="${k}-fc"><ellipse cx="-30" cy="22" rx="11" ry="7" fill="#e86a5a" opacity=".22"/><ellipse cx="30" cy="22" rx="11" ry="7" fill="#e86a5a" opacity=".22"/><ellipse id="${k}-eL" cx="-21" cy="-6" rx="6.5" ry="9.5" fill="#1d1410"/><ellipse id="${k}-eR" cx="21" cy="-6" rx="6.5" ry="9.5" fill="#1d1410"/><circle cx="-19" cy="-10" r="2.4" fill="#fff"/><circle cx="23" cy="-10" r="2.4" fill="#fff"/><path d="${brow[0]}" fill="none" stroke="${browC}" stroke-width="7" stroke-linecap="round"/><path d="${brow[1]}" fill="none" stroke="${browC}" stroke-width="7" stroke-linecap="round"/><path d="M-4 0 Q-12 18 -6 24 Q2 28 10 22" fill="${sk2}" ${ow(3.5)}/>${beard}${m}</g>`;
+  const crown=o.crown?`<path d="M-48 -52 L-52 -96 L-26 -74 L0 -106 L26 -74 L52 -96 L48 -52Z" fill="#f1c40f" ${ow(5)}/><circle cx="0" cy="-78" r="7" fill="#e63946"/>`:"";
   const helmet=o.helmet?`<path d="M-62 -8 Q-64 -84 0 -86 Q64 -84 62 -8 L52 -4 Q0 -28 -52 -4Z" fill="#9a7a42" ${ow(5)}/><path d="M-6 -86 L-6 -24 L6 -24 L6 -86Z" fill="#b8954f" ${ow(3)}/><path d="M0 -98 Q-26 -112 -12 -86 L12 -86 Q26 -112 0 -98Z" fill="#c0392b" ${ow(4)}/>`:"";
   const nemes=o.nemes?`<path d="M-70 14 Q-80 -88 0 -92 Q80 -88 70 14 L92 104 L48 104 L48 4 Q0 -36 -48 4 L-48 104 L-92 104Z" fill="#f1c40f" ${ow(5)}/><path d="M-62 -42 Q0 -76 62 -42 M-70 -10 Q0 -52 70 -10 M62 30 L80 96 M-62 30 L-80 96" fill="none" stroke="#2f5fd0" stroke-width="9"/>`:"";
-  return `<g id="${k}-hd"><g transform="translate(0,-304)">${nemes&&back}${back}${o.nemes?nemes:""}${ears}${face}${fc}${front}${helmet}</g></g>`;
+  return `<g id="${k}-hd"><g transform="translate(0,-304)">${nemes&&back}${back}${o.nemes?nemes:""}${ears}${face}${fc}${front}${helmet}${crown}</g></g>`;
 }
 function toonMan(k,o){
   const col=o.col||"#3a5a9a",s=o.s||1,fl=o.flip?-1:1,x=o.x||0,y=o.y||0,sit=o.pose==="sit";

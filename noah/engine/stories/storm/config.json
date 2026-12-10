@@ -1,0 +1,31 @@
+{
+ "format": "vertical",
+ "fps": 60,
+ "style": "toon",
+ "lead": 0.35,
+ "tail": 1.6,
+ "overlap": 0.25,
+ "hookDur": 2.6,
+ "loudness": -14,
+ "title": "Jesus calms the storm",
+ "output": "jesus_calms_storm",
+ "kits": [
+  "sea"
+ ],
+ "hook": "JESUS WAS<br>ASLEEP?!",
+ "music": {
+  "mood": "tense",
+  "bpm": 84
+ },
+ "emphasis": [
+  "jesus",
+  "storm",
+  "waves",
+  "wind",
+  "calm",
+  "faith",
+  "afraid",
+  "drown",
+  "boat"
+ ]
+}

@@ -103,3 +103,5 @@ ACT.cower=(tl,k,t0,d)=>{kf(tl,k,t0+.05,[[.3,{lean:-5,aL:-140,eL:-120,aR:140,eR:1
 function talk(tl,k,words,t0,t1){let n=0;words.forEach(w=>{if(w.t<t0-.05||w.t>t1)return;const dur=Math.max(.09,Math.min(.4,w.e-w.t));const R=RIG[k];
   tl.fromTo(R.P,{mo:0},{mo:.55+((n*37)%40)/100,duration:dur*.45,ease:"power1.out",yoyo:true,repeat:1,immediateRender:false,onUpdate:()=>draw(k)},w.t);
   if(w.w.length>5&&n%3===0)tl.to(R.P,{hd:n%2?"+=3":"-=3",duration:.16,ease:"sine.inOut",yoyo:true,repeat:1,onUpdate:()=>draw(k)},w.t);n++})}
+// asleep: eyes shut, head tilted, slow breathing
+ACT.sleep=(tl,k,t0,d)=>{const R=RIG[k];startPose(k,{blink:1,hd:16,lean:-3,aL:-20,eL:-40,aR:20,eR:40});tl.fromTo(R.P,{blink:1,hd:16},{blink:1,hd:16,duration:.01,immediateRender:false,onUpdate:()=>draw(k)},t0);loop(tl,k,t0,d,"br",0,1.6,1.8)};
