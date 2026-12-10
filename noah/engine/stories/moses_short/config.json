@@ -20,5 +20,16 @@
   "s": 1.5,
   "cx": 960,
   "cy": 560
- }
+ },
+ "emphasis": [
+  "sea",
+  "god",
+  "moses",
+  "pharaoh",
+  "terrified",
+  "army",
+  "chariots",
+  "plagues",
+  "fire"
+ ]
 }

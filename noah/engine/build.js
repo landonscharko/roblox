@@ -27,6 +27,7 @@ const head=`const fs=require("fs"),path=require("path");const ENGINE=${JSON.stri
 fs.mkdirSync(OUT,{recursive:true});
 const tmp=path.join(OUT,"_compose.cjs");fs.writeFileSync(tmp,head+src);
 sh(`node "${tmp}"`);
+fs.mkdirSync(path.join(OUT,"assets"),{recursive:true});for(const f of ["assets/grain.png"]){const s=path.join(ENGINE,"templates",f);if(fs.existsSync(s))fs.copyFileSync(s,path.join(OUT,f))}
 for(const f of ["hyperframes.json","meta.json","package.json"]){const s=path.join(ENGINE,"templates",f);if(fs.existsSync(s)&&!fs.existsSync(path.join(OUT,f)))fs.copyFileSync(s,path.join(OUT,f))}
 if(!opt("render"))process.exit(0);
 

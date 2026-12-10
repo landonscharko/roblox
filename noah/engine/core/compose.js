@@ -13,7 +13,7 @@ if(fs.existsSync(WJ)){words=JSON.parse(fs.readFileSync(WJ)).map(w=>({w:w[0],t:LE
 else SENT.forEach((txt,i)=>{const ws=txt.split(" ");const ln=ws.map(w=>w.length+2),sum=ln.reduce((a,b)=>a+b,0);const ns=LEAD+TM.timings[i][0],nd=TM.timings[i][1]-.04;let acc=0;ws.forEach((w,j)=>{words.push({w,t:ns+nd*acc/sum,e:ns+nd*(acc+ln[j])/sum,s:i});acc+=ln[j]})});
 
 // ---------- shots ----------
-let html="",plan=[],sid=0;const AMBSEG=[];
+let html="",plan=[],sid=0;const AMBSEG=[],CALLS=[];
 SH.forEach(([i,f0,f1,o],n)=>{
   const id=++sid,s0=ST(i),dd=EN(i)-s0,t0=s0+dd*f0,d=dd*(f1-f0),last=n===SH.length-1;
   DEFS=[];
@@ -37,7 +37,10 @@ SH.forEach(([i,f0,f1,o],n)=>{
   const emb=o.emb!==undefined?o.emb:CFG.embed;
   const EW=x=>emb?`<g transform="translate(${W/2},${H/2}) scale(${emb.s}) translate(${-emb.cx},${-emb.cy})">${x}</g>`:x;
   const dur=d+(last?0:OV);
-  html+=`<div id="sh${id}" class="shot clip" style="z-index:${id}" data-start="${t0.toFixed(3)}" data-duration="${dur.toFixed(3)}" data-track-index="${10+(id%2)}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS.join("")}</defs><g id="cam${id}"><g id="shk${id}"><g id="bgl${id}">${EW(bg)}</g><g id="mid${id}">${EW(mid)}</g><g id="fgl${id}">${EW(fg)}</g><g id="amb${id}">${front}</g></g></g></svg></div>\n`;
+  const cs1=(o.cam&&o.cam.s1)||1.1,nc=(o.c||[]).length;
+  const dof=o.dof!==undefined?o.dof:(CFG.dof!==false&&nc>=1&&nc<=2&&cs1>=1.15&&!o.ex);
+  if(o.call){const cl=[].concat(o.call);cl.forEach((c,ci)=>{c=typeof c==="string"?{t:c}:c;const ct=RN(t0+d*(c.at??.15)),cd=Math.max(.8,Math.min(c.d??1.6,t0+dur-ct-.05));CALLS.push({id:"co"+id+"_"+ci,t:ct,d:cd,txt:c.t,col:c.c||"#e63946",y:c.y});EV.hit.push(ct)})}
+  html+=`<div id="sh${id}" class="shot clip" style="z-index:${id}" data-start="${t0.toFixed(3)}" data-duration="${dur.toFixed(3)}" data-track-index="${10+(id%2)}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS.join("")}</defs><g id="cam${id}"><g id="shk${id}"><g id="bgl${id}"${dof?` filter="url(#dof)"`:""}>${EW(bg)}</g><g id="mid${id}">${EW(mid)}</g><g id="fgl${id}">${EW(fg)}</g><g id="amb${id}">${front}</g></g></g></svg></div>\n`;
   // default camera: never a dead-still frame; alternate push, drift, pull
   const dflt=[{s0:1,s1:1.1},{s0:1.08,s1:1.08,x0:50,x1:-50},{s0:1.12,s1:1.02}][id%3];
   const cam=Object.assign({x0:0,x1:0,y0:0,y1:0,ox:W/2,oy:H/2},o.cam||dflt);
@@ -54,12 +57,15 @@ SH.forEach(([i,f0,f1,o],n)=>{
 
 // ---------- captions: chunks end at punctuation; the spoken word lights up on its real time ----------
 const CAPN=CFG.captionWords||(FMT==="vertical"?3:4);
+const EMW=new Set((CFG.emphasis||[]).map(w=>w.toLowerCase()));
+const NUMW=/^(one|two|three|four|five|six|seven|eight|nine|ten|twelve|forty|hundred|thousand|hundreds|thousands|\d[\d,]*)$/;
+const EMPH=w=>{const x=w.toLowerCase().replace(/[^a-z0-9,]/g,"").replace(/,$/,"");return EMW.has(x)||NUMW.test(x)};
 let capHtml="",capJs="",wid=0;
 if(CFG.captions!==false)for(let i=0;i<words.length;){let j=i,cnt=0;while(j<words.length&&cnt<CAPN){cnt++;j++;if(/[.!?,:;]["”']?$/.test(words[j-1].w))break}
  const ch=words.slice(i,j),cs=ch[0].t-.04,ce=(j<words.length?Math.min(words[j].t-.04,ch[ch.length-1].e+.7):ch[ch.length-1].e+.6),cid="cp"+i;
- capHtml+=`<div id="${cid}" class="cap clip" data-start="${cs.toFixed(3)}" data-duration="${Math.max(.3,ce-cs).toFixed(3)}" data-track-index="5">${ch.map((c,k)=>`<span id="w${wid+k}">${c.w.replace(/["“”‘]/g,"").toUpperCase()}</span>`).join(" ")}</div>\n`;
+ capHtml+=`<div id="${cid}" class="cap clip" data-start="${cs.toFixed(3)}" data-duration="${Math.max(.3,ce-cs).toFixed(3)}" data-track-index="5">${ch.map((c,k)=>`<span id="w${wid+k}"${EMPH(c.w)?` class="em"`:""}>${c.w.replace(/["“”‘]/g,"").toUpperCase()}</span>`).join(" ")}</div>\n`;
  capJs+=`tl.fromTo("#${cid}",{scale:.86,opacity:0,y:14},{scale:1,opacity:1,y:0,duration:.12,ease:"back.out(2.2)",immediateRender:false},${cs.toFixed(3)});\n`;
- ch.forEach((c,k)=>{capJs+=`tl.fromTo("#w${wid+k}",{color:"#ffffff",scale:1},{color:"#ffd23f",scale:1.1,duration:.06,ease:"power2.out",immediateRender:false},${c.t.toFixed(3)});\n`});wid+=ch.length;i=j}
+ ch.forEach((c,k)=>{const em=EMPH(c.w);capJs+=`tl.fromTo("#w${wid+k}",{color:"#ffffff",scale:1},{color:"${em?"#ff3b3b":"#ffd23f"}",scale:${em?1.16:1.1},duration:${em?.1:.06},ease:"${em?"back.out(3)":"power2.out"}",immediateRender:false},${c.t.toFixed(3)});\n`});wid+=ch.length;i=j}
 
 // ---------- page ----------
 const lib=fs.readFileSync(path.join(ENGINE,"core/lib.js"),"utf8")+"\n"+fs.readFileSync(path.join(ENGINE,"core/rig.js"),"utf8");
@@ -81,15 +87,24 @@ html,body{margin:0;padding:0;background:#111}
 .shot{position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden}
 .shot svg{display:block}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 58%,rgba(0,0,0,.34) 100%);pointer-events:none;z-index:500}
+#world{position:absolute;inset:0;transform-origin:50% 50%}
+#grain{position:absolute;inset:-128px;background:url(assets/grain.png);opacity:.07;mix-blend-mode:overlay;pointer-events:none;z-index:499}
+#leak{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,170,60,0) 20%,rgba(255,190,90,.55) 45%,rgba(255,120,60,.35) 60%,rgba(255,170,60,0) 80%);opacity:0;mix-blend-mode:screen;pointer-events:none;z-index:498}
+.call{position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:${V?CFG.calloutTop||330:150}px;font-family:'Oswald',sans-serif;font-weight:700;font-size:${V?104:92}px;line-height:1;color:#fff;padding:18px 34px;border:10px solid #000;border-radius:18px;white-space:nowrap;-webkit-text-stroke:3px #000;paint-order:stroke fill;box-shadow:0 14px 0 rgba(0,0,0,.35);z-index:650}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:501}
 #dip{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:502}
 .cap{position:absolute;${capCss};text-align:center;font-family:'Oswald',sans-serif;font-weight:700;line-height:1.08;color:#fff;paint-order:stroke fill;letter-spacing:2px;z-index:600}
-.cap span{display:inline-block;color:#fff;margin:0 .16em}
+.cap span{display:inline-block;color:#fff;margin:0 .2em}
+.cap span.em{margin:0 .34em}
 #hook{position:absolute;${hookCss};text-align:center;font-family:'Oswald',sans-serif;font-weight:700;line-height:1.02;color:#131313;background:#ffd23f;padding:24px 20px;border:12px solid #000;border-radius:28px;box-sizing:border-box;z-index:700}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${total.toFixed(3)}" data-width="${W}" data-height="${H}"${CFG.motionBlur===false?"":` data-motion-blur="on" data-motion-blur-shutter="180"`}>
-<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="cshadow"><stop offset="0" stop-color="rgba(0,0,0,.34)"/><stop offset=".6" stop-color="rgba(0,0,0,.16)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>${typeof COATDEF!=="undefined"?COATDEF:""}</defs></svg>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="dof" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${V?5:6}"/></filter><radialGradient id="cshadow"><stop offset="0" stop-color="rgba(0,0,0,.34)"/><stop offset=".6" stop-color="rgba(0,0,0,.16)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>${typeof COATDEF!=="undefined"?COATDEF:""}</defs></svg>
+<div id="world">
 ${html}
+</div>
+${CFG.grain===false?"":`<div id="grain"></div>`}<div id="leak"></div>
+${CALLS.map(c=>`<div id="${c.id}" class="call clip" data-start="${c.t.toFixed(3)}" data-duration="${c.d.toFixed(3)}" data-track-index="7" style="background:${c.col}${c.y!=null?`;top:${c.y}px`:""}">${c.txt}</div>`).join("\n")}
 <div id="vig"></div><div id="flash"></div><div id="dip"></div>
 ${CFG.hook?`<div id="hook" class="clip" data-start="0" data-duration="${HOOKD}" data-track-index="6">${CFG.hook}</div>`:""}
 ${capHtml}
@@ -118,6 +133,10 @@ tl.to("#hook",{scale:1.04,duration:.45,yoyo:true,repeat:3,ease:"sine.inOut"},.4)
 tl.to("#hook",{scale:.6,opacity:0,y:-80,duration:.18,ease:"power3.in"},${RN(HOOKD-.2)});
 tl.fromTo("#flash",{opacity:.7},{opacity:0,duration:.3,ease:"none",immediateRender:false},0.05);`:""}
 ${capJs}
+${CALLS.map(c=>`tl.fromTo("#${c.id}",{scale:2.4,rotation:-14,opacity:0},{scale:1,rotation:-4,opacity:1,duration:.22,ease:"back.out(2.5)",immediateRender:false},${c.t});tl.to("#${c.id}",{scale:.7,opacity:0,y:-40,duration:.16,ease:"power2.in"},${RN(c.t+c.d-.17)});`).join("\n")}
+${[...new Set([...EV.boom,...EV.hit,...EV.thunder])].filter(t=>t>.3).map(t=>`tl.fromTo("#world",{scale:1},{scale:1.045,duration:.06,ease:"power2.out",immediateRender:false},${RN(t)});tl.to("#world",{scale:1,duration:.32,ease:"power2.out"},${RN(t+.06)});`).join("\n")}
+${plan.filter(p=>p.tr==="whip"||p.tr==="zoom").map(p=>`tl.fromTo("#leak",{opacity:0,x:${-W*.3}},{opacity:1,x:0,duration:.12,ease:"power1.out",immediateRender:false},${RN(p.t0-.04)});tl.to("#leak",{opacity:0,x:${W*.3},duration:.35,ease:"power1.in"},${RN(p.t0+.08)});`).join("\n")}
+${CFG.grain===false?"":`{const g=gsap.timeline({repeat:${Math.ceil(total)}});${[...Array(12)].map((_,i)=>`g.set("#grain",{x:${-((i*53)%128)},y:${-((i*89)%128)}},${(i/12).toFixed(4)});`).join("")}g.set({},{},1);tl.add(g,0);}`}
 tl.to({},{duration:0.01},${total.toFixed(3)});
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
 </script></body></html>`;
