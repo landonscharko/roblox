@@ -1,0 +1,4 @@
+build/
+*.cjs
+stories/*/*.mp4
+stories/*/render.log

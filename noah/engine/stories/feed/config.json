@@ -1,0 +1,61 @@
+{
+ "format": "vertical",
+ "fps": 60,
+ "style": "toon",
+ "lead": 0.35,
+ "tail": 1.6,
+ "overlap": 0.25,
+ "hookDur": 2.6,
+ "loudness": -14,
+ "title": "Jesus feeds the 5000",
+ "output": "jesus_feeds_5000",
+ "kits": [
+  "exodus"
+ ],
+ "hook": "5 LOAVES.<br>5,000 PEOPLE.",
+ "music": {
+  "mood": "hopeful",
+  "bpm": 80
+ },
+ "emphasis": [
+  "jesus",
+  "loaves",
+  "fish",
+  "bread",
+  "baskets",
+  "enough",
+  "boy",
+  "thanks"
+ ],
+ "post": {
+  "titles": [
+   "5 Loaves. 5,000 People.",
+   "The Lunch That Fed a Crowd",
+   "In His Hands, It Is Enough"
+  ],
+  "captions": [
+   "Five thousand hungry people. Five small loaves. Two little fish. 🍞🐟 John 6",
+   "A boy gave everything he had. Twelve baskets were left over.",
+   "Give Jesus what you have, even if it seems small."
+  ],
+  "hashtags": [
+   "#biblestory",
+   "#jesus",
+   "#miracle",
+   "#bibletok",
+   "#christiantiktok",
+   "#animation",
+   "#john6"
+  ],
+  "pinned": "What small thing could you give to God this week? 👇",
+  "description": "An animated retelling of Jesus feeding the five thousand (John 6:1-14): a hungry crowd, a boy's lunch, and twelve baskets of leftovers.",
+  "cta": "Follow for a new animated Bible story every week.",
+  "meta": {
+   "hook_type": "number contrast",
+   "structure": "hook-setup-conflict-escalation-climax-payoff",
+   "loop_ending": false,
+   "style": "toon",
+   "scenes": 15
+  }
+ }
+}

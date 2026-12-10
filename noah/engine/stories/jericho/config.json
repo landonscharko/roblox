@@ -1,0 +1,64 @@
+{
+ "format": "vertical",
+ "fps": 60,
+ "style": "toon",
+ "lead": 0.35,
+ "tail": 1.6,
+ "overlap": 0.25,
+ "hookDur": 2.6,
+ "loudness": -14,
+ "title": "The Walls of Jericho",
+ "output": "walls_of_jericho",
+ "kits": [
+  "exodus"
+ ],
+ "hook": "THE WALLS<br>FELL FLAT",
+ "music": {
+  "mood": "epic",
+  "bpm": 92
+ },
+ "emphasis": [
+  "jericho",
+  "joshua",
+  "lord",
+  "god",
+  "walls",
+  "trumpets",
+  "shout",
+  "seven",
+  "rahab",
+  "silence",
+  "ark"
+ ],
+ "post": {
+  "titles": [
+   "The Walls Fell Flat",
+   "They Defeated a City by Walking",
+   "When God's Plan Doesn't Make Sense"
+  ],
+  "captions": [
+   "No battering rams. No ladders. Just walking, trumpets, and one shout. 🎺 Joshua 6",
+   "Six days of silence. One day of shouting.",
+   "When God gives the plan, obey it. Even when it doesn't make sense."
+  ],
+  "hashtags": [
+   "#biblestory",
+   "#jericho",
+   "#joshua",
+   "#faith",
+   "#bibletok",
+   "#christiantiktok",
+   "#animation"
+  ],
+  "pinned": "What's something God asked you to do that didn't make sense at first? 👇",
+  "description": "An animated retelling of the fall of Jericho (Joshua 6): six days of silent marching, seven trumpets, one shout, and Rahab's family kept safe.",
+  "cta": "Follow for a new animated Bible story every week.",
+  "meta": {
+   "hook_type": "dramatic statement",
+   "structure": "hook-setup-conflict-escalation-climax-payoff",
+   "loop_ending": false,
+   "style": "toon",
+   "scenes": 16
+  }
+ }
+}

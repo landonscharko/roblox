@@ -1,0 +1,61 @@
+{
+ "format": "vertical",
+ "fps": 60,
+ "style": "toon",
+ "lead": 0.35,
+ "tail": 1.6,
+ "overlap": 0.25,
+ "hookDur": 2.6,
+ "loudness": -14,
+ "title": "David and Goliath",
+ "output": "david_goliath",
+ "kits": [],
+ "hook": "THE GIANT<br>FELL",
+ "music": {
+  "mood": "epic",
+  "bpm": 88
+ },
+ "emphasis": [
+  "goliath",
+  "giant",
+  "david",
+  "lord",
+  "god",
+  "stone",
+  "stones",
+  "sling",
+  "bigger",
+  "lion",
+  "bear"
+ ],
+ "post": {
+  "titles": [
+   "The Giant Fell",
+   "A Shepherd Boy vs. a Nine-Foot Giant",
+   "Your God Is Bigger"
+  ],
+  "captions": [
+   "Nine feet tall. Bronze armor. And nobody would fight him. 🪨 1 Samuel 17",
+   "Five smooth stones. One was enough.",
+   "Your giants may be big. But your God is bigger."
+  ],
+  "hashtags": [
+   "#biblestory",
+   "#davidandgoliath",
+   "#faith",
+   "#bibletok",
+   "#christiantiktok",
+   "#animation"
+  ],
+  "pinned": "What's the giant in your life right now? 👇",
+  "description": "An animated retelling of David and Goliath (1 Samuel 17): a frightened army, a giant's challenge, and a shepherd boy who came in the name of the Lord.",
+  "cta": "Follow for a new animated Bible story every week.",
+  "meta": {
+   "hook_type": "dramatic statement",
+   "structure": "hook-setup-conflict-escalation-climax-payoff",
+   "loop_ending": false,
+   "style": "toon",
+   "scenes": 20
+  }
+ }
+}
