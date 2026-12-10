@@ -33,11 +33,15 @@ SH.forEach(([i,f0,f1,o],n)=>{
   if(light==="holy")front=FX.rays(id,W/2,H*.18,Math.max(W,H)*1.2)+front;
   if(amb==="stars")front+=FX.fog(id,H*.86,"#a9c4ff",.12);
   front+=FX.grade(id,light);if(o.toNight)front+=FX.toNight(id);
+  // embed: show a scene drawn in another frame size (e.g. 1920x1080 art in a 1080x1920 short), zoomed by s about (cx,cy)
+  const emb=o.emb!==undefined?o.emb:CFG.embed;
+  const EW=x=>emb?`<g transform="translate(${W/2},${H/2}) scale(${emb.s}) translate(${-emb.cx},${-emb.cy})">${x}</g>`:x;
   const dur=d+(last?0:OV);
-  html+=`<div id="sh${id}" class="shot clip" style="z-index:${id}" data-start="${t0.toFixed(3)}" data-duration="${dur.toFixed(3)}" data-track-index="${10+(id%2)}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS.join("")}</defs><g id="cam${id}"><g id="shk${id}"><g id="bgl${id}">${bg}</g><g id="mid${id}">${mid}</g><g id="fgl${id}">${fg}</g><g id="amb${id}">${front}</g></g></g></svg></div>\n`;
+  html+=`<div id="sh${id}" class="shot clip" style="z-index:${id}" data-start="${t0.toFixed(3)}" data-duration="${dur.toFixed(3)}" data-track-index="${10+(id%2)}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><defs>${DEFS.join("")}</defs><g id="cam${id}"><g id="shk${id}"><g id="bgl${id}">${EW(bg)}</g><g id="mid${id}">${EW(mid)}</g><g id="fgl${id}">${EW(fg)}</g><g id="amb${id}">${front}</g></g></g></svg></div>\n`;
   // default camera: never a dead-still frame; alternate push, drift, pull
   const dflt=[{s0:1,s1:1.1},{s0:1.08,s1:1.08,x0:50,x1:-50},{s0:1.12,s1:1.02}][id%3];
   const cam=Object.assign({x0:0,x1:0,y0:0,y1:0,ox:W/2,oy:H/2},o.cam||dflt);
+  if(emb&&o.cam){if(o.cam.ox!=null)cam.ox=W/2+emb.s*(o.cam.ox-emb.cx);if(o.cam.oy!=null)cam.oy=H/2+emb.s*(o.cam.oy-emb.cy);["x0","x1","y0","y1"].forEach(k=>cam[k]*=emb.s)}
   let fx=o.fx?o.fx(id,t0,d):"";
   fx+=FX.particlesJs(amb,id,t0,d,id);
   if(amb==="stars")fx+=FX.starsJs(id,t0,d)+FX.fogJs(id,t0,d);
