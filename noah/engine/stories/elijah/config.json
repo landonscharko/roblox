@@ -1,17 +1,88 @@
 {
- "format":"vertical","fps":60,"style":"toon","kits":["exodus"],
- "title":"Elijah and the fire from heaven","output":"elijah_fire_from_heaven",
- "lead":0.25,"tail":1.4,"overlap":0.25,"hookDur":2.4,"loudness":-14,
- "hook":"450 AGAINST<br>ONE MAN",
- "music":{"mood":"tense","bpm":84,"sections":[[0,"tense"],[6,"epic"],[8,"hopeful"]]},
- "emphasis":["elijah","fire","baal","prophets","carmel","water","three","lord","god","heaven","answers","noon","idol"],
- "post":{
-  "titles":["450 Prophets vs. 1 Man","The God Who Answers With Fire","Elijah Soaked the Altar... Then This Happened"],
-  "captions":["450 prophets. 1 man. Only one God answered. 🔥 1 Kings 18","He poured water on the altar THREE times. Then fire fell from the sky. 😳","They shouted all day. Elijah prayed once. 🔥"],
-  "hashtags":["#biblestory","#elijah","#bibletok","#christiantiktok","#faith","#animation","#1kings18"],
-  "pinned":"Elijah made it as hard as possible on purpose, so everyone would know it was God. What's something only God could have done in your life? 👇",
-  "description":"An animated retelling of Elijah on Mount Carmel (1 Kings 18): 450 prophets of Baal, an altar soaked with water three times, and fire from heaven.",
-  "cta":"Follow for a new animated Bible story every week.",
-  "meta":{"hook_type":"number contrast + payoff tease","structure":"hook-setup-conflict-escalation-climax-payoff","loop_ending":false,"style":"toon","scenes":17}
+ "format": "vertical",
+ "fps": 60,
+ "style": "toon",
+ "kits": [
+  "exodus"
+ ],
+ "title": "Elijah and the fire from heaven",
+ "output": "elijah_fire_from_heaven",
+ "lead": 0.25,
+ "tail": 1.4,
+ "overlap": 0.25,
+ "hookDur": 2.4,
+ "loudness": -14,
+ "hook": "450 AGAINST<br>ONE MAN",
+ "music": {
+  "mood": "tense",
+  "bpm": 84,
+  "sections": [
+   [
+    0,
+    "tense"
+   ],
+   [
+    4,
+    "dark"
+   ],
+   [
+    6,
+    "tense"
+   ],
+   [
+    7,
+    "epic"
+   ],
+   [
+    9,
+    "hopeful"
+   ]
+  ]
+ },
+ "emphasis": [
+  "elijah",
+  "fire",
+  "baal",
+  "prophets",
+  "carmel",
+  "water",
+  "three",
+  "lord",
+  "god",
+  "heaven",
+  "answers",
+  "noon",
+  "idol"
+ ],
+ "post": {
+  "titles": [
+   "450 Prophets vs. 1 Man",
+   "The God Who Answers With Fire",
+   "Elijah Soaked the Altar... Then This Happened"
+  ],
+  "captions": [
+   "450 prophets. 1 man. Only one God answered. 🔥 1 Kings 18",
+   "He poured water on the altar THREE times. Then fire fell from the sky. 😳",
+   "They shouted all day. Elijah prayed once. 🔥"
+  ],
+  "hashtags": [
+   "#biblestory",
+   "#elijah",
+   "#bibletok",
+   "#christiantiktok",
+   "#faith",
+   "#animation",
+   "#1kings18"
+  ],
+  "pinned": "Elijah made it as hard as possible on purpose, so everyone would know it was God. What's something only God could have done in your life? 👇",
+  "description": "An animated retelling of Elijah on Mount Carmel (1 Kings 18): 450 prophets of Baal, an altar soaked with water three times, and fire from heaven.",
+  "cta": "Follow for a new animated Bible story every week.",
+  "meta": {
+   "hook_type": "number contrast + payoff tease",
+   "structure": "hook-setup-conflict-escalation-climax-payoff",
+   "loop_ending": false,
+   "style": "toon",
+   "scenes": 17
+  }
  }
 }
