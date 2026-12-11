@@ -36,7 +36,7 @@ const fly=(id,j,t0,d,dy=-40)=>`tl.fromTo("#m${id}x${j}-w",{y:0},{y:${dy},duratio
 const descend=(id,j,t0,from=-700,d=1.1)=>`tl.fromTo("#m${id}x${j}-w",{y:${from}},{y:0,duration:${d},ease:"power2.out",immediateRender:false},${RN(t0)});`;
 const rise=(id,j,t0,d,dy=-900)=>`tl.fromTo("#m${id}x${j}-w",{y:0},{y:${dy},duration:${RN(d)},ease:"power1.in",immediateRender:false},${RN(t0)});`;
 const fadeIn=(sel,t0,d=.6)=>`tl.fromTo("${sel}",{opacity:0},{opacity:1,duration:${d},ease:"power1.out",immediateRender:false},${RN(t0)});`;
-const CROSSP=(id,x,y,s=.42,rot=-62)=>`<g id="cc${id}" transform="translate(${x},${y}) rotate(${rot}) scale(${s})">${CROSS(0,250,1,"#7a4a22")}</g>`;
+const CROSSP=(id,x,y,s=.42,rot=-62)=>`<g id="cc${id}"><g transform="translate(${x},${y}) rotate(${rot}) scale(${s})">${CROSS(0,250,1,"#7a4a22")}</g></g>`;
 const SPICE=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-30 0 Q-40 -50 -16 -60 L16 -60 Q40 -50 30 0Z" fill="#e8d9b5" ${S6(4)}/></g>`;
 
 // ===================== OPENING: the fly-over =====================
@@ -185,7 +185,7 @@ B(66,[{bg:"pilate",c:[T("PL",960,{s:1.45,y:1100,act:"spread",talk:true,o:{mood:"
 B(67,[{bg:"pilate",ex:id=>`<ellipse cx="960" cy="800" rx="120" ry="34" fill="#c9b8a0" ${S6(5)}/><ellipse cx="960" cy="792" rx="96" ry="20" fill="#5ec8ff"/>`,c:[T("PL",960,{y:880,s:1.2,act:"bow",o:{mood:"sad"}})],cam:PU(960,700,1.4),fx:(id,t0,d)=>(EV.splash.push(RN(t0+.5)),"")},
       {bg:"pilate",c:[J(760,{act:"bow",o:{mood:"n"}}),T("RS",1100,{flip:1,act:"point"}),T("RS",1350,{flip:1})],cam:PU(960,640),light:"dusk"}]);
 B(68,[{bg:"pilate",ex:id=>``,c:[J(960,{s:1.4,y:1100,act:"bow",o:{mood:"sad"}})],fg:id=>`<g transform="translate(985,${HY(1.4,1100)+118}) rotate(8) scale(1.45)">${THORNS}</g>`,cam:CL(960,HY(1.4,1100)+70,1.5),light:"dusk"},
-      {bg:"road",ex:id=>CROSSP(id,560,740,.42,-58)+CRW(id,1150,1850,1000,8,.7,0),c:[J(560,{act:"walk",dx:500,p0:{lean:10,hd:10},o:{mood:"sad"}}),T("RS",300,{act:"walk",dx:500})],cam:PN(110),light:"dusk",fx:(id,t0,d)=>mv("#cc"+id,t0,d,0,500)},
+      {bg:"road",ex:id=>CROSSP(id,590,700,.56,-56)+CRW(id,1150,1850,1000,8,.7,0),c:[J(560,{act:"walk",dx:500,p0:{lean:10,hd:10},o:{mood:"sad"}}),T("RS",300,{act:"walk",dx:500})],cam:PN(110),light:"dusk",fx:(id,t0,d)=>mv("#cc"+id,t0,d,0,500)},
       {bg:"golgothafar",cam:PU(960,620,1.4),light:"dusk"}]);
 B(69,[{bg:"golgotha",c:[J(960,{y:330,s:.6,act:"still",p0:{aL:-88,eL:-2,aR:88,eR:2,hd:8},o:{mood:"sad"}}),T("CR",560,{y:390,s:.45,act:"still",p0:{aL:-88,eL:-2,aR:88,eR:2,hd:10},o:{mood:"sad"}}),T("CR",1360,{y:390,s:.45,act:"still",p0:{aL:-88,eL:-2,aR:88,eR:2,hd:10},o:{mood:"sad"}})],ex:id=>CRW(id,100,1800,1040,14,.6,0),cam:PO(960,520,1.35),light:"dusk",fx:(id,t0,d)=>(EV.wind.push(RN(t0)),"")}]);
 B(70,[{bg:"golgotha",c:[J(960,{y:330,s:.6,act:"still",p0:{aL:-88,eL:-2,aR:88,eR:2,hd:-4},talk:true,o:{mood:"sad"}})],cam:CL(960,200,1.9),light:"dusk"}]);
