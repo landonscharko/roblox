@@ -37,7 +37,7 @@ const FX={
   smoke(id,x,y,s=1,c="#8a8a8a"){let o=`<g id="sm${id}" transform="translate(${x},${y}) scale(${s})">`;for(let i=0;i<6;i++)o+=`<circle class="sp" cx="${(i%2?14:-10)}" cy="0" r="${34+i*6}" fill="${c}" opacity=".0"/>`;return o+"</g>"},
   smokeJs(id,t0,d){return `tl.fromTo("#sm${id} .sp",{y:0,scale:.4,opacity:.55,transformOrigin:"50% 50%"},{y:-420,scale:1.8,opacity:0,duration:2.4,stagger:{each:.4,repeat:${Math.ceil((d+OV)/2.4)}},ease:"power1.out",immediateRender:false},${RN(t0)});`},
   // colour grade + light: a soft-light wash and a soft top light; "toNight" animates a day-to-night change over the shot
-  GRADES:{warm:["#ffb36b",.22,"soft-light"],cool:["#3a5aa8",.28,"soft-light"],night:["#1a2a6c",.32,"multiply"],holy:["#fff1b8",.30,"screen"],dusk:["#b0507a",.2,"soft-light"],none:null},
+  GRADES:{warm:["#ffb36b",.22,"soft-light"],cool:["#3a5aa8",.28,"soft-light"],night:["#1a2a6c",.32,"multiply"],holy:["#fff1b8",.16,"screen"],dusk:["#b0507a",.2,"soft-light"],none:null},
   grade(id,light){const g=FX.GRADES[light];if(!g)return "";return `<rect id="gd${id}" x="-800" y="-800" width="${W+1600}" height="${H+1600}" fill="${g[0]}" opacity="${g[1]}" style="mix-blend-mode:${g[2]};pointer-events:none"/>`},
   toNight(id){return `<rect id="tn${id}" x="-800" y="-800" width="${W+1600}" height="${H+1600}" fill="#0d1640" opacity="0" style="mix-blend-mode:multiply"/>`},
   toNightJs(id,t0,d){return `tl.fromTo("#tn${id}",{opacity:0},{opacity:.62,duration:${RN(d*.8)},ease:"power1.inOut",immediateRender:false},${RN(t0+d*.1)});`},

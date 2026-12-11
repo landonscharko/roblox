@@ -14,10 +14,13 @@ else SENT.forEach((txt,i)=>{const ws=txt.split(" ");const ln=ws.map(w=>w.length+
 
 // ---------- shots ----------
 let html="",plan=[],sid=0;const AMBSEG=[],CALLS=[];
+const SEGW=process.env.SEG?process.env.SEG.split(",").map(Number):null;
 SH.forEach(([i,f0,f1,o],n)=>{
   const id=++sid,s0=ST(i),dd=EN(i)-s0,t0=s0+dd*f0,last=n===SH.length-1;
   // o.to=[beat,frac]: one continuous shot that runs on across several narration beats
   const d=o.to?(ST(o.to[0])+(EN(o.to[0])-ST(o.to[0]))*o.to[1])-t0:dd*(f1-f0);
+  // segment build (SEG="a,b"): keep only shots that touch the window, so a long video renders in chapters
+  if(SEGW&&(t0+d+1.5<SEGW[0]||t0-1.5>SEGW[1]))return;
   DEFS=[];
   const bg=o.bg==="burst"?BURST(id,...(o.bgA||[])):(BGLIB[o.bg]?BGLIB[o.bg](id):"");
   let mid=o.ex?o.ex(id):"";
@@ -67,6 +70,7 @@ const EMPH=w=>{const x=w.toLowerCase().replace(/[^a-z0-9,]/g,"").replace(/,$/,""
 let capHtml="",capJs="",wid=0;
 if(CFG.captions!==false)for(let i=0;i<words.length;){let j=i,cnt=0;while(j<words.length&&cnt<CAPN){cnt++;j++;if(/[.!?,:;]["”']?$/.test(words[j-1].w))break}
  const ch=words.slice(i,j),cs=ch[0].t-.04,ce=(j<words.length?Math.min(words[j].t-.04,ch[ch.length-1].e+.7):ch[ch.length-1].e+.6),cid="cp"+i;
+ if(SEGW&&(ce<SEGW[0]-1||cs>SEGW[1]+1)){wid+=ch.length;i=j;continue}
  capHtml+=`<div id="${cid}" class="cap clip" data-start="${cs.toFixed(3)}" data-duration="${Math.max(.3,ce-cs).toFixed(3)}" data-track-index="5">${ch.map((c,k)=>`<span id="w${wid+k}"${EMPH(c.w)?` class="em"`:""}>${c.w.replace(/["“”‘]/g,"").toUpperCase()}</span>`).join(" ")}</div>\n`;
  capJs+=`tl.fromTo("#${cid}",{scale:.86,opacity:0,y:14},{scale:1,opacity:1,y:0,duration:.12,ease:"back.out(2.2)",immediateRender:false},${cs.toFixed(3)});\n`;
  ch.forEach((c,k)=>{const em=EMPH(c.w);capJs+=`tl.fromTo("#w${wid+k}",{color:"#ffffff",scale:1},{color:"${em?"#ff3b3b":"#ffd23f"}",scale:${em?1.16:1.1},duration:${em?.1:.06},ease:"${em?"back.out(3)":"power2.out"}",immediateRender:false},${c.t.toFixed(3)});\n`});wid+=ch.length;i=j}
@@ -156,5 +160,5 @@ window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
 </script></body></html>`;
 fs.mkdirSync(path.join(OUT,"assets"),{recursive:true});
 fs.writeFileSync(path.join(OUT,"index.html"),SB?page.replace(/#131313/g,"#2b1d16"):page);
-fs.writeFileSync(path.join(OUT,"events.json"),JSON.stringify(Object.assign({total,lead:LEAD,amb:AMBSEG},EV)));
+if(!SEGW)fs.writeFileSync(path.join(OUT,"events.json"),JSON.stringify(Object.assign({total,lead:LEAD,amb:AMBSEG},EV)));
 console.log(`composed ${sid} shots, ${total.toFixed(1)}s, ${W}x${H}, ${words.length} words${fs.existsSync(WJ)?" (aligned)":" (estimated)"}`);
