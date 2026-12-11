@@ -53,7 +53,7 @@ B(3,[{bg:"house",ex:id=>GLOW(1300,560,380),c:[T("MA",620,{act:"cower",o:{mood:"w
      {bg:"house",c:[T("MA",960,{s:1.5,y:1100,act:"bow",o:{mood:"smile"}})],cam:CL(960,HY(1.5,1100)+80,1.55)}]);
 B(4,[{bg:"nazareth",c:[T("JO",820,{o:{mood:"smile"}}),T("MA",1100,{flip:1,o:{mood:"smile"}})],cam:PU(960,640)},
      {bg:"mapnorth",cam:PO(960,560,1.15),fx:(id,t0,d)=>route(id,t0,d)},
-     {bg:"road",ex:id=>DONKEY(560,880,.8,0,"dk"),c:[T("MA",560,{y:800,s:.9,o:{mood:"n"}}),T("JO",380,{act:"walk",dx:900,o:{mood:"n"}})],cam:PN(100),fx:(id,t0,d)=>mv("#sh"+id+" .dk",t0,d,0,900)+slide(id,0,t0,900,d+OV)}]);
+     {bg:"road",ex:id=>DONKEY(560,880,.8,0,"dk"),c:[T("MA",545,{y:850,s:.9,o:{mood:"smile",pose:"sit"}}),T("JO",380,{act:"walk",dx:900,o:{mood:"n"}})],cam:W_(1.08),fx:(id,t0,d)=>mv("#sh"+id+" .dk",t0,d,0,900)+slide(id,0,t0,900,d+OV)}]);
 B(5,[{bg:"bethlehem",ex:id=>CRW(id,200,1700,1000,14,.7,0),c:[T("JO",700,{act:"point",o:{mood:"sad"}}),T("MA",960,{o:{mood:"sad"}})],cam:PU(840,650),fx:(id,t0,d)=>twinkle(id,t0,d)}]);
 B(6,[{bg:"stableout",cam:PU(960,700,1.35),fx:(id,t0,d)=>twinkle(id,t0,d)},
      {bg:"stable",ex:id=>MANGER(960,900,1.15),c:[T("MA",620,{act:"bow",o:{mood:"smile"}}),T("JO",1300,{flip:1,act:"bow",o:{mood:"smile"}})],cam:PU(960,700,1.22),fx:(id,t0,d)=>flick(id,t0,d)},
@@ -65,7 +65,7 @@ B(9,[{bg:"fields",ex:id=>GLOW(960,420,520),c:[ANGEL(960,760,1.35,{act:"spread",t
 B(10,[{bg:"fields",ex:id=>GLOW(960,300,900),c:[ANGEL(360,460,.7),ANGEL(700,360,.75),ANGEL(1060,330,.8),ANGEL(1400,400,.75),ANGEL(1660,500,.7)],cam:PO(960,500,1.3),light:"holy",fx:(id,t0,d)=>[0,1,2,3,4].map(j=>descend(id,j,t0+j*.15,-500,1)+fly(id,j,t0+1.2,d,-30)).join("")+(EV.riser.push(RN(t0)),"")}]);
 B(11,[{bg:"bethlehem",c:[T("S1",300,{act:"run",dx:700}),T("S2",120,{act:"run",dx:760}),T("S3",-60,{act:"run",dx:780})],cam:PN(160),fx:(id,t0,d)=>twinkle(id,t0,d)},
       {bg:"stable",ex:id=>MANGER(960,920,1.1),c:[T("S1",420,{act:"kneel",o:{mood:"smile"}}),T("S2",620,{act:"kneel",o:{mood:"smile"}}),T("MA",1280,{flip:1,o:{mood:"smile"}}),T("JO",1520,{flip:1,o:{mood:"smile"}})],cam:PU(960,680),fx:(id,t0,d)=>flick(id,t0,d)}]);
-B(12,[{bg:"desertnight",ex:id=>CAMEL(560,900,.9)+CAMEL(1000,920,.9)+CAMEL(1440,900,.9),c:[T("K1",400,{s:.9,act:"walk",dx:600}),T("K2",840,{s:.9,act:"walk",dx:600}),T("K3",1280,{s:.9,act:"walk",dx:600,o:{mood:"smile"}})],cam:PN(140),fx:(id,t0,d)=>mv("#sh"+id+" .camel",t0,d,0,600)+twinkle(id,t0,d)},
+B(12,[{bg:"desertnight",ex:id=>`<g class="cml">${CAMEL(560,900,.9)+CAMEL(1000,920,.9)+CAMEL(1440,900,.9)}</g>`,c:[T("K1",400,{s:.9,act:"walk",dx:600}),T("K2",840,{s:.9,act:"walk",dx:600}),T("K3",1280,{s:.9,act:"walk",dx:600,o:{mood:"smile"}})],cam:PN(140),fx:(id,t0,d)=>mv("#sh"+id+" .cml",t0,d,0,600)+twinkle(id,t0,d)},
       {bg:"desertnight",c:[T("K3",960,{s:1.5,y:1110,act:"point",flip:1,o:{mood:"wow"}})],cam:CL(960,HY(1.5,1110)+60,1.5)}]);
 B(13,[{bg:"stable",ex:id=>MANGER(1240,920,1.1)+GOLD(700,980),c:[T("K1",420,{act:"kneel",o:{mood:"smile"}}),T("K2",680,{act:"bow",o:{mood:"smile"}}),T("K3",900,{act:"bow",o:{mood:"smile"}}),T("MA",1560,{flip:1,o:{mood:"smile"}})],cam:PU(960,660),fx:(id,t0,d)=>flick(id,t0,d)},
       {bg:"stable",ex:id=>MANGER(960,960,1.5)+GOLD(560,990),cam:CL(900,760,1.4),fx:(id,t0,d)=>flick(id,t0,d)+(EV.ding.push(RN(t0+.2)),"")}]);
@@ -73,7 +73,7 @@ B(14,[{bg:"herod",c:[T("HE",1390,{s:1.25,y:930,act:"think",o:{mood:"n"}}),T("RS"
       {bg:"herod",c:[T("HE",960,{s:1.4,act:"point",o:{mood:"sad"}})],cam:CL(960,HY(1.4,960)+70,1.6),fx:(id,t0,d)=>(EV.boom.push(RN(t0+.3)),"")}]);
 B(15,[{bg:"stable",ex:id=>GLOW(1300,560,360),c:[T("JO",640,{act:"lie",o:{mood:"n"}}),ANGEL(1300,960,1.15)],cam:PU(960,700),light:"night",fx:(id,t0,d)=>fly(id,1,t0,d,-24)},
       {bg:"mapegypt",cam:PO(960,560,1.15),fx:(id,t0,d)=>route(id,t0,d)},
-      {bg:"desertnight",ex:id=>DONKEY(900,880,.8,1,"dk"),c:[T("MA",900,{y:800,s:.9,flip:1}),T("JO",1120,{flip:1,act:"walk",dx:-700})],cam:PN(-120),fx:(id,t0,d)=>mv("#sh"+id+" .dk",t0,d,0,-700)+slide(id,0,t0,-700,d+OV)+twinkle(id,t0,d)}]);
+      {bg:"desertnight",ex:id=>DONKEY(900,880,.8,1,"dk"),c:[T("MA",915,{y:850,s:.9,flip:1,o:{pose:"sit"}}),T("JO",1120,{flip:1,act:"walk",dx:-700})],cam:W_(1.08),fx:(id,t0,d)=>mv("#sh"+id+" .dk",t0,d,0,-700)+slide(id,0,t0,-700,d+OV)+twinkle(id,t0,d)}]);
 B(16,[{bg:"nazareth",c:[T("JO",620,{o:{mood:"smile"}}),T("JSB",900,{s:.75,act:"cheer",o:{mood:"smile"}}),T("MA",1160,{flip:1,o:{mood:"smile"}})],cam:PU(900,700)}]);
 B(17,[{bg:"jerusalem",ex:id=>CRW(id,150,1750,1010,16,.65,1),c:[T("JO",700,{act:"walk",dx:260}),T("JSB",900,{s:.8,act:"walk",dx:260}),T("MA",1060,{act:"walk",dx:260})],cam:PO(960,600,1.3),fx:(id,t0,d)=>bob(id,t0,d)}]);
 B(18,[{bg:"templein",c:[T("PR",420,{act:"think"}),T("PR2",680,{act:"lookup",o:{mood:"wow"}}),T("JSB",1000,{s:.85,act:"spread",talk:true,o:{mood:"smile"}}),T("PR",1320,{flip:1,o:{mood:"wow"}})],cam:PU(960,640)},
@@ -148,10 +148,10 @@ B(49,[{bg:"tombrockopen",c:[T("LZ",1250,{s:.9,y:860,act:"walk",dx:-260,o:{mood:"
 // ===================== JERUSALEM =====================
 B(50,[{bg:"templein",c:[T("PR",620,{act:"think",o:{mood:"sad"}}),T("PR2",900,{act:"point",talk:true,o:{mood:"sad"}}),T("PR",1240,{flip:1,act:"think",o:{mood:"sad"}})],cam:PU(940,660),light:"dusk",fx:(id,t0,d)=>(EV.boom.push(RN(t0+d*.5)),"")}]);
 B(51,[{bg:"mapjer",cam:PO(960,560,1.15),fx:(id,t0,d)=>route(id,t0,d)},
-      {bg:"jerusalem",ex:id=>DONKEY(260,900,.9,0,"dk"),c:[J(260,{y:810,s:.95,o:{mood:"smile"}})],cam:PN(120),fx:(id,t0,d)=>mv("#sh"+id+" .dk",t0,d,0,800)+slide(id,0,t0,800,d+OV)}]);
+      {bg:"jerusalem",ex:id=>DONKEY(760,900,.9,0,"dk"),c:[J(745,{y:875,s:.95,o:{mood:"smile",pose:"sit"}})],cam:PU(860,660,1.25)}]);
 B(52,[{bg:"jerusalem",ex:id=>[...Array(9)].map((_,i)=>`<path d="M${100+i*210} 1000 q40 -30 90 -10" stroke="#2f9e5b" stroke-width="14" fill="none" stroke-linecap="round"/>`).join("")+CRW(id,100,1800,1010,16,.72,1),cam:PO(960,640,1.35),fx:(id,t0,d)=>bob(id,t0,d)+(EV.crowd.push(RN(t0)),"")},
       {bg:"jerusalem",ex:id=>CRW(id,100,1800,1010,16,.8,1),cam:PU(960,700,1.25),fx:(id,t0,d)=>`tl.fromTo("#sh${id} .mb",{y:0},{y:-30,duration:.25,yoyo:true,repeat:${RP(d,.25)},stagger:{each:.04,from:"random"},ease:"sine.inOut",immediateRender:false},${RN(t0)});`},
-      {bg:"jerusalem",ex:id=>DONKEY(960,960,1.2,0,"dk"),c:[J(960,{y:840,s:1.25,act:"raise",o:{mood:"smile"}})],cam:PU(960,560,1.35)}]);
+      {bg:"jerusalem",ex:id=>DONKEY(960,960,1.2,0,"dk"),c:[J(940,{y:945,s:1.2,act:"raise",o:{mood:"smile",pose:"sit"}})],cam:PU(960,640,1.3)}]);
 B(53,[{bg:"templein",ex:id=>`<g id="tb${id}"><rect x="1000" y="860" width="420" height="40" fill="#8c5a3c" ${S6(6)}/>`+[0,1,2,3,4].map(i=>COIN(1060+i*70,850,16)).join("")+`</g>`,c:[J(700,{act:"strike",o:{mood:"n"}}),T("MC",1500,{flip:1,act:"cower",o:{mood:"wow"}})],cam:PU(1000,660),fx:(id,t0,d)=>`tl.to("#tb${id}",{rotation:70,svgOrigin:"1420 900",y:60,duration:.4,ease:"power2.in"},${RN(t0+.55)});tl.to("#sh${id} .coin",{y:180,x:(i)=>i*60-120,duration:.6,ease:"bounce.out",stagger:.05},${RN(t0+.6)});`+sh(id,t0+.6)+(EV.hit.push(RN(t0+.6)),"")},
       {bg:"templein",c:[J(960,{s:1.45,y:1100,act:"point",talk:true,o:{mood:"n"}})],cam:CL(960,HY(1.45,1100)+70,1.5)}]);
 B(54,[{bg:"templein",ex:id=>`<g id="bag${id}"><ellipse cx="960" cy="860" rx="60" ry="50" fill="#a0612f" ${S6(5)}/></g>`+[0,1,2,3].map(i=>COIN(900+i*40,800-i*10,14)).join(""),c:[T("JU",640,{act:"reach",p0:POSES.reach,o:{mood:"n"}}),T("PR",1280,{flip:1,act:"point",o:{mood:"n"}})],cam:PU(960,700,1.3),light:"dusk",fx:(id,t0,d)=>`tl.from("#sh${id} .coin",{y:-200,opacity:0,stagger:.12,duration:.4,ease:"bounce.out",immediateRender:false},${RN(t0+.3)});`+(EV.ding.push(RN(t0+.4)),"")}]);
