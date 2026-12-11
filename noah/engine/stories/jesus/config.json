@@ -1,0 +1,14 @@
+{
+ "title": "The Life of Jesus",
+ "output": "life_of_jesus",
+ "format": "landscape",
+ "fps": 30,
+ "kits": ["exodus","gospel"],
+ "lead": 3.0,
+ "tail": 3.5,
+ "overlap": 0.3,
+ "hook": "THE LIFE<br>OF JESUS",
+ "hookDur": 3.0,
+ "music": {"mood": "hopeful", "bpm": 72},
+ "loudness": -16
+}

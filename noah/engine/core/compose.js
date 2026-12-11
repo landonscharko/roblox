@@ -2,7 +2,7 @@
 // Adds on top of the story: depth layers with parallax, contact shadows, lip-sync, footsteps,
 // ambience particles, colour grade and light, god rays, fog, default camera drift, motion blur,
 // word-accurate captions, a retention hook, and an events file for the sound mix.
-const BGLIB=Object.assign({},typeof BGS!=="undefined"?BGS:{},typeof JB!=="undefined"?JB:{},typeof PB!=="undefined"?PB:{},typeof BGM!=="undefined"?BGM:{});
+const BGLIB=Object.assign({},typeof BGS!=="undefined"?BGS:{},typeof JB!=="undefined"?JB:{},typeof PB!=="undefined"?PB:{},typeof BGM!=="undefined"?BGM:{},typeof BGJ!=="undefined"?BGJ:{});
 const BURST=(id,c1="#ffd23f",c2="#ff9f1c")=>{const cx=W/2,cy=H/2,L=Math.max(W,H)*1.6;let o=`<rect x="-800" y="-800" width="${W+1600}" height="${H+1600}" fill="${c1}"/><g id="rays${id}">`;for(let i=0;i<18;i++){const a=i*20*Math.PI/180,b=(i*20+10)*Math.PI/180;o+=`<polygon points="${cx},${cy} ${(cx+L*Math.cos(a)).toFixed(0)},${(cy+L*Math.sin(a)).toFixed(0)} ${(cx+L*Math.cos(b)).toFixed(0)},${(cy+L*Math.sin(b)).toFixed(0)}" fill="${c2}"/>`}return o+"</g>"+glow(cx,cy,Math.min(W,H)*.7,"#fff",.55)};
 const QUOTE=/\b(said|says|answered|asked|cried|shouted|called|replied|sang|told)\b|[“"]/i;
 
