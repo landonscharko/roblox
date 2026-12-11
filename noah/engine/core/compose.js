@@ -53,6 +53,8 @@ SH.forEach(([i,f0,f1,o],n)=>{
   const cam=Object.assign({x0:0,x1:0,y0:0,y1:0,ox:W/2,oy:H/2},o.cam||dflt);
   if(emb&&o.cam){if(o.cam.ox!=null)cam.ox=W/2+emb.s*(o.cam.ox-emb.cx);if(o.cam.oy!=null)cam.oy=H/2+emb.s*(o.cam.oy-emb.cy);["x0","x1","y0","y1"].forEach(k=>cam[k]*=emb.s)}
   let fx=o.fx?o.fx(id,t0,d):"";
+  // wings flap slowly on any shot that has them
+  if(mid.includes('class="wg"'))fx+=`tl.fromTo("#sh${id} .wg",{rotation:-4,transformOrigin:"96% 72%"},{rotation:12,transformOrigin:"96% 72%",duration:.7,yoyo:true,repeat:${Math.ceil((d+OV)/.7)},ease:"sine.inOut",immediateRender:false},${RN(t0)});`;
   fx+=FX.particlesJs(amb,id,t0,d,id);
   if(amb==="stars")fx+=FX.starsJs(id,t0,d)+FX.fogJs(id,t0,d);
   if(light==="holy")fx+=FX.raysJs(id,W/2,H*.18,t0,d);

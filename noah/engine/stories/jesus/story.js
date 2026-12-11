@@ -8,7 +8,7 @@ const TY={
  JSB:{col:"#fdf6e3",col2:"#c0392b",sash:1,hair:"#5a3a22",robe:1},
  MA:{col:"#3a86ff",hair:"#3a2a1a",bun:1,robe:1},
  JO:{col:"#8c5a3c",hair:"#3a2a1a",beard:1,robe:1},
- GA:{col:"#ffffff",col2:"#ffd23f",sash:1,hair:"#e8c34a",robe:1},
+ GA:{col:"#ffffff",col2:"#ffd23f",sash:1,hair:"#e8c34a",robe:1,wings:1,halo:1},
  S1:{col:"#6f7544",hair:"#3a2a1a",beard:1,robe:1},S2:{col:"#b0413e",hair:"#222",robe:1},S3:{col:"#8c6a3a",beard:1,gray:1,robe:1},
  K1:{col:"#7b5cff",col2:"#ffd23f",sash:1,hair:"#222",beard:1},K2:{col:"#2a9d8f",col2:"#ffd23f",sash:1,hair:"#5a3a22",beard:1},K3:{col:"#e63946",col2:"#ffd23f",sash:1,beard:1,gray:1},
  HE:{col:"#7a0f22",col2:"#ffd23f",sash:1,hair:"#222",beard:1},
@@ -228,7 +228,7 @@ B(87,[{bg:"mountain",ex:id=>CRW(id,300,1600,1030,11,.75,1),c:[J(960,{y:760,s:1,a
       {bg:"mountain",c:[J(960,{s:1.4,y:1100,act:"spread",talk:true,o:{mood:"smile"}})],cam:CL(960,HY(1.4,1100)+60,1.45),light:"holy"}]);
 B(88,[{bg:"mountain",ex:id=>GLOW(960,420,520)+CRW(id,300,1600,1030,11,.75,1),c:[J(960,{y:760,s:1,act:"raise",o:{mood:"smile"}})],cam:PO(960,520,1.3),light:"holy",fx:(id,t0,d)=>rise(id,0,t0+.4,d,-900)+(EV.riser.push(RN(t0)),"")},
       {bg:"skyup",cam:PU(960,500,1.2),light:"holy"}]);
-B(89,[{bg:"mountain",c:[T("PE",600,{act:"lookup",o:{mood:"wow"}}),T("JN",860,{act:"lookup",o:{mood:"wow"}}),ANGEL(1300,960,1.1,{act:"point",talk:true}),ANGEL(1550,960,1.05,{act:"idle"})],cam:PU(1060,640),light:"holy"}]);
+B(89,[{bg:"mountain",c:[T("PE",420,{act:"lookup",o:{mood:"wow"}}),T("JN",680,{act:"lookup",o:{mood:"wow"}}),ANGEL(1220,960,1.05,{act:"point",talk:true}),ANGEL(1660,960,1,{act:"idle"})],cam:PU(1060,640),light:"holy"}]);
 
 // ===================== CLOSE =====================
 B(90,[{bg:"stable",ex:id=>MANGER(960,960,1.5),cam:PU(960,760,1.3),fx:(id,t0,d)=>flick(id,t0,d)},
