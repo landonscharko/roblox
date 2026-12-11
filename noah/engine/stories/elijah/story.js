@@ -1,0 +1,51 @@
+// Elijah on Mount Carmel (1 Kings 18:16-39), vertical short, toon style
+const TY={EL:{col:"#8a5a2b",col2:"#5a3a1c",hair:"#2b1d14",beard:1,belt:1,robe:1,skin:"#b97a4c"},
+ P1:{col:"#9b2335",col2:"#f1c40f",sash:1,hair:"#1e1712",beard:1,robe:1},P2:{col:"#7a1f4e",col2:"#f1c40f",sash:1,hair:"#2b1d14",beard:1,robe:1,skin:"#d99a6c"},
+ P3:{col:"#a8432a",col2:"#f1c40f",sash:1,hair:"#1e1712",robe:1,skin:"#a86b42"},
+ W1:{col:"#3a86ff",hood:"#2a5d8f"},M1:{col:"#2a9d8f",hair:"#3a2618",beard:1,belt:1},M2:{col:"#ff9f1c",hair:"#1e1712",belt:1,skin:"#c58353"}};
+const T=(t,x,o={})=>Object.assign({t,x,y:1600,s:1.4},o);
+// Carmel: hills with a big mountain behind
+const CARMEL=(c1="#c98a4a",c2="#e8b56a")=>`<path d="M-500 1050 L200 360 L380 430 L560 300 L1000 800 L1580 1050Z" fill="${c1}" ${S6(8)}/><path d="M420 380 L560 300 L640 390 L560 360Z" fill="#fff4dd" opacity=".6"/><path d="M-500 1150 Q200 1040 700 1160 T1700 1100 L1700 2500 L-500 2500Z" fill="${c2}" ${S6(8)}/>`;
+// altar of twelve stones with wood and the offering; wet adds the full trench
+let AN=0;
+const ALTAR=(x,y,s,o={})=>{const n=++AN;let st="";for(let r=0;r<3;r++)for(let i=0;i<4;i++)st+=`<rect x="${-150+i*76+(r%2)*18}" y="${-60-r*52}" width="72" height="50" rx="10" fill="${["#9a8f84","#b3a898","#8a7f74"][(i+r)%3]}" ${S6(5)}/>`;
+ return `<g transform="translate(${x},${y}) scale(${s})"><g id="alt${n}">${o.wet?`<ellipse cx="0" cy="-4" rx="240" ry="44" fill="#3a86ff" ${S6(6)}/><ellipse cx="-60" cy="-14" rx="70" ry="10" fill="#bde0ff" opacity=".8"/>`:`<ellipse cx="0" cy="-4" rx="240" ry="44" fill="#7a5a3a" ${S6(6)}/>`}
+ ${st}<g>${[0,1,2,3,4].map(i=>`<rect x="-150" y="${-200-i*16}" width="300" height="14" rx="6" fill="#8c5a3c" stroke="#2a1c14" stroke-width="4" transform="rotate(${(i%2?4:-4)} 0 ${-200-i*16})"/>`).join("")}
+ <path d="M-90 -290 Q-100 -350 -30 -350 L60 -350 Q110 -350 100 -290Z" fill="#c9a27a" ${S6(5)}/></g>
+ ${o.wet?`<g fill="#7fc4ff" opacity=".8">${[-120,-40,40,120].map(a=>`<path d="M${a} -290 Q${a+8} -200 ${a} -110" stroke="#7fc4ff" stroke-width="10" fill="none"/>`).join("")}</g>`:""}</g></g>`};
+// golden idol on a pedestal
+const IDOL=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-110" y="-60" width="220" height="60" fill="#8c7a5a" ${S6(5)}/><path d="M-60 -60 L-50 -300 L50 -300 L60 -60Z" fill="#f1c40f" ${S6(6)}/><circle cx="0" cy="-350" r="60" fill="#f1c40f" ${S6(6)}/><path d="M-50 -390 Q-120 -420 -110 -480 M50 -390 Q120 -420 110 -480" fill="none" stroke="#2a1c14" stroke-width="14" stroke-linecap="round"/><path d="M-50 -390 Q-120 -420 -110 -480 M50 -390 Q120 -420 110 -480" fill="none" stroke="#f7dc6f" stroke-width="7" stroke-linecap="round"/><circle cx="-20" cy="-355" r="8" fill="#2a1c14"/><circle cx="20" cy="-355" r="8" fill="#2a1c14"/><path d="M-20 -310 L20 -310" stroke="#2a1c14" stroke-width="6"/>${glow(0,-250,260,"#ffd23f",.35)}</g>`;
+// fire from heaven: a column of flame from the sky onto the altar
+const FIRECOL=(x,y,id)=>`<g id="fc${id}"><path d="M${x-170} ${y} Q${x-240} ${y-900} ${x-60} ${y-2400} L${x+60} ${y-2400} Q${x+240} ${y-900} ${x+170} ${y}Z" fill="${grad("#fff3a0","#ff5a1c")}" ${S6(8)}/><path d="M${x-70} ${y} Q${x-110} ${y-900} ${x-20} ${y-2400} L${x+20} ${y-2400} Q${x+110} ${y-900} ${x+70} ${y}Z" fill="#fff8d6" opacity=".9"/>${glow(x,y-300,900,"#ffb347",.7)}</g>`;
+const FLAMES=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})">${[[-120,.8],[-40,1.1],[50,1],[130,.75]].map(([a,k])=>`<g class="fl"><path d="M${a} ${-260*k} Q${a+70} ${-120*k} ${a+40} 0 L${a-40} 0 Q${a-70} ${-120*k} ${a} ${-260*k}Z" fill="#ff7b1c" ${S6(5)}/><path d="M${a} ${-150*k} Q${a+28} ${-70*k} ${a+16} 0 L${a-16} 0 Q${a-28} ${-70*k} ${a} ${-150*k}Z" fill="#ffe066"/></g>`).join("")}${glow(0,-120,380,"#ffb347",.6)}</g>`;
+const PROPH=(y,s=1.2,act="raise")=>[T("P1",170,{s,y,act,o:{mood:"wow"}}),T("P2",400,{s,y:y+20,act,o:{mood:"wow"}}),T("P3",660,{s,y:y+10,act,flip:1,o:{mood:"wow"}}),T("P1",900,{s,y,act,flip:1,o:{mood:"wow"}})];
+let CRN=0;const CROWD=(y,s)=>MOB("cr"+(CRN++),-40,1120,y,13,s||1);
+
+// 0 hook: 450 vs 1, then fire falls
+add(0,0,.55,{bg:"desert",ex:id=>CARMEL(),c:[...PROPH(1560,1.05,"shout"),T("EL",540,{s:1.6,y:1900,o:{back:1}})],cam:{s0:1.12,s1:1.0,oy:1500},call:{t:"450 VS 1",at:.6,c:"#e63946"}});
+add(0,.55,1,{bg:"night",light:"none",tr:"cut",ex:id=>CARMEL("#4a3a5a","#5a4a3a")+ALTAR(540,1500,1.3)+FIRECOL(540,1300,id),fg:id=>FLAMES(540,1320,1.6),cam:{s0:1.25,s1:1.1,oy:1200},fx:(id,t0,d)=>(EV.boom.push(RN(t0+.1)),EV.thunder.push(RN(t0+.05)),flash(t0+.1,.95)+sh(id,t0+.1,8,16)+flick(id,t0,d)+`tl.fromTo("#fc${id}",{y:-1800},{y:0,duration:.35,ease:"power3.in",immediateRender:false},${RN(t0)});`)});
+// 1 Israel turned to Baal
+add(1,0,.6,{bg:"desert",tr:"whip",ex:id=>IDOL(540,1250,1.25),c:[T("M1",230,{s:1.2,y:1600,act:"bow"}),T("W1",450,{s:1.15,y:1620,act:"bow"}),T("M2",680,{s:1.2,y:1610,act:"bow",flip:1}),T("M1",880,{s:1.15,y:1600,act:"bow",flip:1})],cam:{s0:1.05,s1:1.15,oy:1350},call:{t:"THE IDOL BAAL",at:.35,c:"#7b2cbf"}});
+add(1,.6,1,{bg:"hills",tr:"cut",c:[T("EL",540,{s:2,y:1880,act:"headhold",o:{mood:"sad"}})],cam:{s0:1.1,s1:1.2,oy:1150}});
+// 2 Elijah calls everyone to Mount Carmel
+add(2,0,.5,{bg:"desert",tr:"zoom",ex:id=>CARMEL()+CROWD(1330,.55),c:[T("EL",780,{s:1.5,y:1680,act:"point",flip:1,talk:1,o:{mood:"n"}})],cam:{s0:1.02,s1:1.1,oy:1400},call:{t:"MOUNT CARMEL",at:.3,c:"#1d4f91"}});
+add(2,.5,1,{bg:"desert",tr:"cut",ex:id=>CARMEL()+CROWD(1240,.5)+CROWD(1420,.7),c:[...PROPH(1640,1.15,"walk")],cam:{s0:1.12,s1:1.02,oy:1450}});
+// 3 the challenge
+add(3,0,.55,{bg:"hills",tr:"whip",ex:id=>CARMEL("#d39a5a","#9bd16a"),c:[T("EL",540,{s:2.1,y:1950,act:"spread",talk:1,o:{mood:"n"}})],cam:{s0:1.08,s1:1.2,oy:1100}});
+add(3,.55,1,{bg:"hills",tr:"cut",ex:id=>CARMEL("#d39a5a","#9bd16a"),c:[T("EL",540,{s:2.3,y:2020,act:"raise",talk:1,o:{mood:"n"}})],cam:{s0:1.15,s1:1.28,oy:1050},call:{t:"ANSWER WITH FIRE",at:.15,c:"#e85d04"},fx:(id,t0,d)=>(EV.ding.push(RN(t0+.15)),"")});
+// 4 prophets shout morning to noon, no answer
+add(4,0,.6,{bg:"desert",tr:"cut",ex:id=>CARMEL()+ALTAR(540,1380,.9)+`<g id="sun${id}">${SUN(150,900,100)}</g>`,c:[...PROPH(1640,1.15,"shout")],cam:{s0:1.02,s1:1.1,oy:1400},call:{t:"MORNING... NOON...",at:.2,c:"#ff9f1c"},fx:(id,t0,d)=>(EV.crowd.push(RN(t0+.1)),mv(`#sun${id}`,t0,d,0,780,0,-600,"sine.inOut")+`tl.fromTo("#sh${id} .mbody",{y:0},{y:-24,duration:.22,yoyo:true,repeat:${RP(d,.22)},ease:"sine.inOut",immediateRender:false},${RN(t0)});`)});
+add(4,.6,1,{bg:"desert",tr:"cut",ex:id=>CARMEL()+ALTAR(540,1500,1.3),c:[T("P2",540,{s:1.3,y:1760,act:"headhold",o:{mood:"sad"}})],cam:{s0:1.1,s1:1.18,oy:1300},call:{t:"NO ANSWER",at:.2,c:"#6c757d"}});
+// 5 altar soaked three times
+add(5,0,.55,{bg:"desert",light:"dusk",tr:"whip",ex:id=>CARMEL()+ALTAR(540,1450,1.3)+`<g transform="translate(220,1110) scale(1,1)"><path d="M-40 -50 Q-60 0 -40 50 L40 50 Q60 0 40 -50Z" fill="#c9784a" ${S6(5)}/><rect x="-24" y="-70" width="48" height="24" rx="6" fill="#a85f38" ${S6(4)}/></g><g transform="translate(860,1110) scale(-1,1)"><path d="M-40 -50 Q-60 0 -40 50 L40 50 Q60 0 40 -50Z" fill="#c9784a" ${S6(5)}/><rect x="-24" y="-70" width="48" height="24" rx="6" fill="#a85f38" ${S6(4)}/></g><g id="pour${id}"><path d="M265 1070 Q380 960 455 1020" stroke="#7fc4ff" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M815 1070 Q700 960 625 1020" stroke="#7fc4ff" stroke-width="24" fill="none" stroke-linecap="round"/></g>`,c:[T("M1",220,{s:1.25,y:1640,act:"raise"}),T("M2",860,{s:1.25,y:1640,flip:1,act:"raise"})],cam:{s0:1.05,s1:1.12,oy:1250},call:{t:"ONE... TWO... THREE!",at:.2,c:"#3a86ff"},fx:(id,t0,d)=>(EV.splash.push(RN(t0+.2),RN(t0+d*.45),RN(t0+d*.8)),`tl.fromTo("#pour${id} path",{opacity:0},{opacity:1,duration:.25,yoyo:true,repeat:5,ease:"none",immediateRender:false},${RN(t0+.1)});`)});
+add(5,.55,1,{bg:"desert",light:"dusk",tr:"cut",ex:id=>CARMEL()+ALTAR(540,1560,1.7,{wet:1}),cam:{s0:1.15,s1:1.3,oy:1450},call:{t:"TRENCH FULL",at:.25,c:"#1d4f91"},fx:(id,t0,d)=>(EV.splash.push(RN(t0+.1)),"")});
+// 6 Elijah prays
+add(6,0,1,{bg:"desert",light:"holy",tr:"dip",ex:id=>CARMEL("#b97a4a","#d9a55a")+glow(540,900,520,"#fff3a0",.8),c:[T("EL",540,{s:2,y:1900,act:"lookup",kf:[[.15,{aL:-150,eL:-8,aR:150,eR:8}]],talk:1,o:{mood:"n"}})],cam:{s0:1.05,s1:1.22,oy:1150}});
+// 7 fire fell
+add(7,0,.5,{bg:"night",light:"none",tr:"cut",ex:id=>CARMEL("#4a3a5a","#5a4a3a")+ALTAR(540,1500,1.3,{wet:1})+FIRECOL(540,1300,id),fg:id=>FLAMES(540,1320,1.8),cam:{s0:1.3,s1:1.12,oy:1200},call:{t:"FIRE FROM HEAVEN!",at:.12,c:"#e85d04"},fx:(id,t0,d)=>(EV.boom.push(RN(t0+.05)),EV.thunder.push(RN(t0)),flash(t0+.05,1)+sh(id,t0+.05,10,18)+flick(id,t0,d)+`tl.fromTo("#fc${id}",{y:-1800},{y:0,duration:.3,ease:"power3.in",immediateRender:false},${RN(t0)});`)});
+add(7,.5,1,{bg:"desert",light:"dusk",tr:"cut",ex:id=>CARMEL()+`<g><ellipse cx="540" cy="1500" rx="300" ry="54" fill="#3a2a22" ${S6(6)}/><ellipse cx="540" cy="1480" rx="160" ry="30" fill="#5a4a42"/></g>`+[0,1,2,3,4].map(i=>`<circle class="smk${id}" cx="${400+i*70}" cy="1430" r="${50+i%2*20}" fill="#d9d4cc" opacity=".7"/>`).join(""),cam:{s0:1.2,s1:1.3,oy:1400},call:{t:"EVEN THE WATER!",at:.25,c:"#e63946"},fx:(id,t0,d)=>`tl.fromTo(".smk${id}",{y:0,opacity:.8,scale:.6,transformOrigin:"50% 50%"},{y:-500,opacity:0,scale:1.8,duration:${RN(d)},stagger:.15,ease:"sine.out",immediateRender:false},${RN(t0)});`});
+// 8 people fall on their faces
+add(8,0,.55,{bg:"desert",tr:"zoom",ex:id=>CARMEL()+FLAMES(540,1350,.9),c:[T("M1",200,{s:1.2,y:1650,act:"bow"}),T("W1",420,{s:1.15,y:1670,act:"bow"}),T("M2",660,{s:1.2,y:1660,act:"bow",flip:1}),T("M1",880,{s:1.15,y:1650,act:"bow",flip:1})],cam:{s0:1.0,s1:1.1,oy:1400},fx:(id,t0,d)=>flick(id,t0,d)});
+add(8,.55,1,{bg:"hills",light:"holy",tr:"cut",ex:id=>CARMEL("#d39a5a","#9bd16a")+CROWD(1300,.6),c:[T("M2",540,{s:1.8,y:1880,act:"raise",talk:1,o:{mood:"smile"}})],cam:{s0:1.1,s1:1.2,oy:1250},call:{t:"THE LORD, HE IS GOD!",at:.05,c:"#2a9d8f"},fx:(id,t0,d)=>(EV.crowd.push(RN(t0)),EV.ding.push(RN(t0+.05)),"")});
+// 9 end card
+add(9,0,1,{bg:"burst",bgA:["#ffd23f","#ff7b1c"],amb:"none",light:"none",ex:id=>`<g id="end${id}">${TX(540,720,"NOTHING IS",120,"#131313")}${TX(540,860,"TOO HARD",140,"#131313")}${TX(540,990,"FOR GOD",120,"#131313")}${TX(540,1120,"1 KINGS 18",64,"#7a3b00")}</g>`,cam:W_(1.06),fx:(id,t0,d)=>pop(`#end${id}`,t0+.15,.4)});
