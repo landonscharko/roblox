@@ -3,12 +3,56 @@
  "output": "life_of_jesus",
  "format": "landscape",
  "fps": 30,
- "kits": ["exodus","gospel"],
+ "kits": [
+  "exodus",
+  "gospel"
+ ],
  "lead": 3.0,
  "tail": 3.5,
  "overlap": 0.3,
- "hook": "THE LIFE<br>OF JESUS",
+ "hook": "WHO MOVED<br>THE STONE?",
  "hookDur": 3.0,
- "music": {"mood": "hopeful", "bpm": 72},
+ "music": {
+  "mood": "hopeful",
+  "bpm": 72,
+  "sections": [
+   [
+    0,
+    "tense"
+   ],
+   [
+    2,
+    "gentle"
+   ],
+   [
+    20,
+    "hopeful"
+   ],
+   [
+    36,
+    "tense"
+   ],
+   [
+    40,
+    "hopeful"
+   ],
+   [
+    50,
+    "tense"
+   ],
+   [
+    69,
+    "dark"
+   ],
+   [
+    79,
+    "epic"
+   ],
+   [
+    90,
+    "hopeful"
+   ]
+  ]
+ },
  "loudness": -16
 }

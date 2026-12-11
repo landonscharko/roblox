@@ -48,42 +48,60 @@ for i in range(0, N, step):
 duck = 1 - .62 * sm  # about -8.5 dB under speech
 
 # ---------------- music ----------------
-M = CFG.get("music", {}); mood = M.get("mood", "hopeful"); bpm = M.get("bpm", {"epic": 76, "tense": 84, "gentle": 66}.get(mood, 72))
-beat = 60 / bpm; bar = beat * 4
+# One bed per mood; "sections" in config.json switch mood at narration beats, crossfading over 2.5 s:
+#   "music": {"mood": "hopeful", "sections": [[0, "tense"], [2, "gentle"], [70, "dark"], [79, "epic"]]}
+M = CFG.get("music", {}); mood0 = M.get("mood", "hopeful")
 A4 = 440.0; f = lambda n: A4 * 2 ** ((n - 69) / 12)
-PROG = {"hopeful": [[50, 57, 62, 66], [45, 52, 57, 61], [47, 54, 59, 62], [43, 50, 55, 59]],   # D A Bm G
-        "epic":    [[45, 52, 57, 60], [41, 48, 53, 57], [48, 55, 60, 64], [43, 50, 55, 59]],   # Am F C G
-        "tense":   [[38, 45, 50, 53], [46, 50, 53, 58], [38, 45, 50, 53], [45, 49, 52, 57]],   # Dm Bb Dm A
-        "gentle":  [[41, 48, 53, 57], [46, 53, 58, 62], [41, 48, 53, 57], [48, 55, 60, 64]]}[mood if mood in ("hopeful", "epic", "tense", "gentle") else "hopeful"]
-musL = np.zeros(N); musR = np.zeros(N)
-clen = bar * 2  # two bars per chord
-for ci in range(int(T / clen) + 2):
-    t0 = ci * clen; ch = PROG[ci % 4]; L = int((clen + 1.6) * SR); tt = np.arange(L) / SR
-    a = np.minimum(1, tt / 1.1) * np.minimum(1, np.maximum(0, (clen + 1.6 - tt) / 1.6))  # slow swell in/out, overlapping
-    for k, n in enumerate(ch):
-        for det, side in ((-.06, 0), (.07, 1)):  # detuned pair, one per side, for width
-            fr = f(n) * 2 ** (det / 12)
-            w = sum(np.sin(2 * np.pi * fr * h * tt + h) / h ** 1.6 for h in range(1, 7))  # soft saw-like string tone
-            seg = slice(int(t0 * SR), min(N, int(t0 * SR) + L)); m = seg.stop - seg.start
-            if m <= 0: continue
-            (musL if side == 0 else musR)[seg] += .05 * (a * w)[:m]
-pad = np.stack([bp(musL, hi=2200), bp(musR, hi=2200)])
-pulse = np.zeros(N)
-if mood in ("hopeful", "epic", "gentle"):  # soft plucked arpeggio, quiet
-    for b in range(int(T / (beat / 2))):
-        t0 = b * beat / 2; ch = PROG[int(t0 / clen) % 4]; n = ch[(b * 3) % 4] + 12
-        L = int(.5 * SR); tt = np.arange(L) / SR
-        place(pulse, t0, (np.sin(2 * np.pi * f(n) * tt) + .3 * np.sin(4 * np.pi * f(n) * tt)) * env(L, .004, .18), .05)
-drums = np.zeros(N)
-intro = bar * 4
-for b in range(int(T / beat)):
-    t0 = b * beat
-    if t0 < intro or t0 > T - 2: continue
-    if mood == "epic" and b % 4 in (0, 2) or mood == "tense" and b % 4 in (0, 1) or mood in ("hopeful", "gentle") and b % 8 == 0:
-        L = int(.7 * SR); tt = np.arange(L) / SR
-        hit = np.sin(2 * np.pi * (45 + 60 * np.exp(-tt * 18)) * tt) * env(L, .003, .28) + .15 * bp(rng.standard_normal(L), hi=900) * env(L, .002, .05)
-        place(drums, t0, hit, .5 if mood == "epic" else .35)
-music = pad + (pulse + drums)[None, :]
+PROGS = {"hopeful": [[50, 57, 62, 66], [45, 52, 57, 61], [47, 54, 59, 62], [43, 50, 55, 59]],   # D A Bm G
+         "epic":    [[45, 52, 57, 60], [41, 48, 53, 57], [48, 55, 60, 64], [43, 50, 55, 59]],   # Am F C G
+         "tense":   [[38, 45, 50, 53], [46, 50, 53, 58], [38, 45, 50, 53], [45, 49, 52, 57]],   # Dm Bb Dm A
+         "gentle":  [[41, 48, 53, 57], [46, 53, 58, 62], [41, 48, 53, 57], [48, 55, 60, 64]],
+         "dark":    [[33, 40, 45, 48], [34, 41, 46, 49], [33, 40, 45, 48], [31, 38, 43, 46]]}   # low Am Bb Am G, slow
+def make_music(mood, bpm=None):
+    bpm = bpm or {"epic": 76, "tense": 88, "gentle": 66, "dark": 52}.get(mood, 72)
+    beat = 60 / bpm; bar = beat * 4; PROG = PROGS.get(mood, PROGS["hopeful"])
+    musL = np.zeros(N); musR = np.zeros(N)
+    clen = bar * 2  # two bars per chord
+    for ci in range(int(T / clen) + 2):
+        t0 = ci * clen; ch = PROG[ci % 4]; L = int((clen + 1.6) * SR); tt = np.arange(L) / SR
+        a = np.minimum(1, tt / 1.1) * np.minimum(1, np.maximum(0, (clen + 1.6 - tt) / 1.6))
+        for k, n in enumerate(ch):
+            for det, side in ((-.06, 0), (.07, 1)):
+                fr = f(n) * 2 ** (det / 12)
+                w = sum(np.sin(2 * np.pi * fr * h * tt + h) / h ** 1.6 for h in range(1, 7))
+                seg = slice(int(t0 * SR), min(N, int(t0 * SR) + L)); m = seg.stop - seg.start
+                if m <= 0: continue
+                (musL if side == 0 else musR)[seg] += .05 * (a * w)[:m]
+    pad = np.stack([bp(musL, hi=1400 if mood == "dark" else 2200), bp(musR, hi=1400 if mood == "dark" else 2200)])
+    pulse = np.zeros(N)
+    if mood in ("hopeful", "epic", "gentle", "tense"):  # plucked arpeggio; faster and edgier when tense
+        sub = beat / (4 if mood == "tense" else 2)
+        for b in range(int(T / sub)):
+            t0 = b * sub; ch = PROG[int(t0 / clen) % 4]; n = ch[(b * 3) % 4] + (24 if mood == "epic" and b % 2 else 12)
+            L = int(.5 * SR); tt = np.arange(L) / SR
+            place(pulse, t0, (np.sin(2 * np.pi * f(n) * tt) + .3 * np.sin(4 * np.pi * f(n) * tt)) * env(L, .004, .12 if mood == "tense" else .18), .06 if mood in ("tense", "epic") else .05)
+    drums = np.zeros(N)
+    for b in range(int(T / beat)):
+        t0 = b * beat
+        if t0 > T - 2: continue
+        if mood == "epic" and b % 2 == 0 or mood == "tense" and b % 4 in (0, 1, 3) or mood == "dark" and b % 8 == 0 or mood in ("hopeful", "gentle") and b % 8 == 0:
+            L = int(.9 * SR); tt = np.arange(L) / SR
+            hit = np.sin(2 * np.pi * (40 + 60 * np.exp(-tt * 16)) * tt) * env(L, .003, .35) + .15 * bp(rng.standard_normal(L), hi=900) * env(L, .002, .05)
+            place(drums, t0, hit, {"epic": .6, "tense": .45, "dark": .55}.get(mood, .35))
+    mus = pad + (pulse + drums)[None, :]
+    return mus / (rms(mus) + 1e-9)
+secs = M.get("sections")
+if secs:
+    G = TM_GROUPS = json.load(open(os.path.join(STORY, "tm.json")))["groups"]
+    pts = [(E["lead"] + G[b] if b > 0 else 0.0, md) for b, md in secs]
+    beds = {md: make_music(md, M.get("bpm") if md == mood0 else None) for md in set(md for _, md in pts)}
+    music = np.zeros((2, N)); tt = np.arange(N) / SR; xf = 2.5
+    for k, (ts, md) in enumerate(pts):
+        te = pts[k + 1][0] if k + 1 < len(pts) else T + 5
+        g = np.clip((tt - ts + xf / 2) / xf, 0, 1) * np.clip((te - tt + xf / 2) / xf, 0, 1)
+        music += beds[md] * g[None, :]
+else:
+    music = make_music(mood0, M.get("bpm"))
 fade = np.ones(N); fi = int(min(3, T / 4) * SR); fade[:fi] = np.linspace(0, 1, fi); fo = int(2.5 * SR); end = int(T * SR); fade[end - fo:end] = np.linspace(1, 0, fo); fade[end:] = 0
 music *= fade[None, :] * duck[None, :]
 VR = rms(voice[voice != 0]) if np.any(voice) else db(-20)  # voice level while speaking

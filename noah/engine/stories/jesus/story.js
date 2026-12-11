@@ -40,10 +40,12 @@ const CROSSP=(id,x,y,s=.42,rot=-62)=>`<g id="cc${id}"><g transform="translate(${
 const SPICE=(x,y)=>`<g transform="translate(${x},${y})"><path d="M-30 0 Q-40 -50 -16 -60 L16 -60 Q40 -50 30 0Z" fill="#e8d9b5" ${S6(4)}/></g>`;
 
 // ===================== OPENING: the fly-over =====================
-B(0,[{bg:"mapnorth",cam:PO(960,560,1.15),fx:(id,t0,d)=>route(id,t0,d)+(EV.riser.push(RN(t0)),"")},
-     {bg:"stableout",cam:PU(960,700,1.2),fx:(id,t0,d)=>twinkle(id,t0,d)}]);
-B(1,[{bg:"golgothafar",cam:W_(1.1)},{bg:"tombopen",cam:PU(1000,700,1.3),fx:(id,t0,d)=>flash(t0+.1,.6)},
-     {bg:"mapnorth",cam:{s0:1.3,s1:1.05,ox:960,oy:520},fx:(id,t0,d)=>route(id,t0,d)+(EV.whoosh.push(RN(t0)),"")}]);
+B(0,[{bg:"tombnight",c:[T("RS",500,{act:"still"}),T("RS",1500,{flip:1,act:"still"})],cam:PU(1000,640,1.25),fx:(id,t0,d)=>twinkle(id,t0,d)+(EV.riser.push(RN(t0)),"")},
+     {bg:"tombnight",w:.8,ex:id=>GLOW(1000,500,500),c:[T("RS",500,{act:"cower",o:{mood:"wow"}}),T("RS",1500,{flip:1,act:"fall",o:{mood:"wow"}})],cam:{s0:1.15,s1:1.3,ox:1000,oy:620},fx:(id,t0,d)=>sh(id,t0+.1,16,22)+flash(t0+.5,.9)+`tl.to("#stn${id}",{x:330,duration:.7,ease:"power3.out"},${RN(t0+.3)});`+(EV.boom.push(RN(t0+.1)),EV.thunder.push(RN(t0+.3)),"")},
+     {bg:"tombopen",w:1.2,cam:{s0:1.05,s1:1.6,ox:1000,oy:700},fx:(id,t0,d)=>flash(t0,.7)+(EV.riser.push(RN(t0)),"")}]);
+B(1,[{bg:"stable",ex:id=>MANGER(960,960,1.5),cam:CL(960,760,1.4),fx:(id,t0,d)=>flick(id,t0,d)},
+     {bg:"golgothafar",w:.6,cam:PU(960,620,1.45),fx:(id,t0,d)=>(EV.whoosh.push(RN(t0)),"")},
+     {bg:"mapnorth",w:1.4,cam:{s0:1.45,s1:1.05,ox:960,oy:520},fx:(id,t0,d)=>route(id,t0,d)+(EV.whoosh.push(RN(t0)),"")}]);
 
 // ===================== BIRTH =====================
 B(2,[{bg:"nazareth",c:[T("MA",760,{act:"walk",dx:260,o:{mood:"smile"}})],cam:PN(120)},
@@ -117,10 +119,13 @@ B(35,[{bg:"town",c:[T("CR",960,{s:1.3,y:1080,act:"lookup",o:{mood:"wow"}})],cam:
       {bg:"town",c:[T("JA",360,{act:"walk",dx:900,o:{mood:"smile"}})],cam:PN(120)},
       {bg:"town",c:[T("GIRL",960,{s:1.1,act:"cheer",o:{mood:"smile"}}),T("BOY",700,{s:.9,act:"jump"})],cam:PU(860,620)}]);
 B(36,[{bg:"lakenight",ex:id=>BOATL(960,760,.9,0,"bt")+`<g id="dsp${id}">`+[700,880,1060].map(x=>`<circle cx="${x}" cy="640" r="34" fill="#fdf6e3" ${S6(5)}/>`).join("")+`</g>`,cam:PN(120),fx:(id,t0,d)=>sway("#sh"+id+" .bt",t0,d,2,"960 760")+ripple(id,t0,d)+twinkle(id,t0,d)}]);
-B(37,[{bg:"storm",ex:id=>BOATL(960,760,1,0,"bt"),cam:{s0:1.1,s1:1.2},fx:(id,t0,d)=>sway("#sh"+id+" .bt",t0,d,9,"960 760")+`tl.call(()=>{},null,0);`+(EV.thunder.push(RN(t0+.3)),EV.splash.push(RN(t0+1)),"")+flash(t0+.3,.7)},
-      {bg:"storm",c:[J(960,{s:1.3,y:1080,act:"sleep"}),T("PE",500,{act:"cower",o:{mood:"wow"}})],cam:PU(860,700,1.3),fx:(id,t0,d)=>sh(id,t0+.4,8,10)}]);
+B(37,[{bg:"storm",ex:id=>BOATL(960,760,1,0,"bt"),cam:{s0:1.1,s1:1.25},fx:(id,t0,d)=>sway("#sh"+id+" .bt",t0,d,10,"960 760")+flash(t0+.2,.8)+sh(id,t0+.2,10,16)+(EV.thunder.push(RN(t0+.2)),EV.splash.push(RN(t0+.9)),"")},
+      {bg:"storm",w:.6,c:[T("AN",960,{s:1.45,y:1110,act:"cower",o:{mood:"wow"}})],cam:CL(960,HY(1.45,1110)+70,1.5),fx:(id,t0,d)=>sh(id,t0,12,14)+(EV.splash.push(RN(t0+.2)),"")},
+      {bg:"storm",w:.7,ex:id=>BOATL(900,700,.9,0,"bt")+`<g id="wv${id}"><path d="M-700 1200 Q100 700 700 760 Q1100 800 1500 520 Q1650 430 1780 520 Q1700 560 1720 640 Q1900 560 2620 700 L2620 1800 L-700 1800Z" fill="#14396e" ${S6(8)}/><path d="M700 760 Q1100 800 1500 520 Q1650 430 1780 520 Q1700 560 1720 640" fill="none" stroke="#e8f6ff" stroke-width="26" stroke-linecap="round"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${1450+i*55}" cy="${470+(i%3)*30}" r="${10+(i%3)*5}" fill="#e8f6ff"/>`).join("")}</g>`,cam:{s0:1.2,s1:1.05},fx:(id,t0,d)=>`tl.fromTo("#wv${id}",{y:420,x:120},{y:-60,x:-60,duration:.7,ease:"power2.out",immediateRender:false},${RN(t0)});`+sway("#sh"+id+" .bt",t0,d,14,"900 700")+flash(t0+.35,.6)+sh(id,t0+.4,8,14)+(EV.splash.push(RN(t0+.3)),"")},
+      {bg:"storm",c:[J(960,{s:1.3,y:1080,act:"sleep"}),T("PE",500,{act:"cower",o:{mood:"wow"}})],cam:PU(860,700,1.3),fx:(id,t0,d)=>sh(id,t0+.3,8,10)}]);
 B(38,[{bg:"storm",c:[T("PE",960,{s:1.45,y:1100,act:"headhold",p0:POSES.headhold,talk:true,o:{mood:"wow"}})],cam:CL(960,HY(1.45,1100)+70,1.5),fx:(id,t0,d)=>sh(id,t0+.2,6,8)+(EV.thunder.push(RN(t0)),"")},
-      {bg:"storm",ex:id=>BOATL(960,820,1.1,0,"bt"),c:[J(960,{y:780,s:1.05,act:"raise",talk:true,o:{mood:"n"}})],cam:PU(960,560,1.3),fx:(id,t0,d)=>flash(t0+d*.6,.6)}]);
+      {bg:"storm",ex:id=>BOATL(960,820,1.1,0,"bt"),c:[J(960,{y:780,s:1.05,act:"raise",talk:true,o:{mood:"n"}})],cam:{s0:1.05,s1:1.4,ox:960,oy:560},fx:(id,t0,d)=>flash(t0+d*.7,.9)+sh(id,t0+d*.7,6,10)+(EV.boom.push(RN(t0+d*.7)),"")},
+      {bg:"lakenight",w:.5,ex:id=>BOATL(960,760,.9,0,"bt"),cam:PO(960,560,1.4),fx:(id,t0,d)=>ripple(id,t0,d)}]);
 B(39,[{bg:"lakenight",ex:id=>BOATL(960,760,.9,0,"bt"),cam:PO(960,560,1.3),fx:(id,t0,d)=>ripple(id,t0,d)+twinkle(id,t0,d)},
       {bg:"lakenight",c:[T("PE",700,{act:"lookup",o:{mood:"wow"}}),T("AN",960,{act:"lookup",talk:true,o:{mood:"wow"}}),T("JN",1220,{flip:1,act:"lookup",o:{mood:"wow"}})],cam:PU(960,640)}]);
 B(40,[{bg:"hillside",ex:id=>CRW(id,-200,2100,960,34,.55,0)+CRW(id+"b",-100,2000,1060,24,.68,0),cam:PO(960,620,1.5),fx:(id,t0,d)=>popIn(id,t0)+(EV.crowd.push(RN(t0)),"")}]);
@@ -153,6 +158,8 @@ B(52,[{bg:"jerusalem",ex:id=>[...Array(9)].map((_,i)=>`<path d="M${100+i*210} 10
       {bg:"jerusalem",ex:id=>CRW(id,100,1800,1010,16,.8,1),cam:PU(960,700,1.25),fx:(id,t0,d)=>`tl.fromTo("#sh${id} .mb",{y:0},{y:-30,duration:.25,yoyo:true,repeat:${RP(d,.25)},stagger:{each:.04,from:"random"},ease:"sine.inOut",immediateRender:false},${RN(t0)});`},
       {bg:"jerusalem",ex:id=>DONKEY(960,960,1.2,0,"dk"),c:[J(940,{y:945,s:1.2,act:"raise",o:{mood:"smile",pose:"sit"}})],cam:PU(960,640,1.3)}]);
 B(53,[{bg:"templein",ex:id=>`<g id="tb${id}"><rect x="1000" y="860" width="420" height="40" fill="#8c5a3c" ${S6(6)}/>`+[0,1,2,3,4].map(i=>COIN(1060+i*70,850,16)).join("")+`</g>`,c:[J(700,{act:"strike",o:{mood:"n"}}),T("MC",1500,{flip:1,act:"cower",o:{mood:"wow"}})],cam:PU(1000,660),fx:(id,t0,d)=>`tl.to("#tb${id}",{rotation:70,svgOrigin:"1420 900",y:60,duration:.4,ease:"power2.in"},${RN(t0+.55)});tl.to("#sh${id} .coin",{y:180,x:(i)=>i*60-120,duration:.6,ease:"bounce.out",stagger:.05},${RN(t0+.6)});`+sh(id,t0+.6)+(EV.hit.push(RN(t0+.6)),"")},
+      {bg:"templein",w:.6,ex:id=>`<g transform="translate(980,860) rotate(-75)"><rect x="-210" y="-20" width="420" height="40" fill="#8c5a3c" ${S6(6)}/></g>`+[0,1,2,3,4,5,6,7].map(i=>COIN(660+i*85,560+(i%3)*40,24)).join(""),cam:CL(960,760,1.3),fx:(id,t0,d)=>`tl.fromTo("#sh${id} .coin",{y:-360,rotation:0},{y:300,rotation:360,duration:.7,stagger:.06,ease:"bounce.out",immediateRender:false},${RN(t0)});`+sh(id,t0+.4,8,12)+(EV.hit.push(RN(t0+.3),RN(t0+.6)),EV.ding.push(RN(t0+.5)),"")},
+      {bg:"templein",w:.6,c:[T("MC",500,{act:"run",dx:-500,flip:1,o:{mood:"wow"}}),T("SV",900,{act:"run",dx:-600,flip:1,o:{mood:"wow"}})],cam:PN(-160),fx:(id,t0,d)=>(EV.whoosh.push(RN(t0)),"")},
       {bg:"templein",c:[J(960,{s:1.45,y:1100,act:"point",talk:true,o:{mood:"n"}})],cam:CL(960,HY(1.45,1100)+70,1.5)}]);
 B(54,[{bg:"templein",ex:id=>`<g id="bag${id}"><ellipse cx="960" cy="860" rx="60" ry="50" fill="#a0612f" ${S6(5)}/></g>`+[0,1,2,3].map(i=>COIN(900+i*40,800-i*10,14)).join(""),c:[T("JU",640,{act:"reach",p0:POSES.reach,o:{mood:"n"}}),T("PR",1280,{flip:1,act:"point",o:{mood:"n"}})],cam:PU(960,700,1.3),light:"dusk",fx:(id,t0,d)=>`tl.from("#sh${id} .coin",{y:-200,opacity:0,stagger:.12,duration:.4,ease:"bounce.out",immediateRender:false},${RN(t0+.3)});`+(EV.ding.push(RN(t0+.4)),"")}]);
 
@@ -169,8 +176,10 @@ B(59,[{bg:"garden",c:[J(300,{act:"walk",dx:560,o:{mood:"sad"}}),T("PE",80,{act:"
 B(60,[{bg:"garden",ex:id=>`<ellipse cx="960" cy="960" rx="200" ry="50" fill="#4a4a5a" ${S6(6)}/>`,c:[J(960,{act:"still",p0:POSES.kneelpray,o:{mood:"sad"}})],cam:PU(960,700,1.35),fx:(id,t0,d)=>twinkle(id,t0,d)},
       {bg:"garden",c:[J(960,{s:1.45,y:1120,act:"lookup",talk:true,o:{mood:"sad"}})],cam:CL(960,HY(1.45,1120)+70,1.5),light:"night"},
       {bg:"garden",ex:id=>GLOW(960,260,520),c:[J(960,{act:"still",p0:POSES.kneelpray,o:{mood:"n"}})],cam:PO(960,560,1.35),light:"holy"}]);
-B(61,[{bg:"garden",ex:id=>[0,1,2,3,4].map(i=>`<g transform="translate(${1300+i*120},${600+(i%2)*40})"><path d="M0 0 L0 -70" stroke="#5a3a22" stroke-width="8"/><path class="fl" d="M0 -70 q-20 -40 0 -70 q20 30 0 70Z" fill="#ff8a1c" ${S6(3)}/></g>`).join(""),c:[T("JU",1200,{flip:1,act:"walk",dx:-300}),T("RS",1450,{flip:1,act:"walk",dx:-300}),T("RS",1660,{flip:1,act:"walk",dx:-300}),J(600,{o:{mood:"sad"}})],cam:PN(-110),fx:(id,t0,d)=>flick(id,t0,d)},
-      {bg:"garden",c:[J(860,{s:1.3,y:1060,o:{mood:"sad"}}),T("JU",1080,{s:1.3,y:1060,flip:1,act:"bow",o:{mood:"n"}})],cam:CL(960,HY(1.3,1060)+80,1.5)}]);
+B(61,[{bg:"garden",ex:id=>[0,1,2,3,4].map(i=>`<g transform="translate(${1300+i*120},${600+(i%2)*40})"><path d="M0 0 L0 -70" stroke="#5a3a22" stroke-width="8"/><path class="fl" d="M0 -70 q-20 -40 0 -70 q20 30 0 70Z" fill="#ff8a1c" ${S6(3)}/></g>`).join(""),c:[T("JU",1200,{flip:1,act:"walk",dx:-300}),T("RS",1450,{flip:1,act:"walk",dx:-300}),T("RS",1660,{flip:1,act:"walk",dx:-300}),J(600,{o:{mood:"sad"}})],cam:{s0:1.05,s1:1.2,ox:900,oy:620},fx:(id,t0,d)=>flick(id,t0,d)+(EV.step.push(RN(t0+.2),RN(t0+.7),RN(t0+1.2)),"")},
+      {bg:"garden",w:.8,c:[J(860,{s:1.3,y:1060,o:{mood:"sad"}}),T("JU",1080,{s:1.3,y:1060,flip:1,act:"bow",o:{mood:"n"}})],cam:CL(960,HY(1.3,1060)+80,1.5)},
+      {bg:"garden",w:.8,c:[J(960,{s:1.45,y:1110,act:"spread",talk:true,o:{mood:"n"}})],ex:id=>GLOW(960,560,420),cam:{s0:1.4,s1:1.6,ox:960,oy:HY(1.45,1110)+70},light:"holy",fx:(id,t0,d)=>(EV.riser.push(RN(t0)),"")},
+      {bg:"garden",w:1.4,c:[T("RS",700,{act:"fall",o:{mood:"wow"}}),T("RS",960,{act:"fall",o:{mood:"wow"}}),T("JU",1220,{flip:1,act:"fall",o:{mood:"wow"}})],cam:{s0:1.25,s1:1.08},fx:(id,t0,d)=>flash(t0+.3,.9)+sh(id,t0+.4,10,16)+(EV.boom.push(RN(t0+.35)),EV.hit.push(RN(t0+1.1)),"")}]);
 B(62,[{bg:"courtyard",c:[T("PR",1300,{flip:1,act:"point",talk:true,o:{mood:"sad"}}),T("RS",500),J(800,{o:{mood:"n"}})],cam:PU(1000,640),light:"night",fx:(id,t0,d)=>flick(id,t0,d)}]);
 B(63,[{bg:"courtyard",c:[T("PE",700,{act:"spread",o:{mood:"n"}}),T("SV",1260,{flip:1,act:"point",o:{mood:"n"}})],cam:PU(960,700),fx:(id,t0,d)=>flick(id,t0,d)},
       {bg:"courtyard",c:[T("SV",400,{act:"point"}),T("W2",640,{act:"point"}),T("PE",1100,{flip:1,act:"cower",o:{mood:"wow"}}),T("RS",1500,{flip:1,act:"point"})],cam:W_(1.12),fx:(id,t0,d)=>flick(id,t0,d)},
@@ -196,8 +205,8 @@ B(73,[{bg:"golgotha",c:[J(960,{y:330,s:.6,act:"still",p0:{aL:-88,eL:-2,aR:88,eR:
       {bg:"dark",cam:PO(960,500,1.3),fx:(id,t0,d)=>(EV.thunder.push(RN(t0+.8)),"")}]);
 B(74,[{bg:"dark",c:[J(960,{y:330,s:.6,act:"still",p0:{aL:-88,eL:-2,aR:88,eR:2,hd:-10},talk:true,o:{mood:"sad",col:"#cfc8b8"}})],cam:CL(960,220,1.7),fx:(id,t0,d)=>flash(t0+.2,.5)+(EV.thunder.push(RN(t0+.2)),"")},
       {bg:"dark",c:[J(960,{y:330,s:.6,act:"still",p0:{aL:-88,eL:-2,aR:88,eR:2,hd:22},o:{mood:"sad",col:"#cfc8b8"}})],cam:PO(960,420,1.5)}]);
-B(75,[{bg:"golgotha",cam:{s0:1.15,s1:1.2},light:"night",fx:(id,t0,d)=>sh(id,t0+.1,14,18)+flash(t0+.1,.5)+(EV.boom.push(RN(t0+.1)),EV.thunder.push(RN(t0+.3)),"")},
-      {bg:"templein",ex:id=>`<g id="vl${id}"><rect x="660" y="100" width="300" height="800" fill="#7a0f22" ${S6(6)}/></g><g id="vr${id}"><rect x="960" y="100" width="300" height="800" fill="#7a0f22" ${S6(6)}/></g>`,cam:PU(960,500,1.2),light:"dusk",fx:(id,t0,d)=>`tl.to("#vl${id}",{x:-260,rotation:-8,svgOrigin:"660 100",duration:.9,ease:"power2.out"},${RN(t0+.4)});tl.to("#vr${id}",{x:260,rotation:8,svgOrigin:"1260 100",duration:.9,ease:"power2.out"},${RN(t0+.4)});`+(EV.hit.push(RN(t0+.4)),"")}]);
+B(75,[{bg:"golgotha",ex:id=>`<path id="crk${id}" d="M960 1000 L900 920 L980 860 L920 780" fill="none" stroke="#131313" stroke-width="12" stroke-linecap="round"/>`,cam:{s0:1.15,s1:1.25},light:"night",fx:(id,t0,d)=>sh(id,t0+.1,18,22)+flash(t0+.1,.6)+`tl.fromTo("#crk${id}",{strokeDasharray:400,strokeDashoffset:400},{strokeDashoffset:0,duration:.5,ease:"power2.out",immediateRender:false},${RN(t0+.2)});`+(EV.boom.push(RN(t0+.1)),EV.thunder.push(RN(t0+.3)),"")},
+      {bg:"templein",ex:id=>`<g id="vl${id}"><rect x="660" y="100" width="300" height="800" fill="#7a0f22" ${S6(6)}/></g><g id="vr${id}"><rect x="960" y="100" width="300" height="800" fill="#7a0f22" ${S6(6)}/></g>`,cam:PU(960,500,1.2),light:"dusk",fx:(id,t0,d)=>sh(id,t0+.3,8,12)+`tl.to("#vl${id}",{x:-260,rotation:-8,svgOrigin:"660 100",duration:.9,ease:"power2.out"},${RN(t0+.4)});tl.to("#vr${id}",{x:260,rotation:8,svgOrigin:"1260 100",duration:.9,ease:"power2.out"},${RN(t0+.4)});`+(EV.hit.push(RN(t0+.4)),"")}]);
 
 // ===================== THE TOMB =====================
 B(76,[{bg:"tomb",c:[T("JAR",520,{act:"bow",o:{mood:"sad"}}),T("JN",300,{o:{mood:"sad"}}),T("MA",140,{o:{mood:"sad"}})],cam:PU(860,640),light:"dusk"}]);
@@ -206,9 +215,11 @@ B(77,[{bg:"tomb",c:[T("RS",520,{act:"walk",dx:0}),T("RS",1600,{flip:1})],cam:PU(
 B(78,[{bg:"lockedroom",c:[T("PE",420,{act:"bow",o:{mood:"sad"}}),T("TH",700,{act:"headhold",p0:POSES.headhold,o:{mood:"sad"}}),T("JN",1060,{flip:1,o:{mood:"sad"}}),T("AN",1360,{flip:1,act:"bow",o:{mood:"sad"}})],cam:PU(900,660),fx:(id,t0,d)=>flick(id,t0,d)}]);
 
 // ===================== RESURRECTION =====================
-B(79,[{bg:"tombnight",c:[T("RS",500,{act:"still"}),T("RS",1500,{flip:1,act:"still"})],cam:{s0:1.2,s1:1.25},fx:(id,t0,d)=>sh(id,t0+.3,16,20)+(EV.boom.push(RN(t0+.3)),EV.thunder.push(RN(t0+.5)),"")}]);
-B(80,[{bg:"tombnight",ex:id=>GLOW(1000,300,700),c:[ANGEL(1000,700,1.2),T("RS",420,{act:"cower",o:{mood:"wow"}}),T("RS",1600,{flip:1,act:"fall",o:{mood:"wow"}})],cam:PO(1000,560,1.35),light:"holy",fx:(id,t0,d)=>descend(id,0,t0,-700,1)+flash(t0+.9,.9)+`tl.to("#stn${id}",{x:330,duration:1,ease:"power2.inOut"},${RN(t0+1.1)});`+(EV.boom.push(RN(t0+1)),EV.riser.push(RN(t0)),"")},
-      {bg:"tombopen",c:[ANGEL(1330,780,1.05,{act:"spread"}),T("RS",420,{act:"cower",o:{mood:"wow"}})],cam:PU(1100,620),fx:(id,t0,d)=>fly(id,0,t0,d,-10)}]);
+B(79,[{bg:"tombnight",c:[T("RS",500,{act:"still"}),T("RS",1500,{flip:1,act:"still"})],cam:{s0:1.2,s1:1.25},fx:(id,t0,d)=>sh(id,t0+.3,20,24)+flash(t0+.3,.5)+(EV.boom.push(RN(t0+.3)),EV.thunder.push(RN(t0+.5)),"")},
+      {bg:"tombnight",w:.6,c:[T("RS",960,{s:1.45,y:1110,act:"cower",o:{mood:"wow"}})],cam:CL(960,HY(1.45,1110)+70,1.5),fx:(id,t0,d)=>sh(id,t0,12,14)}]);
+B(80,[{bg:"tombnight",ex:id=>GLOW(1000,300,700),c:[ANGEL(1000,700,1.2),T("RS",420,{act:"cower",o:{mood:"wow"}}),T("RS",1600,{flip:1,act:"fall",o:{mood:"wow"}})],cam:PO(1000,560,1.35),light:"holy",fx:(id,t0,d)=>descend(id,0,t0,-700,.8)+flash(t0+.7,1)+sh(id,t0+.8,10,16)+`tl.to("#stn${id}",{x:330,duration:.6,ease:"power3.out"},${RN(t0+.8)});`+(EV.boom.push(RN(t0+.8)),EV.riser.push(RN(t0)),"")},
+      {bg:"tombopen",w:.6,cam:{s0:1.05,s1:1.5,ox:1000,oy:700},fx:(id,t0,d)=>flash(t0,.8)+(EV.hit.push(RN(t0)),"")},
+      {bg:"tombopen",c:[ANGEL(1330,780,1.05,{act:"spread"}),T("RS",420,{act:"fall",o:{mood:"wow"}})],cam:PU(1100,620),fx:(id,t0,d)=>fly(id,0,t0,d,-10)}]);
 B(81,[{bg:"tombopen",ex:id=>SPICE(600,960)+SPICE(820,970),c:[T("MM",200,{act:"walk",dx:380,o:{mood:"sad"}}),T("W2",20,{act:"walk",dx:380,o:{mood:"sad"}}),T("MR",-160,{act:"walk",dx:380,o:{mood:"sad"}})],cam:PN(110)},
       {bg:"tombopen",c:[T("MM",640,{act:"lookup",o:{mood:"wow"}}),T("W2",420,{act:"cower",o:{mood:"wow"}})],cam:PU(900,620)}]);
 B(82,[{bg:"tombopen",ex:id=>GLOW(1300,560,380),c:[ANGEL(1300,960,1.2,{act:"spread",talk:true}),T("MM",560,{o:{mood:"wow"}}),T("W2",340,{o:{mood:"wow"}})],cam:PU(960,620),light:"holy",fx:(id,t0,d)=>fly(id,0,t0,d,-16)},
@@ -237,4 +248,5 @@ B(90,[{bg:"stable",ex:id=>MANGER(960,960,1.5),cam:PU(960,760,1.3),fx:(id,t0,d)=>
       {bg:"tombopen",cam:PO(1000,620,1.35),fx:(id,t0,d)=>flash(t0,.6)}]);
 B(91,[{bg:"mapnorth",cam:PO(960,560,1.15),fx:(id,t0,d)=>route(id,t0,d)},
       {bg:"galilee",c:[J(960,{s:1.1,act:"spread",o:{mood:"smile"}})],cam:PU(960,620,1.3),light:"warm"},
-      {bg:"road",c:[J(960,{flip:1,act:"walk",dx:-260,o:{mood:"smile"}})],cam:PO(960,520,1.45),light:"holy",fx:(id,t0,d)=>(EV.riser.push(RN(t0)),"")}]);
+      {bg:"road",c:[J(960,{flip:1,act:"walk",dx:-260,o:{mood:"smile"}})],cam:PO(960,520,1.45),light:"holy",fx:(id,t0,d)=>(EV.riser.push(RN(t0)),"")},
+      {bg:"burst",c:[J(960,{s:1.3,y:1040,act:"spread",o:{mood:"smile"}})],cam:PU(960,600,1.2)}]);
