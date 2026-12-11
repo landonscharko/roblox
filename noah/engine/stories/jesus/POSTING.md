@@ -1,16 +1,16 @@
-# Posting package: THE LIFE OF JESUS
+# Posting package: WHO MOVED THE STONE?
 
-Video: life_of_jesus (548.7 s, landscape)
+Video: life_of_jesus (575.7 s, landscape)
 
 ## Titles
-1. THE LIFE OF JESUS
+1. WHO MOVED THE STONE?
 2. The Life of Jesus
-3. What if you could watch the whole life of Jesus, from above, in just a few minutes?
+3. Very early on a Sunday morning, outside Jerusalem, a huge stone rolled away from a tomb.
 
 ## TikTok captions
-1. What if you could watch the whole life of Jesus, from above, in just a few minutes?
-2. THE LIFE OF JESUS (watch to the end)
-3. Follow me.
+1. Very early on a Sunday morning, outside Jerusalem, a huge stone rolled away from a tomb.
+2. WHO MOVED THE STONE? (watch to the end)
+3. Which moment in his life means the most to you?
 
 ## Hashtags
 #biblestory #bibletok #faith #animation #christiantiktok
@@ -19,7 +19,7 @@ Video: life_of_jesus (548.7 s, landscape)
 What part of this story speaks to you most? 👇
 
 ## Description
-What if you could watch the whole life of Jesus, from above, in just a few minutes? From a manger in Bethlehem, to a cross outside Jerusalem, to an empty tomb.
+Very early on a Sunday morning, outside Jerusalem, a huge stone rolled away from a tomb. And the tomb was empty.
 
 ## Call to action
 Follow for more animated Bible stories.
