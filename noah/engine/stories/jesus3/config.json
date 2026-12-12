@@ -1,0 +1,66 @@
+{
+ "title": "The Life of Jesus",
+ "output": "life_of_jesus_v3",
+ "format": "landscape",
+ "fps": 30,
+ "kits": [
+  "exodus",
+  "gospel"
+ ],
+ "lead": 3.0,
+ "tail": 3.5,
+ "overlap": 0.3,
+ "hook": "WHO MOVED<br>THE STONE?",
+ "hookDur": 3.0,
+ "music": {
+  "mood": "hopeful",
+  "bpm": 72,
+  "sections": [
+   [
+    0,
+    "tense"
+   ],
+   [
+    2,
+    "gentle"
+   ],
+   [
+    16,
+    "hopeful"
+   ],
+   [
+    23,
+    "tense"
+   ],
+   [
+    25,
+    "hopeful"
+   ],
+   [
+    32,
+    "tense"
+   ],
+   [
+    39,
+    "dark"
+   ],
+   [
+    46,
+    "tense"
+   ],
+   [
+    48,
+    "dark"
+   ],
+   [
+    58,
+    "epic"
+   ],
+   [
+    61,
+    "hopeful"
+   ]
+  ]
+ },
+ "loudness": -16
+}
