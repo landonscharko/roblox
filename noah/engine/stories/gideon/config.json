@@ -1,0 +1,87 @@
+{
+ "format": "vertical",
+ "fps": 60,
+ "style": "toon",
+ "kits": [
+  "exodus"
+ ],
+ "title": "Gideon's 300",
+ "output": "gideon_300",
+ "lead": 0.15,
+ "tail": 1.0,
+ "overlap": 0.25,
+ "hookDur": 1.8,
+ "loudness": -14,
+ "hook": "GOD SAID:<br>TOO MANY",
+ "music": {
+  "mood": "tense",
+  "bpm": 92,
+  "sections": [
+   [
+    0,
+    "tense"
+   ],
+   [
+    8,
+    "dark"
+   ],
+   [
+    9,
+    "epic"
+   ],
+   [
+    12,
+    "hopeful"
+   ]
+  ]
+ },
+ "emphasis": [
+  "thirty-two",
+  "thousand",
+  "three",
+  "hundred",
+  "many",
+  "locusts",
+  "jars",
+  "trumpets",
+  "torches",
+  "sword",
+  "lord",
+  "gideon",
+  "trust",
+  "fled",
+  "ran",
+  "afraid"
+ ],
+ "post": {
+  "titles": [
+   "God Said: Too Many Soldiers",
+   "300 vs an Army Like Locusts",
+   "Gideon's 300: Trumpets, Jars and Torches"
+  ],
+  "captions": [
+   "32,000 soldiers. God said: too many. 😳 Judges 7",
+   "300 men. No swords drawn. Just trumpets, jars and torches. 🔥",
+   "God cut his army down to 300 so no one could take the credit."
+  ],
+  "hashtags": [
+   "#biblestory",
+   "#gideon",
+   "#bibletok",
+   "#christiantiktok",
+   "#faith",
+   "#animation",
+   "#judges7"
+  ],
+  "pinned": "God made the army smaller on purpose. Where is he asking you to trust him with less? 👇",
+  "description": "An animated retelling of Gideon's 300 (Judges 7): God cuts an army from 32,000 to 300, and they win with trumpets, clay jars and torches.",
+  "cta": "Follow for a new animated Bible story every week.",
+  "meta": {
+   "hook_type": "number + twist",
+   "structure": "hook-setup-conflict-escalation-climax-payoff",
+   "loop_ending": false,
+   "style": "toon",
+   "scenes": 20
+  }
+ }
+}
