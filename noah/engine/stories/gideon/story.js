@@ -27,7 +27,7 @@ add(3,0,.45,{bg:"hills",tr:"cut",c:[T("GD",540,{s:2,y:1900,act:"spread",talk:1,o
 add(3,.45,1,{bg:"hills",tr:"cut",ex:id=>`<g id="lv${id}">${HOST(1200,3,.5)}</g>`+ARMY(1520,.62,8,300,780),fg:id=>NUM(id,"-22,000","#e63946",760,200),cam:{s0:1.05,s1:1.05,oy:1400},fx:(id,t0,d)=>mv(`#lv${id}`,t0,d,0,-1500,0,0,"power1.in")+POPN(id,t0+.4)+(EV.whoosh.push(RN(t0+.2)),"")});
 // 4 ten thousand left / still too many
 add(4,0,.45,{bg:"hills",tr:"cut",ex:id=>ARMY(1300,.55,12)+ARMY(1420,.62,11),fg:id=>NUM(id,"10,000","#1d4f91",760,220),cam:{s0:1.05,s1:1.12,oy:1400},fx:(id,t0,d)=>POPN(id,t0+.1)});
-add(4,.45,1,{bg:"hills",tr:"cut",ex:id=>ARMY(1300,.55,12)+ARMY(1420,.62,11),fg:id=>NUM(id,"STILL TOO MANY","#e63946",820,130),cam:{s0:1.12,s1:1.2,oy:1400},fx:(id,t0,d)=>(EV.hit.push(RN(t0+.1)),POPN(id,t0+.1)+sh(id,t0+.1,4,8))});
+add(4,.45,1,{bg:"hills",tr:"cut",ex:id=>ARMY(1300,.55,12)+ARMY(1420,.62,11),fg:id=>`<g id="nm${id}">${TX(540,740,"STILL",130,"#e63946")}${TX(540,880,"TOO MANY",130,"#e63946")}</g>`,cam:{s0:1.12,s1:1.2,oy:1400},fx:(id,t0,d)=>(EV.hit.push(RN(t0+.1)),POPN(id,t0+.1)+sh(id,t0+.1,4,8))});
 // 5 the water test / only 300
 add(5,0,.5,{bg:"field",tr:"whip",ex:id=>`<path d="M-500 1500 Q200 1440 600 1520 T1600 1480 L1600 1640 Q900 1600 500 1660 T-500 1640Z" fill="#3a86ff" ${S6(6)}/>`,c:[T("S1",260,{s:1.3,y:1560,act:"kneel"}),T("S2",560,{s:1.3,y:1570,act:"kneel"}),T("S3",840,{s:1.3,y:1560,act:"kneel",flip:1})],cam:{s0:1.05,s1:1.15,oy:1350},fx:(id,t0,d)=>(EV.splash.push(RN(t0+.3)),ripple(id,t0,d))});
 add(5,.5,1,{bg:"field",tr:"cut",ex:id=>ARMY(1420,.7,9,260,820),fg:id=>NUM(id,"300","#2a9d8f",760,300),cam:{s0:1.25,s1:1.15,oy:1400},fx:(id,t0,d)=>(EV.ding.push(RN(t0+.1)),POPN(id,t0+.1))});
