@@ -1,0 +1,13 @@
+Use with: stills/ark_layout_main.png as the input image (image-to-image).
+
+Turn this unfinished 3D layout into a real photograph. Keep exactly the same camera, framing, positions and number of objects. Do not move, add or remove anything.
+
+What we are looking at: The top deck inside Noah's ark, a long timber hall lit from a wide open window in the hull, with the mountains of Ararat outside. A white dove hangs in the air above the long table. Eight people in plain ancient Near Eastern wool robes; sheep and goats in a straw pen.
+
+Materials to make real: Rough hand-adzed timber planks and beams sealed with dark pitch, a long table of limestone on a timber base, low wooden stools, fired-clay oil lamps hanging on rope, a low corner bench heaped with grey undyed wool cushions, a round olive-wood table, sliding plank shutters, a flat limestone ledge outside, wet spring grass, olive trees, a white dove with soft feathers.
+
+Light: Soft morning daylight pouring in through the open window, the clay lamps glowing faintly.
+
+Style: A historical documentary still on a full frame camera.
+
+Make every surface real at close range, with texture, wear and small imperfections: tool marks, straw on the floor, dust in the light. No text, no logos. It must never look like CG or a game.

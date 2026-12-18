@@ -1,0 +1,17 @@
+Use with: renders/ark_dove_chase.mp4 as Video 1, the photo made with prompt 1 as Image 1, and a photo of the ark's outside hull as Image 2.
+
+SHOT: Photoreal film that chases a white dove, one continuous 10 second take.
+
+FOLLOW: Use Video 1 only for the camera path, timing, framing and where each thing is. It is an unfinished 3D layout. The figures in it are placeholders for position only: do not copy their poses, stiff movement, smooth shapes or plain colours.
+
+WHAT IS WHAT: The ark's top deck is Image 1. The outside of the ark's hull is Image 2. The yellow dart is a white dove.
+
+ACTION: 0 to 1 the dove glides in past the lens. 1 to 4 it crosses the long table. 4 to 6 it banks round the wool bench and skims the round table. 6 to 8 it flies out through the window over the rock ledge. 8 to 10 it loops back toward the ark.
+
+MOVEMENT: The dove flies like a real bird: it beats its wings, glides, rolls into turns and flares its tail.
+
+REALISM: Live action, shot on a full frame cinema camera with a real lens, never a game engine or CG render. Materials: give every surface true texture at close range, grain, weave, pores, scratches, chipped edges, dust, water marks and fingerprints. Light: one clear sun direction, soft bounce colour, contact shadows under every object, correct reflections and skin translucency. Air: haze, drifting dust and straw, depth fading with distance. Lens: natural depth of field, real motion blur, gentle highlight roll off, fine grain. Life: small unplanned details, scattered straw, rope, leaves, uneven wear, people who blink and shift weight, animals that breathe and turn their heads.
+
+KEEP THE SAME: Every object and its position. One dove. The eight people and four animals stay where they are.
+
+SOUND: Wingbeats, a quiet timber hall with sheep and creaking wood, then birds, wind and open air. No music, no subtitles.

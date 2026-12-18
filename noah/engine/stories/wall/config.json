@@ -1,0 +1,91 @@
+{
+ "format": "vertical",
+ "fps": 60,
+ "style": "toon",
+ "kits": [
+  "exodus"
+ ],
+ "title": "The Writing on the Wall",
+ "output": "writing_on_the_wall",
+ "lead": 0.15,
+ "tail": 1.0,
+ "overlap": 0.25,
+ "hookDur": 1.8,
+ "loudness": -14,
+ "hook": "A HAND<br>APPEARED",
+ "music": {
+  "mood": "tense",
+  "bpm": 84,
+  "sections": [
+   [
+    0,
+    "tense"
+   ],
+   [
+    4,
+    "dark"
+   ],
+   [
+    8,
+    "tense"
+   ],
+   [
+    9,
+    "epic"
+   ],
+   [
+    12,
+    "dark"
+   ]
+  ]
+ },
+ "emphasis": [
+  "hand",
+  "wall",
+  "temple",
+  "gold",
+  "pale",
+  "daniel",
+  "mene",
+  "tekel",
+  "parsin",
+  "weighed",
+  "wanting",
+  "night",
+  "king",
+  "god",
+  "dead",
+  "gone"
+ ],
+ "post": {
+  "titles": [
+   "A Hand Appeared and Wrote on the Wall",
+   "The Party That Ended a Kingdom",
+   "Mene, Mene, Tekel, Parsin: What It Meant"
+  ],
+  "captions": [
+   "A thousand guests. Stolen temple cups. Then a hand appeared. ✋ Daniel 5",
+   "Weighed on the scales, and found wanting. 😳",
+   "The king laughed at God at dinner. By morning his kingdom was gone."
+  ],
+  "hashtags": [
+   "#biblestory",
+   "#daniel",
+   "#bibletok",
+   "#christiantiktok",
+   "#faith",
+   "#animation",
+   "#daniel5"
+  ],
+  "pinned": "Mene, Mene, Tekel, Parsin: numbered, weighed, divided. Which of the three words hits you the hardest? 👇",
+  "description": "An animated retelling of the writing on the wall (Daniel 5): King Belshazzar's feast, a mysterious hand, and the night his kingdom fell.",
+  "cta": "Follow for a new animated Bible story every week.",
+  "meta": {
+   "hook_type": "mystery",
+   "structure": "hook-setup-conflict-escalation-climax-payoff",
+   "loop_ending": false,
+   "style": "toon",
+   "scenes": 18
+  }
+ }
+}

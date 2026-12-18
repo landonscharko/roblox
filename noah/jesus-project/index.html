@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Trebuchet MS",Verdana,sans-serif}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;background:#000}
+.pic{position:absolute;left:-54px;top:-96px;width:1188px;height:2112px;object-fit:cover}
+.cap{position:absolute;left:120px;right:300px;bottom:672px;padding:22px 24px;border-radius:30px;background:rgba(0,0,0,.58);color:#fff;font-size:48px;font-weight:800;line-height:1.28;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.title{position:absolute;left:450px;right:192px;top:290px;padding:20px 12px 24px;border-radius:44px;background:rgba(20,30,60,.58);text-align:center;color:#fff}
+.title h1{font-size:60px;line-height:1.05;font-weight:900;white-space:nowrap;text-shadow:0 6px 10px rgba(0,0,0,.5)}
+.title p{font-size:30px;font-weight:700;margin-top:10px}
+.end{position:absolute;left:120px;right:520px;top:290px;border-radius:44px;background:rgba(20,30,60,.6);padding:10px 0 20px;text-align:center;color:#fff;font-size:88px;font-weight:900;text-shadow:0 6px 14px rgba(0,0,0,.65);opacity:0}
+.rain{position:absolute;width:3px;height:80px;background:rgba(210,225,255,.55);border-radius:2px;transform:rotate(12deg)}
+.fx{position:absolute;inset:0;pointer-events:none}
+.m{position:absolute;border-radius:50%;background:rgba(255,240,190,.9);box-shadow:0 0 10px 3px rgba(255,235,170,.6);opacity:0}
+.rays{position:absolute;left:-200px;top:-200px;width:520px;height:2400px;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,240,190,0),rgba(255,240,190,.22),rgba(255,240,190,0));mix-blend-mode:screen;opacity:0;pointer-events:none}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="57.9" data-width="1080" data-height="1920">
+<audio id="music" src="assets/music.wav" data-start="0" data-duration="57.9" data-track-index="9" data-volume="0.14"></audio>
+<audio id="nar1" src="assets/n1.mp3" data-start="0.7" data-duration="7.28" data-track-index="10" data-volume="1"></audio>
+<audio id="nar2" src="assets/n2.mp3" data-start="9.61" data-duration="7.68" data-track-index="11" data-volume="1"></audio>
+<audio id="nar3" src="assets/n3.mp3" data-start="18.92" data-duration="6.5" data-track-index="12" data-volume="1"></audio>
+<audio id="nar4" src="assets/n4.mp3" data-start="27.05" data-duration="9.3" data-track-index="13" data-volume="1"></audio>
+<audio id="nar5" src="assets/n5.mp3" data-start="37.98" data-duration="8.02" data-track-index="14" data-volume="1"></audio>
+<audio id="nar6" src="assets/n6.mp3" data-start="47.63" data-duration="8.64" data-track-index="15" data-volume="1"></audio>
+<div id="s1" class="scene clip" data-start="0" data-duration="8.91" data-track-index="0"><img class="pic" id="p1a" src="assets/s1.jpg" style="transform-origin:50% 50%" /><img class="pic" id="p1b" src="assets/s1.jpg" style="transform-origin:20% 30%" /><img class="pic" id="p1c" src="assets/s1.jpg" style="transform-origin:80% 45%" /><div class="rays" id="rays1"></div><div class="fx" id="fx1"><i class="m" style="left:663px;top:608px;width:11px;height:11px"></i><i class="m" style="left:98px;top:448px;width:6px;height:6px"></i><i class="m" style="left:748px;top:1493px;width:5px;height:5px"></i><i class="m" style="left:1039px;top:739px;width:5px;height:5px"></i><i class="m" style="left:176px;top:1188px;width:11px;height:11px"></i><i class="m" style="left:143px;top:792px;width:6px;height:6px"></i><i class="m" style="left:869px;top:421px;width:6px;height:6px"></i><i class="m" style="left:457px;top:1493px;width:5px;height:5px"></i><i class="m" style="left:812px;top:401px;width:8px;height:8px"></i><i class="m" style="left:95px;top:1440px;width:7px;height:7px"></i><i class="m" style="left:593px;top:1158px;width:7px;height:7px"></i><i class="m" style="left:241px;top:1469px;width:9px;height:9px"></i></div><div class="vig"></div><div class="title" id="title1"><h1>Jesus Heals<br>a Blind Man</h1><p>A Bible story for kids</p></div><div class="cap" id="cap1">Long ago, a man named<br>Bartimaeus sat by the<br>road in Jericho.<br>He could not see.</div></div>
+<div id="s2" class="scene clip" data-start="8.91" data-duration="9.31" data-track-index="0"><img class="pic" id="p2a" src="assets/s2.jpg" style="transform-origin:50% 50%" /><img class="pic" id="p2b" src="assets/s2.jpg" style="transform-origin:42% 28%" /><img class="pic" id="p2c" src="assets/s2.jpg" style="transform-origin:66% 36%" /><div class="rays" id="rays2"></div><div class="fx" id="fx2"><i class="m" style="left:370px;top:511px;width:8px;height:8px"></i><i class="m" style="left:762px;top:499px;width:6px;height:6px"></i><i class="m" style="left:122px;top:721px;width:12px;height:12px"></i><i class="m" style="left:875px;top:943px;width:12px;height:12px"></i><i class="m" style="left:928px;top:1040px;width:9px;height:9px"></i><i class="m" style="left:508px;top:668px;width:8px;height:8px"></i><i class="m" style="left:167px;top:1476px;width:9px;height:9px"></i><i class="m" style="left:1013px;top:1003px;width:12px;height:12px"></i><i class="m" style="left:589px;top:449px;width:6px;height:6px"></i><i class="m" style="left:1048px;top:1156px;width:7px;height:7px"></i><i class="m" style="left:700px;top:611px;width:12px;height:12px"></i><i class="m" style="left:863px;top:380px;width:6px;height:6px"></i></div><div class="vig"></div><div class="cap" id="cap2">One day, he heard that<br>Jesus was walking by.<br>“Jesus, please<br>help me!” he called.</div></div>
+<div id="s3" class="scene clip" data-start="18.22" data-duration="8.13" data-track-index="0"><img class="pic" id="p3a" src="assets/s3.jpg" style="transform-origin:50% 50%" /><img class="pic" id="p3b" src="assets/s3.jpg" style="transform-origin:50% 26%" /><img class="pic" id="p3c" src="assets/s3.jpg" style="transform-origin:62% 44%" /><div class="rays" id="rays3"></div><div class="fx" id="fx3"><i class="m" style="left:642px;top:996px;width:10px;height:10px"></i><i class="m" style="left:1017px;top:1487px;width:12px;height:12px"></i><i class="m" style="left:140px;top:491px;width:9px;height:9px"></i><i class="m" style="left:970px;top:433px;width:5px;height:5px"></i><i class="m" style="left:634px;top:1483px;width:12px;height:12px"></i><i class="m" style="left:582px;top:1090px;width:10px;height:10px"></i><i class="m" style="left:46px;top:1245px;width:10px;height:10px"></i><i class="m" style="left:344px;top:539px;width:12px;height:12px"></i><i class="m" style="left:120px;top:746px;width:9px;height:9px"></i><i class="m" style="left:264px;top:807px;width:11px;height:11px"></i><i class="m" style="left:800px;top:1316px;width:6px;height:6px"></i><i class="m" style="left:340px;top:1219px;width:11px;height:11px"></i></div><div class="vig"></div><div class="cap" id="cap3">Jesus stopped. “Bring<br>him to me,” he said.<br>“What would you like<br>me to do for you?”</div></div>
+<div id="s4" class="scene clip" data-start="26.35" data-duration="10.93" data-track-index="0"><img class="pic" id="p4a" src="assets/s4.jpg" style="transform-origin:50% 50%" /><img class="pic" id="p4b" src="assets/s4.jpg" style="transform-origin:56% 38%" /><img class="pic" id="p4c" src="assets/s4.jpg" style="transform-origin:66% 16%" /><div class="rays" id="rays4"></div><div class="fx" id="fx4"><i class="m" style="left:569px;top:580px;width:11px;height:11px"></i><i class="m" style="left:570px;top:1150px;width:10px;height:10px"></i><i class="m" style="left:779px;top:772px;width:7px;height:7px"></i><i class="m" style="left:169px;top:660px;width:7px;height:7px"></i><i class="m" style="left:475px;top:777px;width:5px;height:5px"></i><i class="m" style="left:993px;top:673px;width:9px;height:9px"></i><i class="m" style="left:577px;top:308px;width:7px;height:7px"></i><i class="m" style="left:858px;top:1394px;width:10px;height:10px"></i><i class="m" style="left:652px;top:557px;width:5px;height:5px"></i><i class="m" style="left:935px;top:1445px;width:11px;height:11px"></i><i class="m" style="left:815px;top:1117px;width:11px;height:11px"></i><i class="m" style="left:212px;top:1286px;width:11px;height:11px"></i></div><div class="vig"></div><div class="cap" id="cap4">“Lord, I want to see,”<br>said Bartimaeus. Jesus<br>touched his eyes and<br>said, “Your faith has<br>made you well.”</div></div>
+<div id="s5" class="scene clip" data-start="37.28" data-duration="9.65" data-track-index="0"><img class="pic" id="p5a" src="assets/s5.jpg" style="transform-origin:30% 36%" /><img class="pic" id="p5b" src="assets/s5.jpg" style="transform-origin:76% 17%" /><img class="pic" id="p5c" src="assets/s5.jpg" style="transform-origin:50% 50%" /><div class="rays" id="rays5"></div><div class="flash" id="flash5"></div><div class="fx" id="fx5"><i class="m" style="left:127px;top:690px;width:6px;height:6px"></i><i class="m" style="left:427px;top:1202px;width:7px;height:7px"></i><i class="m" style="left:225px;top:996px;width:5px;height:5px"></i><i class="m" style="left:209px;top:300px;width:7px;height:7px"></i><i class="m" style="left:207px;top:1044px;width:5px;height:5px"></i><i class="m" style="left:144px;top:725px;width:11px;height:11px"></i><i class="m" style="left:304px;top:816px;width:10px;height:10px"></i><i class="m" style="left:745px;top:1271px;width:6px;height:6px"></i><i class="m" style="left:236px;top:1299px;width:12px;height:12px"></i><i class="m" style="left:983px;top:1290px;width:9px;height:9px"></i><i class="m" style="left:175px;top:595px;width:6px;height:6px"></i><i class="m" style="left:701px;top:842px;width:12px;height:12px"></i></div><div class="vig"></div><div class="cap" id="cap5">Right away, Bartimaeus<br>could see! He saw the<br>blue sky, the green<br>trees, and the kind<br>face of Jesus.</div></div>
+<div id="s6" class="scene clip" data-start="46.93" data-duration="10.97" data-track-index="0"><img class="pic" id="p6a" src="assets/s6.jpg" style="transform-origin:50% 50%" /><img class="pic" id="p6b" src="assets/s6.jpg" style="transform-origin:62% 38%" /><img class="pic" id="p6c" src="assets/s6.jpg" style="transform-origin:62% 10%" /><div class="rays" id="rays6"></div><div class="fx" id="fx6"><i class="m" style="left:330px;top:1357px;width:5px;height:5px"></i><i class="m" style="left:420px;top:1381px;width:10px;height:10px"></i><i class="m" style="left:300px;top:1412px;width:5px;height:5px"></i><i class="m" style="left:610px;top:486px;width:9px;height:9px"></i><i class="m" style="left:751px;top:642px;width:10px;height:10px"></i><i class="m" style="left:456px;top:1390px;width:10px;height:10px"></i><i class="m" style="left:456px;top:699px;width:8px;height:8px"></i><i class="m" style="left:820px;top:764px;width:8px;height:8px"></i><i class="m" style="left:1060px;top:1309px;width:10px;height:10px"></i><i class="m" style="left:59px;top:357px;width:9px;height:9px"></i><i class="m" style="left:967px;top:830px;width:8px;height:8px"></i><i class="m" style="left:705px;top:1215px;width:10px;height:10px"></i></div><div class="vig"></div><div class="end" id="end">The End</div><div class="cap" id="cap6">Bartimaeus jumped for<br>joy and thanked God.<br>He followed Jesus down<br>the road, happy<br>and free.</div></div>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const S=[0, 8.91, 18.22, 26.35, 37.28, 46.93], D=[8.91, 9.31, 8.13, 10.93, 9.65, 10.97];
+const FOC=[[["50% 50%", 1.12, -14, -8], ["20% 30%", 2.0, 10, -6], ["80% 45%", 1.9, -14, 0]], [["50% 50%", 1.12, 12, -6], ["42% 28%", 1.9, -8, -8], ["66% 36%", 2.4, -6, 0]], [["50% 50%", 1.12, -10, -8], ["50% 26%", 2.1, 6, -6], ["62% 44%", 2.0, -8, -4]], [["50% 50%", 1.12, 10, -6], ["56% 38%", 2.1, -8, -6], ["66% 16%", 2.1, -6, 4]], [["30% 36%", 1.9, 8, -6], ["76% 17%", 2.0, -6, 0], ["50% 50%", 1.1, -10, -6]], [["50% 50%", 1.12, -10, -6], ["62% 38%", 1.9, -10, 0], ["62% 10%", 1.7, 8, 6]]];
+const subs=[];
+for(let i=0;i<6;i++){ const st=gsap.timeline(); subs.push(st); tl.add(st,S[i]); st.timeScale(6/D[i]); }
+const T=[[0,2.3],[2.0,4.3],[4.0,6.0]];
+subs.forEach((st,i)=>{
+  const sc="#s"+(i+1);
+  if(i>0) st.from(sc,{opacity:0,duration:.5},0);
+  st.to(sc,{opacity:0,duration:.5},5.5);
+  ["a","b","c"].forEach((k,j)=>{
+    const p="#p"+(i+1)+k, f=FOC[i][j], t0=T[j][0], t1=T[j][1];
+    const startScale = j==0?1.0:1.0+(f[1]-1)*0.55;
+    if(j>0){ st.set(p,{opacity:0},0); st.to(p,{opacity:1,duration:.35,ease:"power1.out"},t0); }
+    if(j<2) st.to(p,{opacity:0,duration:.01},t1+.35);
+    st.fromTo(p,{scale:startScale,x:0,y:0,rotation:0},{scale:f[1],x:f[2],y:f[3],rotation:(j%2?0.5:-0.5),duration:(t1-t0)+.4,ease:"sine.inOut",immediateRender:false},t0);
+  });
+  // floating dust / light motes drifting up
+  document.querySelectorAll("#fx"+(i+1)+" .m").forEach((m,n)=>{
+    st.fromTo(m,{y:0,x:0,opacity:0},{y:-(120+(n*37)%260),x:((n%2)?1:-1)*(20+(n*13)%50),opacity:.0,duration:6,ease:"none",keyframes:undefined},0);
+    st.to(m,{opacity:.85,duration:1.2,yoyo:true,repeat:1,ease:"sine.inOut"},(n*0.19)%3);
+  });
+  // sweeping light rays
+  st.fromTo("#rays"+(i+1),{x:-500,opacity:.0},{x:500,opacity:.5,duration:6,ease:"sine.inOut"},0);
+  st.from("#cap"+(i+1),{y:60,opacity:0,duration:.6,ease:"power3.out"},.3);
+});
+// scene 5: the miracle - sight returns (dim, soft, grey -> bright and sharp) with a flash
+(function(){ const st=subs[4];
+  st.fromTo("#p5a,#p5b,#p5c",{filter:"blur(16px) brightness(.45) saturate(.1)"},{filter:"blur(0px) brightness(1) saturate(1.15)",duration:1.6,ease:"power2.out"},.2);
+  st.fromTo("#flash5",{opacity:0},{opacity:.85,duration:.25,yoyo:true,repeat:1,ease:"power2.inOut"},1.0);
+})();
+// scene 6: sparkles of joy
+(function(){ const st=subs[5];
+  document.querySelectorAll("#fx6 .m").forEach((m,n)=>{ st.fromTo(m,{scale:0.4},{scale:2.2,duration:2,yoyo:true,repeat:2,ease:"sine.inOut"},(n*0.1)%2); });
+})();
+subs[0].to("#title1",{opacity:0,duration:.5},4.0);
+subs[5].to("#end",{opacity:1,duration:.6},3.2);
+window.__timelines["main"] = tl;
+tl.seek(0);
+</script></body></html>

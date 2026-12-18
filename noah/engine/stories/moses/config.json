@@ -1,0 +1,19 @@
+{
+ "title": "Moses and the Red Sea",
+ "output": "moses_red_sea",
+ "format": "landscape",
+ "fps": 60,
+ "kits": [
+  "exodus"
+ ],
+ "lead": 3.2,
+ "tail": 3,
+ "overlap": 0.3,
+ "hook": "MOSES AND<br>THE RED SEA",
+ "hookDur": 3.2,
+ "music": {
+  "mood": "epic",
+  "bpm": 72
+ },
+ "loudness": -16
+}
